@@ -152,4 +152,6 @@ ROBUSTNESS MATRIX
 12   RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA                                      0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
 13    HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA                                      1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
 
+Pinned expected values (expected_manuscript_values_v30.csv): 110/110 PASS
+
 All v3.0 assertions passed.

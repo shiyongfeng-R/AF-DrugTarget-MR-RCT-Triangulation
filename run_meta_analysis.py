@@ -244,4 +244,17 @@ pd.DataFrame(RM).to_csv(os.path.join(HERE, "robustness_matrix_v30.csv"), index=F
 print("\nROBUSTNESS MATRIX"); print(pd.DataFrame(RM)[["strategy", "a_REML_RCT", "a_REML_MR", "b_modHK_RCT", "c_strict_cohort_independent_MR", "d_adjudicated_or_studyECG_RCT", "e_fulltext_verified_MR", "minimal_rule_met_REML", "minimal_rule_met_HK"]].to_string())
 json.dump(dict(results={k: v for k, v in res.items() if v is not None}, strict_decisions=decisions, abstract_only_in_dataset=sorted(ABSTRACT_ONLY & set(MR.study_id))),
           open(os.path.join(HERE, "v30_results.json"), "w"), indent=1, default=float)
+# ---------------- 6. pinned v3.0 expected values (replaces the v2.9 legacy expected_manuscript_values.csv; 14 Dec 2026) ----------------
+EXP = pd.read_csv(os.path.join(HERE, "expected_manuscript_values_v30.csv"), dtype=str, keep_default_na=False)
+def _f(x): return "" if (x is None or (isinstance(x, float) and math.isnan(x))) else "%.2f" % x
+_bad = []
+for _, e in EXP.iterrows():
+    m = res[e.key]; got = [str(m["k"]), _f(m["est"]), _f(m["lo"]), _f(m["hi"]), "%d" % round(m["I2"]), _f(m["HK_lo"]), _f(m["HK_hi"])]
+    want = [str(e.k), str(e.estimate), str(e.ci_lo), str(e.ci_hi), str(e.I2_pct), str(e.HK_lo), str(e.HK_hi)]
+    if got != want: _bad.append((e.key, got, want))
+assert not _bad, _bad
+assert all(k in set(EXP.key) for k in res if res[k] is not None), "result keys missing from expected_manuscript_values_v30.csv"
+for _k, _want in {"SEC:POAF:Colchicine": (9, "0.68", "0.56", "0.83"), "SEC:POAF:Beta-blocker": (6, "0.52", "0.36", "0.77"), "SEC:POAF:SGLT2i": (3, "0.91", "0.64", "1.29"), "RCT:BP": (4, "0.76", "0.62", "0.94")}.items():
+    _m = res[_k]; assert (_m["k"], _f(_m["est"]), _f(_m["lo"]), _f(_m["hi"])) == _want, (_k, _m)
+print(f"\nPinned expected values (expected_manuscript_values_v30.csv): {len(EXP)}/{len(EXP)} PASS")
 print("\nAll v3.0 assertions passed.")
