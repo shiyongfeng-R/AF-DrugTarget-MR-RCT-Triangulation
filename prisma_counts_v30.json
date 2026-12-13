@@ -38,13 +38,14 @@
   "excluded_title_abstract": 5775,
   "full_text_assessed": 25,
   "included_mr": 6,
-  "included_trials": 5,
+  "included_trials": 6,
   "included_trial_list": [
    "Lucio 2004 (S08248)",
    "Sarzaeem 2014 (S06474)",
    "Lian 2025 (S00910)",
    "Malidze 2025 (S02702)",
-   "PRUF verapamil arm (S06062)"
+   "PRUF verapamil arm (S06062)",
+   "Khuri 1987 (S08550; folded in 14 Dec 2026)"
   ],
   "included_mr_list": [
    "S00134",
@@ -55,8 +56,7 @@
    "S00173"
   ],
   "awaiting_classification": [
-   "Van Mieghem 1996 (S08507)",
-   "Khuri 1987 (S08550)"
+   "Van Mieghem 1996 (S08507)"
   ],
   "note_old_count": "12,581 was a hit count without the PUBYEAR > 2024 filter for Query B (4,846); superseded"
  },
@@ -143,7 +143,7 @@
    "Lian 2025",
    "PRUF verapamil"
   ],
-  "poaf": 19,
+  "poaf": 20,
   "positive_control": 3
  },
  "reclassified": {
@@ -154,10 +154,10 @@
   "mr_fulltext": 72,
   "mr_abstract_only": 10,
   "mr_in_table1": 29,
-  "new_identified_trials": 75,
+  "new_identified_trials": 76,
   "new_entering_triangulation": 27,
-  "new_not_entering": 48,
-  "poaf": 19,
+  "new_not_entering": 49,
+  "poaf": 20,
   "recurrent": 10,
   "standalone_incident_af": 1,
   "active_comparator": 6,
@@ -170,5 +170,6 @@
   "fulltext_awaited_but_included": [
    "DARE-AF 12 mo (abstract data)"
   ]
- }
+ },
+ "khuri_fold_in": "14 Dec 2026 (Samoa UTC+13): Khuri 1987 (nadolol vs placebo after CABG; Scopus S08550) moved from awaiting classification to the POAF beta-blocker stratum on full text (Ablesci jzJVKo); newly identified trials 75->76; not entering triangulation 48->49; POAF 19->20; Scopus trials 5->6; awaiting classification 2->1 (Van Mieghem 1996)"
 }

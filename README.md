@@ -7,6 +7,7 @@ Reproducibility package for:
 - **Registration:** PROSPERO CRD420261613099 (registered retrospectively; record published 12 December 2026)
 - **Package version:** v3.0 (14 December 2026)
 - **Repository:** https://github.com/shiyongfeng-R/AF-DrugTarget-MR-RCT-Triangulation
+- **Update (14 December 2026):** Khuri 1987 (oral nadolol vs placebo after CABG) added to the postoperative-AF beta-blocker stratum (AF/flutter 8/67 vs 16/74, derived from reported percentages); beta-blocker POAF pool 0.51 (0.32-0.80), k = 5 -> 0.52 (0.36-0.77), k = 6. The script asserts both values.
 - **Corresponding author:** Yongfeng Shi, Department of Cardiology, The Second Hospital of Jilin University
 
 ## What this package does
@@ -27,7 +28,7 @@ All file paths are resolved relative to the folder containing the script, so the
 | File | Role |
 |---|---|
 | `run_meta_analysis.py` | Analysis script |
-| `trial_level_inputs.csv` | Trial and stratum-level inputs (76 rows) |
+| `trial_level_inputs.csv` | Trial and stratum-level inputs (77 rows) |
 | `mr_study_level_inputs.csv` | MR study-level estimates (69 rows) |
 | `af_gwas_case_counts.json` | AF-GWAS case counts and cohort mapping (required input) |
 | `abstract_only_status.json` | Full-text / abstract-only status of MR studies (required input) |

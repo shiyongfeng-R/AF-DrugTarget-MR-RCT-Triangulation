@@ -182,13 +182,23 @@ for role in ("secondary_POAF", "secondary_Recurrent"):
 old8 = T[(T.analysis == "POAF:Colchicine") & (T.trial_or_stratum != "Sarzaeem 2014 (colchicine, CABG; Iran)")]; assert len(old8) == 8
 res["SEC_v30pre:POAF:Colchicine"] = pool(old8); chk_m = res["SEC_v30pre:POAF:Colchicine"]
 assert [round(chk_m[x], 2) for x in ("est", "lo", "hi", "HK_lo", "HK_hi")] == [0.72, 0.59, 0.87, 0.57, 0.90], chk_m
-old4 = T[(T.analysis == "POAF:Beta-blocker") & ~T.trial_or_stratum.str.startswith("Lucio")]; assert len(old4) == 4
+old4 = T[(T.analysis == "POAF:Beta-blocker") & ~T.trial_or_stratum.str.startswith(("Lucio", "Khuri"))]; assert len(old4) == 4
 assert [round(pool(old4)[x], 2) for x in ("est", "lo", "hi")] == [0.51, 0.29, 0.90]
+# Khuri 1987 fold-in (14 Dec 2026, approved by Prof. Shi): pre-fold-in 5-trial beta-blocker POAF pool must still give 0.51 (0.32-0.80), HK 0.27-0.97;
+# new 6-trial pool (adds Khuri 1987 nadolol, AF/flutter 8/67 vs 16/74 derived from reported 12% vs 22%) = 0.52 (0.36-0.77), I2 60%, HK 0.32-0.87
+old5 = T[(T.analysis == "POAF:Beta-blocker") & ~T.trial_or_stratum.str.startswith("Khuri")]; assert len(old5) == 5
+assert [round(pool(old5)[x], 2) for x in ("est", "lo", "hi", "HK_lo", "HK_hi")] == [0.51, 0.32, 0.80, 0.27, 0.97]
+bb6 = res["SEC:POAF:Beta-blocker"]; assert bb6["k"] == 6
+assert [round(bb6[x], 2) for x in ("est", "lo", "hi", "HK_lo", "HK_hi")] + [round(bb6["I2"])] == [0.52, 0.36, 0.77, 0.32, 0.87, 60], bb6
+res["SEC_sens_noKhuri:POAF:Beta-blocker"] = pool(old5)
+print("  POAF beta-blocker excluding Khuri 1987 (arm counts derived from percentages):", fmt(res["SEC_sens_noKhuri:POAF:Beta-blocker"]))
+print("  Khuri 1987 fold-in: POAF beta-blocker 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97 -> 0.52 (0.36-0.77) k=6 I2=60% HK 0.32-0.87")
 # Liang 2026 sensitivity (RoB 2 high: randomised vs retrospective inconsistency)
 rc = T[T.analysis == "Recurrent:Colchicine"]; assert len(rc) == 2
 res["SEC_sens_noLiang:Recurrent:Colchicine"] = pool(rc[~rc.trial_or_stratum.str.startswith("Liang")])
 print("  Recurrent colchicine excluding Liang 2026 (RoB 2 high):", fmt(res["SEC_sens_noLiang:Recurrent:Colchicine"]))
 SECR.append(dict(stratum="sensitivity", analysis="Recurrent:Colchicine excluding Liang 2026", k=1, trials="Colchicine after PVI (Deftereos)", N=206, est=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["est"], 3), lo=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["lo"], 3), hi=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["hi"], 3), I2=0, HK_lo=None, HK_hi=None))
+SECR.append(dict(stratum="sensitivity", analysis="POAF:Beta-blocker excluding Khuri 1987", k=5, trials="; ".join(old5.trial_or_stratum), N=894, est=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["est"], 3), lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["lo"], 3), hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["hi"], 3), I2=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["I2"]), HK_lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_lo"], 2), HK_hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_hi"], 2)))
 pd.DataFrame(SECR).to_csv(os.path.join(HERE, "secondary_strata_pools_v30.csv"), index=False)
 sa = T[T.role == "standalone_incident_AF"]; assert set(sa.trial_or_stratum) >= {"VA-HIT", "Malidze 2025 (colchicine, chronic CAD; Georgia)"}
 # ---------------- 4. regression checks vs v2.9 ----------------
