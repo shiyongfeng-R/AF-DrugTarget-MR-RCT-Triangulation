@@ -1,0 +1,92 @@
+{
+ "MR-105": {
+  "cases": 34748,
+  "source": "Rosoff 2024 (gwas_sources_verified): FinnGen DF7 34,748 cases / 156,479 controls",
+  "exposure_gwas": "GLGC European (2021; N<=1,320,016; via IEU OpenGWAS)"
+ },
+ "MR-104": {
+  "cases": 60620,
+  "source": "Nielsen 2018 60,620 / 970,216 (ebi-a-GCST006414)",
+  "exposure_gwas": "GLGC 2013 (Willer; 173,082; ieu-a-300)"
+ },
+ "MR-109": {
+  "cases": 15979,
+  "source": "MR-109 full text: AFGen 15,979 cases / 102,776 controls, EUR"
+ },
+ "MR-099": {
+  "cases": 60620,
+  "source": "MR-099 full text: 'AFGen Consortium (60 620 cases and 97...' = Nielsen 2018 meta",
+  "override": "Nielsen2018+FinnGen"
+ },
+ "MR-077": {
+  "cases": null,
+  "source": "NR in extracted text (FinnGen+UKB)"
+ },
+ "MR-045": {
+  "cases": 63532,
+  "source": "MR-045 full text: AF 63 532 cases, 252 810 controls"
+ },
+ "MR-075": {
+  "cases": 50743,
+  "source": "MR-075 full text: FinnGen r10 AF/flutter 50,743 cases / 210,652 controls"
+ },
+ "MR-140": {
+  "cases": 60620,
+  "source": "MR-140 full text: 60,620 AF cases / 970,216 controls (Nielsen 2018)",
+  "override": "Nielsen2018"
+ },
+ "MR-143": {
+  "cases": 65446,
+  "source": "MR-143 full text: Roselli 2018 AFGen 65 446 cases / 522 744 controls"
+ },
+ "MR-100": {
+  "cases": 60620,
+  "source": "MR-100 full text: Nielsen 60 620 cases / 970 216 controls (+FinnGen/UKB per v2.9 label)"
+ },
+ "MR-103": {
+  "cases": 60620,
+  "source": "MR-103 full text: Nielsen 2018 60,620 / 970,216"
+ },
+ "MR-085": {
+  "cases": 60620,
+  "source": "MR-085 full text: Nielsen 2018 60,620 / 970,216 (HUNT, ...)"
+ },
+ "MR-154": {
+  "cases": 55114,
+  "source": "MR-154 full text: AF meta n=537,409 (=Roselli 2018 EUR 55,114 cases + 482,295 referents; derived)",
+  "override": "Roselli2018"
+ },
+ "MR-155": {
+  "cases": 55114,
+  "source": "MR-155 full text: 55 114 AF cases / 482 295 referents"
+ },
+ "MR-151": {
+  "cases": 41485,
+  "source": "Schmidt 2019 full text: 41,485 AF cases (UCLEB-led IPD + public consortia); cohorts NOT named in main text - UKB label unverified pending Additional file 1 Table S3",
+  "exposure_gwas": "GLGC LDL-C effects for 4 PCSK9 SNPs"
+ },
+ "MR-090": {
+  "cases": 55853,
+  "source": "MR-090 full text: AF 55,853 cases / 231,952 controls"
+ },
+ "MR-152": {
+  "cases": 60620,
+  "source": "MR-152 full text: 60,620 cases / 970,216 controls"
+ },
+ "MR-043": {
+  "exposure_gwas": "GLGC 2013 (Willer; 173,082)",
+  "source": "AF GWAS NR: Supplementary Table 1 not on file"
+ },
+ "MR-101-FG": {
+  "exposure_gwas": "GLGC (year not stated in main text)"
+ },
+ "MR-101-NL": {
+  "exposure_gwas": "GLGC (year not stated in main text)"
+ },
+ "MR-105-EAS": {
+  "exposure_gwas": "East Asian LDL-C GWAS (per Rosoff 2024)"
+ },
+ "MR-122": {
+  "exposure_gwas": "PCSK9 protein pQTL score (LIFE-Heart; not LDL-C)"
+ }
+}

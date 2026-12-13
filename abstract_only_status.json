@@ -1,0 +1,42 @@
+{
+ "MR-125": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only; PMID 35450575 verified correct (PubMed title/abstract match). PMC9584800 record content mismatch (unrelated JACC abstract) documented; publisher PDF still needed"
+ },
+ "MR-034": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA)"
+ },
+ "MR-148": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only; PMID 32223966 verified correct (PubMed title/abstract match). The mismatch was the PMCID linkage PMC7611848 (unrelated thyroid MR manuscript), corrected; publisher PDF still needed"
+ },
+ "MR-182": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (Atherosclerosis 2023; no OA full text found)"
+ },
+ "MR-102": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not in quantitative dataset)"
+ },
+ "MR-089": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA; not in dataset)"
+ },
+ "MR-097": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA; not in dataset)"
+ },
+ "MR-069": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA; not in dataset)"
+ },
+ "MR-074": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA; not in dataset)"
+ },
+ "MR-073": {
+  "status_v30": "abstract_only",
+  "note": "abstract_only (not OA; not in dataset)"
+ }
+}

@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""v3.0 Step 1 re-analysis (EHJ AF drug-target MR vs RCT). Requires numpy, scipy, pandas.
+New in v3.0 (13 Dec 2026, Samoa UTC+13):
+  1. AF-GWAS COHORT-SET INTERSECTION GUARD: every MR row is mapped to the set of underlying AF cohorts
+     (Nielsen 2018 = HUNT+deCODE+MGI+DiscovEHR+UKB+AFGen; Roselli 2018 EUR = AFGen+UKB; Christophersen 2017 = AFGen(+UKB interim) etc.).
+     In the STRICT primary MR pool no two studies may share ANY cohort and no study may have NR cohort composition.
+  2. Pre-specified selection rule per target: (i) if >=2 strictly cohort-disjoint estimates exist, pool the largest disjoint set
+     (ties: full-text verified > larger AF case count); (ii) otherwise one representative study = full-text verified > largest AF case
+     count > most recent; the multi-study pool is reported as SENSITIVITY (potential sample overlap).
+  3. Full-text-verified MR only sensitivity.
+  4. MRA: FINE-HEART (HR) and HFrEF MRA (RR) reported SEPARATELY; no HR+RR pooled primary.
+  5. Intensive BP: unscaled primary + LOO; study-ECG-ascertained trials only (SPRINT + ACCORD-BP); per-10 mmHg exploratory.
+  6. Robustness matrix across (a) REML, (b) modified HK, (c) strict cohort-independent MR, (d) adjudicated/study-ECG RCTs, (e) full-text MR.
+"""
+import math, os, sys, json, itertools
+import numpy as np, pandas as pd
+from scipy import optimize, stats
+HERE = os.path.dirname(os.path.abspath(__file__)); Z = stats.norm.ppf(0.975)
+def tau2_reml(y, v):
+    if len(y) < 2: return 0.0
+    def nll(t2):
+        w = 1 / (v + t2); mu = np.sum(w * y) / np.sum(w)
+        return 0.5 * (np.sum(np.log(v + t2)) + np.log(np.sum(w)) + np.sum(w * (y - mu) ** 2))
+    r = optimize.minimize_scalar(nll, bounds=(0, max(10.0, 10 * np.var(y) + 1)), method="bounded")
+    return 0.0 if nll(0) <= nll(r.x) else float(r.x)
+def meta(y, se):
+    y = np.asarray(y, float); v = np.asarray(se, float) ** 2; k = len(y)
+    wf = 1 / v; muf = np.sum(wf * y) / np.sum(wf); Q = float(np.sum(wf * (y - muf) ** 2))
+    I2 = max(0.0, (Q - (k - 1)) / Q) * 100 if (k > 1 and Q > 0) else 0.0
+    t2 = tau2_reml(y, v); w = 1 / (v + t2); mu = float(np.sum(w * y) / np.sum(w)); s = math.sqrt(1 / np.sum(w))
+    o = dict(k=k, est=math.exp(mu), lo=math.exp(mu - Z * s), hi=math.exp(mu + Z * s), I2=I2, HK_lo=np.nan, HK_hi=np.nan)
+    if k > 1:
+        q = float(np.sum(w * (y - mu) ** 2) / (k - 1)); tc = stats.t.ppf(0.975, k - 1); sh = s * math.sqrt(max(q, 1.0))
+        o.update(HK_lo=math.exp(mu - tc * sh), HK_hi=math.exp(mu + tc * sh))
+    return o
+def pool(d):
+    if len(d) == 0: return None
+    if len(d) == 1:
+        r = d.iloc[0]; return dict(k=1, est=float(r.estimate), lo=float(r.ci_lo), hi=float(r.ci_hi), I2=0.0, HK_lo=np.nan, HK_hi=np.nan)
+    return meta(d.log_estimate.values, d.se_log.values)
+def fmt(m):
+    if m is None: return "no estimate"
+    s = f"{m['est']:.2f} ({m['lo']:.2f}-{m['hi']:.2f}) k={m['k']} I2={m['I2']:.0f}%"
+    return s + (f" HK {m['HK_lo']:.2f}-{m['HK_hi']:.2f}" if m['k'] > 1 else "")
+T = pd.read_csv(os.path.join(HERE, "trial_level_inputs.csv")); MR = pd.read_csv(os.path.join(HERE, "mr_study_level_inputs.csv"))
+MR["pooled_primary"] = MR.pooled_primary.astype(str).str.lower().eq("true")
+# v3.0 Step 2 (approved by Prof. Shi): distinct genes are NEVER conflated -> PPARG and RAS split per gene
+GENE_SPLIT = {("PPARG", "PPARG"): "PPARG-gene", ("PPARG", "RXRB"): "RXRB-gene", ("RAS-inhibition", "ACE"): "ACE-gene", ("RAS-inhibition", "AGTR1"): "AGTR1-gene"}
+MR["mr_class"] = [GENE_SPLIT.get((c, g), c) for c, g in zip(MR.mr_class, MR.gene)]
+NO_SINGLE_REP = {"SGLT2"}   # heterogeneous UKB-overlapping estimates: report range, never headline one extreme study
+# ---------------- 1. AF GWAS cohort-set mapping ----------------
+EXPAND = {"Nielsen2018": {"HUNT", "deCODE", "MGI", "DiscovEHR", "UKB", "AFGen"}, "Roselli2018": {"AFGen", "UKB"}, "AFGen": {"AFGen"},
+          "UKB": {"UKB"}, "FinnGen": {"FinnGen"}, "HUNT": {"HUNT"}, "BBJ": {"BBJ"}, "CGPS": {"CCHS_CGPS"}, "NR": {"NR"}}
+def cohorts(label):
+    s = set()
+    for tok in str(label).split("+"):
+        s |= EXPAND.get(tok.strip(), {"NR"})
+    return frozenset(s)
+CASES0 = json.load(open(os.path.join(HERE, "af_gwas_case_counts.json")))
+MR["af_cohorts"] = [cohorts(CASES0.get(s, {}).get("override") or (CASES0.get(s, {}).get("override_union") and None) or a) | (cohorts(a) if CASES0.get(s, {}).get("override") else frozenset()) for s, a in zip(MR.study_id, MR.af_gwas)]
+MR["af_cohorts"] = MR.af_cohorts.map(lambda s: frozenset(s - {"NR"}) if len(s) > 1 and "NR" in s else s)
+FT = json.load(open(os.path.join(HERE, "abstract_only_status.json")))
+ABSTRACT_ONLY = {k for k, v in FT.items() if v["status_v30"] == "abstract_only"}
+MR["fulltext_verified"] = ~MR.study_id.str.replace(r"-(EAS|FG|NL|XO|HbA1c|BMI)$", "", regex=True).isin(ABSTRACT_ONLY)
+CASES = json.load(open(os.path.join(HERE, "af_gwas_case_counts.json")))
+MR["af_cases"] = MR.study_id.map(lambda s: CASES.get(s, {}).get("cases"))
+rows = []
+for _, r in MR.iterrows():
+    same = MR[(MR.mr_class == r.mr_class) & (MR.index != _)]
+    ov = [f"{x.study_id}:{'+'.join(sorted(r.af_cohorts & x.af_cohorts))}" for _, x in same.iterrows() if (r.af_cohorts & x.af_cohorts) or "NR" in r.af_cohorts or "NR" in x.af_cohorts]
+    rows.append(dict(study_id=r.study_id, mr_class=r.mr_class, gene=r.gene, ancestry=r.ancestry, af_gwas_label=r.af_gwas, af_gwas_dataset_v29=r.af_gwas_dataset,
+                     af_cohort_set="|".join(sorted(r.af_cohorts)), af_cases=r.af_cases if r.af_cases else "NR", af_cases_source=CASES.get(r.study_id, {}).get("source", "NR"),
+                     exposure_gwas=CASES.get(r.study_id, {}).get("exposure_gwas", "NR"), fulltext_verified=bool(r.fulltext_verified), v29_pooled_primary=bool(r.pooled_primary),
+                     overlapping_studies_same_class="; ".join(ov) if ov else "none"))
+OVM = pd.DataFrame(rows)
+# ---------------- 2. strict cohort-independent selection ----------------
+CAND = MR[MR.pooled_primary].copy()      # v2.9 unit-harmonised EUR candidates (one row per study x target)
+def disjoint(sub): return all(not (a & b) for a, b in itertools.combinations(sub.af_cohorts, 2)) and not any("NR" in c for c in sub.af_cohorts)
+strict_rows, decisions = [], {}
+for c, g in CAND.groupby("mr_class", sort=False):
+    g = g[~g.af_cohorts.map(lambda s: "NR" in s)]
+    best = None
+    for k in range(len(g), 0, -1):
+        sets = [g.loc[list(ix)] for ix in itertools.combinations(g.index, k) if disjoint(g.loc[list(ix)])]
+        if sets:
+            best = max(sets, key=lambda s: (s.fulltext_verified.sum(), np.nansum(pd.to_numeric(s.af_cases, errors="coerce").fillna(0)), s.study_id.max())); break
+    if best is None: continue
+    if c in NO_SINGLE_REP and len(best) == 1 and len(g) > 1:
+        decisions[c] = dict(mode="no single representative: heterogeneous estimates across UKB-overlapping studies (range reported)", selected=[], candidates=list(g.study_id),
+                            overlapping_dropped=[], range=f"{g.estimate.min():.2f}-{g.estimate.max():.2f}")
+        continue
+    mode = "pooled strictly cohort-disjoint estimates" if len(best) > 1 else ("single study (only candidate)" if len(g) == 1 else "single representative (all candidates share cohorts)")
+    decisions[c] = dict(mode=mode, selected=list(best.study_id), candidates=list(g.study_id), overlapping_dropped=sorted(set(g.study_id) - set(best.study_id)))
+    strict_rows.append(best.assign(strict_primary=True))
+STRICT = pd.concat(strict_rows)
+for c, g in STRICT.groupby("mr_class"):
+    assert disjoint(g), f"cohort overlap inside strict primary pool {c}"
+    assert not any("NR" in s for s in g.af_cohorts)
+OVM["v30_strict_primary"] = OVM.apply(lambda r: any((STRICT.study_id == r.study_id) & (STRICT.mr_class == r.mr_class)), axis=1)
+OVM.to_csv(os.path.join(HERE, "af_gwas_cohort_overlap_matrix.csv"), index=False)
+res = {}
+print("=" * 90); print("D. MR: v2.9 candidate pool (REML) vs v3.0 STRICT cohort-independent primary"); print("=" * 90)
+for c, g in CAND.groupby("mr_class", sort=False):
+    res[f"MR_v29pool:{c}"] = pool(g); s = STRICT[STRICT.mr_class == c]; res[f"MR_strict:{c}"] = pool(s) if len(s) else None
+    ft = g[g.fulltext_verified & ~g.af_cohorts.map(lambda x: "NR" in x)]; res[f"MR_fulltext:{c}"] = pool(ft) if len(ft) else None
+    d = decisions.get(c, {})
+    print(f"{c:16s} v2.9-candidates {fmt(res[f'MR_v29pool:{c}'])}\n{'':16s} STRICT [{d.get('mode')}: {', '.join(d.get('selected', []))}] {fmt(res[f'MR_strict:{c}'])}"
+          f"\n{'':16s} full-text-only {fmt(res[f'MR_fulltext:{c}'])}")
+assert decisions["SBP-genome-wide"]["mode"].startswith("single representative")
+assert decisions["SGLT2"]["mode"].startswith("no single representative") and decisions["SGLT2"]["range"] == "0.47-1.11"
+assert res["MR_strict:SGLT2"] is None, "SGLT2 must not be headlined by a single extreme representative"
+for gcls in ("PPARG-gene", "RXRB-gene", "ACE-gene", "AGTR1-gene"):
+    assert decisions[gcls]["mode"] == "single study (only candidate)", gcls
+assert "PPARG" not in decisions and "RAS-inhibition" not in decisions, "distinct genes conflated"
+# TSH: CGPS (MR-182, Dalila 2023, individual-level Copenhagen data) vs AFGen 2018/UKB (MR-154): no shared cohort in our mapping;
+# Roselli 2018 supplementary cohort list was not accessible on the box -> strict estimate carries an explicit 'presumed disjoint' caveat
+assert set(decisions["TSH-lower"]["selected"]) == {"MR-154", "MR-182"}
+print("TSH strict (presumed CGPS-disjoint):", fmt(res["MR_strict:TSH-lower"]), "| full-text-verified only:", fmt(res["MR_fulltext:TSH-lower"]))
+assert set(decisions["PCSK9"]["selected"]) == {"MR-105", "MR-104"} and set(decisions["HMGCR"]["selected"]) == {"MR-105", "MR-104"}
+# sensitivity with all overlapping studies (incl. NR rows used in v2.9 sensitivities)
+for c, add in (("PCSK9", ["MR-043"]), ("HMGCR", ["MR-043"]), ("TSH-lower", ["MR-155"])):
+    d = MR[(MR.mr_class == c) & (MR.pooled_primary | MR.study_id.isin(add))]; res[f"MR_overlap_sens:{c}"] = pool(d)
+    print(f"  overlap-tolerant sensitivity {c} + {add}: {fmt(res[f'MR_overlap_sens:{c}'])}")
+# ---------------- 2b. PCSK9 LDL-C unit sensitivity (explicit vs inferred scale; added 13 Dec 2026 after primary-source audit) ----------------
+# MR-104 (Li 2024) never states the LDL-C scale; per-1-SD is INFERRED from its exposure GWAS (GLGC 2013, ieu-a-300). All other rows below state their unit.
+# MR-043 (Hu 2026) states per SD (38.7 mg/dL) but its AF GWAS is NR (Supplementary Table 1 not on file) -> never in the strict primary pool.
+UNIT_STATUS = {"MR-105": "explicit (per 1-SD lower LDL-C)", "MR-104": "INFERRED (per 1-SD; not stated in paper)", "MR-043": "explicit (per SD = 38.7 mg/dL); AF GWAS NR",
+               "MR-101-FG": "explicit (per 1 mmol/L)", "MR-101-NL": "explicit (per 1 mmol/L)"}
+P9 = MR[MR.mr_class == "PCSK9"].set_index("study_id", drop=False)
+UNIT_SENS = [("primary_MR105_MR104", ["MR-105", "MR-104"], "Primary: MR-105 + MR-104 (MR-104 unit inferred)"),
+             ("drop_inferred_MR104_MR105_alone", ["MR-105"], "Dropping inferred-unit MR-104: MR-105 alone (published CI)"),
+             ("inferred_only_MR104", ["MR-104"], "Inferred-unit study alone: MR-104 (published CI)"),
+             ("explicit_unit_MR105_MR043", ["MR-105", "MR-043"], "Explicit-unit studies only: MR-105 + MR-043 (MR-043 AF GWAS NR)"),
+             ("per_mmol_MR101FG_MR101NL", ["MR-101-FG", "MR-101-NL"], "Per 1 mmol/L (Tao 2024): MR-101-FG + MR-101-NL (reciprocal-harmonised)")]
+UROWS = []
+print("\nPCSK9 LDL-C unit sensitivity (REML; modified HK)")
+for key, ids, label in UNIT_SENS:
+    m = pool(P9.loc[ids]); res["MR_unit_sens:PCSK9:" + key] = m
+    print(f"  {label:78s} {fmt(m)}  [{m['est']:.3f} ({m['lo']:.3f}-{m['hi']:.3f})]")
+    UROWS.append(dict(analysis=key, label=label, studies="+".join(ids), unit_status="; ".join(UNIT_STATUS[i] for i in ids), k=m["k"], estimate=round(m["est"], 3), ci_lo=round(m["lo"], 3), ci_hi=round(m["hi"], 3),
+                      I2_pct=round(m["I2"], 0), HK_lo=None if m["k"] == 1 else round(m["HK_lo"], 2), HK_hi=None if m["k"] == 1 else round(m["HK_hi"], 2)))
+pd.DataFrame(UROWS).to_csv(os.path.join(HERE, "pcsk9_unit_sensitivity_v30.csv"), index=False)
+def _r(k, e, lo, hi, hk=None):
+    m = res["MR_unit_sens:PCSK9:" + k]; got = [round(m["est"], 2), round(m["lo"], 2), round(m["hi"], 2)] + ([round(m["HK_lo"], 2), round(m["HK_hi"], 2)] if hk else []); assert got == [e, lo, hi] + (list(hk) if hk else []), (k, got)
+_r("drop_inferred_MR104_MR105_alone", 0.68, 0.57, 0.81); _r("explicit_unit_MR105_MR043", 0.80, 0.60, 1.08, (0.12, 5.43)); _r("per_mmol_MR101FG_MR101NL", 0.85, 0.70, 1.03, (0.25, 2.93))
+assert round(res["MR_unit_sens:PCSK9:explicit_unit_MR105_MR043"]["I2"]) == 90 and round(res["MR_unit_sens:PCSK9:per_mmol_MR101FG_MR101NL"]["I2"]) == 90
+assert round(res["MR_unit_sens:PCSK9:explicit_unit_MR105_MR043"]["est"], 3) == 0.801 and round(res["MR_unit_sens:PCSK9:per_mmol_MR101FG_MR101NL"]["est"], 3) == 0.849
+# ---------------- 3. RCT ----------------
+prim = T[T.role == "primary"]
+print("\n" + "=" * 90); print("A. RCT pools (REML; modified HK)"); print("=" * 90)
+for a, d in prim.groupby("analysis", sort=False):
+    if a == "MRA": continue
+    res["RCT:" + a] = pool(d); print(f"{a:14s} {fmt(res['RCT:' + a])}")
+mra = prim[prim.analysis == "MRA"]; assert len(mra) == 2
+fh = mra[mra.trial_or_stratum.str.startswith("FINE-HEART")]; hf = mra[mra.trial_or_stratum.str.startswith("HFrEF")]
+res["RCT:MRA_FINE-HEART"] = pool(fh); res["RCT:MRA_HFrEF"] = pool(hf)
+assert "RCT:MRA" not in res, "MRA must not be pooled across HR (FINE-HEART) and RR (HFrEF)"
+print(f"MRA FINE-HEART (finerenone, adjudicated incident AF/AFL; HR): {fmt(res['RCT:MRA_FINE-HEART'])}  [primary clinical evidence]")
+print(f"MRA HFrEF summary (Raveendra, AE-dominant; RR):            {fmt(res['RCT:MRA_HFrEF'])}  [population-specific supportive; NOT pooled]")
+bp = prim[prim.analysis == "BP"].reset_index(drop=True)
+for i in range(len(bp)): res[f"RCT:BP_no{bp.trial_or_stratum[i]}"] = pool(bp.drop(i)); print(f"  BP without {bp.trial_or_stratum[i]:11s} {fmt(res[f'RCT:BP_no{bp.trial_or_stratum[i]}'])}")
+ecg = bp[bp.trial_or_stratum.isin(["SPRINT", "ACCORD-BP"])]; assert len(ecg) == 2
+res["RCT:BP_ECG_only"] = pool(ecg); print(f"  BP study-ECG-ascertained only (SPRINT + ACCORD-BP): {fmt(res['RCT:BP_ECG_only'])}")
+b10 = bp.copy(); f = 10.0 / b10.achieved_sbp_diff_mmhg; b10["log_estimate"] *= f; b10["se_log"] *= f
+res["RCT:BP_per10"] = meta(b10.log_estimate, b10.se_log); print(f"  BP per 10 mmHg (exploratory; Cardio-Sis dSBP 3.8 mmHg -> x{10/3.8:.1f} extrapolation): {fmt(res['RCT:BP_per10'])}")
+res["RCT:BP_per10_ECG_only"] = meta(b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].log_estimate, b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].se_log)
+print(f"  BP per 10 mmHg, ECG-only: {fmt(res['RCT:BP_per10_ECG_only'])}")
+pc = T[T.analysis == "PCSK9i_primary"]; res["RCT:PCSK9i"] = pool(pc)
+rec = T[T.role == "secondary_Recurrent"]; assert {"SMAC-AF", "META-AF", "CAPRAF (candesartan after cardioversion)"} <= set(rec.trial_or_stratum) and len(rec) == 10
+print("\nRecurrent-AF stratum (not triangulated; per trial):")
+for _, r in rec.iterrows(): print(f"  {r.trial_or_stratum:40s} {r.estimate:.2f} ({r.ci_lo:.2f}-{r.ci_hi:.2f})")
+# ---------------- 3b. secondary strata pools (Scopus final fold-in, 13 Dec 2026) ----------------
+SECR = []
+print("\nSecondary strata pools (REML; modified HK; not triangulated):")
+for role in ("secondary_POAF", "secondary_Recurrent"):
+    for a, d in T[T.role == role].groupby("analysis", sort=False):
+        m = pool(d); res["SEC:" + a] = m
+        N = int(np.nansum(pd.to_numeric(d.N_participants, errors="coerce").fillna(pd.to_numeric(d.n_drug, errors="coerce").fillna(0) + pd.to_numeric(d.n_control, errors="coerce").fillna(0))))
+        SECR.append(dict(stratum=role, analysis=a, k=m["k"], trials="; ".join(d.trial_or_stratum), N=N, est=round(m["est"], 3), lo=round(m["lo"], 3), hi=round(m["hi"], 3), I2=round(m["I2"]), HK_lo=None if m["k"] == 1 else round(m["HK_lo"], 2), HK_hi=None if m["k"] == 1 else round(m["HK_hi"], 2)))
+        print(f"  {a:24s} N={N:6d} {fmt(m)}")
+# v3.0 pre-fold-in regression: the 8 original colchicine POAF trials must still give 0.72 (0.59-0.87), HK 0.57-0.90
+old8 = T[(T.analysis == "POAF:Colchicine") & (T.trial_or_stratum != "Sarzaeem 2014 (colchicine, CABG; Iran)")]; assert len(old8) == 8
+res["SEC_v30pre:POAF:Colchicine"] = pool(old8); chk_m = res["SEC_v30pre:POAF:Colchicine"]
+assert [round(chk_m[x], 2) for x in ("est", "lo", "hi", "HK_lo", "HK_hi")] == [0.72, 0.59, 0.87, 0.57, 0.90], chk_m
+old4 = T[(T.analysis == "POAF:Beta-blocker") & ~T.trial_or_stratum.str.startswith("Lucio")]; assert len(old4) == 4
+assert [round(pool(old4)[x], 2) for x in ("est", "lo", "hi")] == [0.51, 0.29, 0.90]
+# Liang 2026 sensitivity (RoB 2 high: randomised vs retrospective inconsistency)
+rc = T[T.analysis == "Recurrent:Colchicine"]; assert len(rc) == 2
+res["SEC_sens_noLiang:Recurrent:Colchicine"] = pool(rc[~rc.trial_or_stratum.str.startswith("Liang")])
+print("  Recurrent colchicine excluding Liang 2026 (RoB 2 high):", fmt(res["SEC_sens_noLiang:Recurrent:Colchicine"]))
+SECR.append(dict(stratum="sensitivity", analysis="Recurrent:Colchicine excluding Liang 2026", k=1, trials="Colchicine after PVI (Deftereos)", N=206, est=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["est"], 3), lo=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["lo"], 3), hi=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["hi"], 3), I2=0, HK_lo=None, HK_hi=None))
+pd.DataFrame(SECR).to_csv(os.path.join(HERE, "secondary_strata_pools_v30.csv"), index=False)
+sa = T[T.role == "standalone_incident_AF"]; assert set(sa.trial_or_stratum) >= {"VA-HIT", "Malidze 2025 (colchicine, chronic CAD; Georgia)"}
+# ---------------- 4. regression checks vs v2.9 ----------------
+def chk(key, est, lo, hi, hk=None):
+    m = res[key]; got = [round(m["est"], 2), round(m["lo"], 2), round(m["hi"], 2)]
+    if hk: got += [round(m["HK_lo"], 2), round(m["HK_hi"], 2)]
+    want = [est, lo, hi] + (list(hk) if hk else []); assert got == want, f"{key}: {got} != {want}"; return True
+checks = [chk("RCT:BP", 0.76, 0.62, 0.94, (0.54, 1.07)), chk("RCT:BP_per10", 0.83, 0.71, 0.97, (0.62, 1.11)), chk("RCT:BP_noSPRINT", 0.79, 0.58, 1.08),
+          chk("RCT:BP_noCardio-Sis", 0.80, 0.64, 0.99), chk("RCT:MRA_FINE-HEART", 0.83, 0.71, 0.97), chk("RCT:MRA_HFrEF", 0.62, 0.43, 0.90),
+          chk("MR_v29pool:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_v29pool:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)), chk("MR_v29pool:TSH-lower", 1.15, 1.11, 1.18, (1.08, 1.22))]
+print(f"\nRegression checks vs v2.9 values: {sum(checks)}/{len(checks)} PASS")
+# ---------------- 5. robustness matrix ----------------
+PAIRS = [("Intensive BP lowering", "RCT:BP", "MR_v29pool:SBP-drug-target", "RCT:BP_ECG_only", "SBP-drug-target"),
+         ("Genome-wide SBP (directional contrast)", None, "MR_v29pool:SBP-genome-wide", None, "SBP-genome-wide"),
+         ("MRA / finerenone", "RCT:MRA_FINE-HEART", "MR_v29pool:MRA", "RCT:MRA_FINE-HEART", "MRA"),
+         ("MRA HFrEF summary (supportive)", "RCT:MRA_HFrEF", None, None, None),
+         ("SGLT2i", "RCT:SGLT2i", "MR_v29pool:SGLT2", None, "SGLT2"), ("GLP-1RA", "RCT:GLP1RA", "MR_v29pool:GLP1R", None, "GLP1R"),
+         ("PCSK9i", "RCT:PCSK9i", "MR_v29pool:PCSK9", None, "PCSK9"), ("Statin / HMGCR", "RCT:Statin", "MR_v29pool:HMGCR", None, "HMGCR"),
+         ("RAS inhibition: ACE gene", "RCT:RAS", "MR_v29pool:ACE-gene", None, "ACE-gene"), ("RAS inhibition: AGTR1 gene", "RCT:RAS", "MR_v29pool:AGTR1-gene", None, "AGTR1-gene"), ("Thyroid / TSH-lowering", "RCT:Thyroid", "MR_v29pool:TSH-lower", None, "TSH-lower"),
+         ("PPARG gene (TZD target)", None, "MR_v29pool:PPARG-gene", None, "PPARG-gene"), ("RXRB gene (PPARG heterodimer partner)", None, "MR_v29pool:RXRB-gene", None, "RXRB-gene"), ("HCN4 / ivabradine (positive control)", None, "MR_v29pool:HCN4", None, "HCN4")]
+def cell(m, hk=False):
+    if m is None: return "NA"
+    if hk: return "k=1 (HK not applicable)" if m["k"] == 1 else f"{m['est']:.2f} ({m['HK_lo']:.2f}-{m['HK_hi']:.2f})"
+    return f"{m['est']:.2f} ({m['lo']:.2f}-{m['hi']:.2f}) k={m['k']}"
+def excl(m, hk=False):
+    if m is None: return "NA"
+    lo, hi = (m["HK_lo"], m["HK_hi"]) if (hk and m["k"] > 1) else (m["lo"], m["hi"]); return "yes" if (hi < 1 or lo > 1) else "no"
+RM = []
+for name, rk, mk, dk, cls in PAIRS:
+    r, m = res.get(rk) if rk else None, res.get(mk) if mk else None
+    s, ft = (res.get(f"MR_strict:{cls}"), res.get(f"MR_fulltext:{cls}")) if cls else (None, None)
+    d = res.get(dk) if dk else None
+    dirn = "NA" if (r is None or m is None) else ("concordant" if (r["est"] < 1) == (m["est"] < 1) else "discordant")
+    RM.append(dict(strategy=name, a_REML_RCT=cell(r), a_REML_MR=cell(m), a_RCT_CI_excludes_1=excl(r), a_MR_CI_excludes_1=excl(m),
+                   b_modHK_RCT=cell(r, True), b_modHK_MR=cell(m, True), b_RCT_HK_excludes_1=excl(r, True), b_MR_HK_excludes_1=excl(m, True),
+                   c_strict_cohort_independent_MR=(f"no single estimate; range {decisions[cls]['range']} (k={len(decisions[cls]['candidates'])}, all share UKB)" if cls in NO_SINGLE_REP else cell(s)), c_strict_mode=decisions.get(cls, {}).get("mode", "NA") if cls else "NA", c_MR_excludes_1=excl(s),
+                   d_adjudicated_or_studyECG_RCT=cell(d) if d else "none available", d_excludes_1=excl(d) if d else "NA",
+                   e_fulltext_verified_MR=cell(ft), e_excludes_1=excl(ft), direction_REML=dirn,
+                   minimal_rule_met_REML=("yes" if dirn == "concordant" and "yes" in (excl(r), excl(m)) else "no"),
+                   minimal_rule_met_HK=("yes" if dirn == "concordant" and "yes" in (excl(r, True), excl(m, True)) else "no"),
+                   both_sources_exclude_1_REML=("yes" if excl(r) == excl(m) == "yes" else "no")))
+pd.DataFrame(RM).to_csv(os.path.join(HERE, "robustness_matrix_v30.csv"), index=False)
+print("\nROBUSTNESS MATRIX"); print(pd.DataFrame(RM)[["strategy", "a_REML_RCT", "a_REML_MR", "b_modHK_RCT", "c_strict_cohort_independent_MR", "d_adjudicated_or_studyECG_RCT", "e_fulltext_verified_MR", "minimal_rule_met_REML", "minimal_rule_met_HK"]].to_string())
+json.dump(dict(results={k: v for k, v in res.items() if v is not None}, strict_decisions=decisions, abstract_only_in_dataset=sorted(ABSTRACT_ONLY & set(MR.study_id))),
+          open(os.path.join(HERE, "v30_results.json"), "w"), indent=1, default=float)
+print("\nAll v3.0 assertions passed.")

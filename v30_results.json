@@ -1,0 +1,1240 @@
+{
+ "results": {
+  "MR_v29pool:PCSK9": {
+   "k": 2,
+   "est": 0.7995292545608337,
+   "lo": 0.5949926211426817,
+   "hi": 1.0743780782876438,
+   "I2": 89.54959871812022,
+   "HK_lo": 0.11774259698856947,
+   "HK_hi": 5.429190838729854
+  },
+  "MR_strict:PCSK9": {
+   "k": 2,
+   "est": 0.7995292545608337,
+   "lo": 0.5949926211426817,
+   "hi": 1.0743780782876438,
+   "I2": 89.54959871812022,
+   "HK_lo": 0.11774259698856947,
+   "HK_hi": 5.429190838729854
+  },
+  "MR_fulltext:PCSK9": {
+   "k": 2,
+   "est": 0.7995292545608337,
+   "lo": 0.5949926211426817,
+   "hi": 1.0743780782876438,
+   "I2": 89.54959871812022,
+   "HK_lo": 0.11774259698856947,
+   "HK_hi": 5.429190838729854
+  },
+  "MR_v29pool:HMGCR": {
+   "k": 2,
+   "est": 1.1087972045893553,
+   "lo": 1.0100461346849408,
+   "hi": 1.2172030550749642,
+   "I2": 0.0,
+   "HK_lo": 0.6056544064253012,
+   "HK_hi": 2.029922060934929
+  },
+  "MR_strict:HMGCR": {
+   "k": 2,
+   "est": 1.1087972045893553,
+   "lo": 1.0100461346849408,
+   "hi": 1.2172030550749642,
+   "I2": 0.0,
+   "HK_lo": 0.6056544064253012,
+   "HK_hi": 2.029922060934929
+  },
+  "MR_fulltext:HMGCR": {
+   "k": 2,
+   "est": 1.1087972045893553,
+   "lo": 1.0100461346849408,
+   "hi": 1.2172030550749642,
+   "I2": 0.0,
+   "HK_lo": 0.6056544064253012,
+   "HK_hi": 2.029922060934929
+  },
+  "MR_v29pool:LPL": {
+   "k": 1,
+   "est": 0.854,
+   "lo": 0.816,
+   "hi": 0.894,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:LPL": {
+   "k": 1,
+   "est": 0.854,
+   "lo": 0.816,
+   "hi": 0.894,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:LPL": {
+   "k": 1,
+   "est": 0.854,
+   "lo": 0.816,
+   "hi": 0.894,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:SGLT2": {
+   "k": 4,
+   "est": 0.6706007536212422,
+   "lo": 0.41854070271940275,
+   "hi": 1.074460304184247,
+   "I2": 80.33985389086861,
+   "HK_lo": 0.31192082343125105,
+   "HK_hi": 1.4417292369596968
+  },
+  "MR_fulltext:SGLT2": {
+   "k": 4,
+   "est": 0.6706007536212422,
+   "lo": 0.41854070271940275,
+   "hi": 1.074460304184247,
+   "I2": 80.33985389086861,
+   "HK_lo": 0.31192082343125105,
+   "HK_hi": 1.4417292369596968
+  },
+  "MR_v29pool:PPARG-gene": {
+   "k": 1,
+   "est": 1.61,
+   "lo": 1.38,
+   "hi": 1.87,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:PPARG-gene": {
+   "k": 1,
+   "est": 1.61,
+   "lo": 1.38,
+   "hi": 1.87,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:PPARG-gene": {
+   "k": 1,
+   "est": 1.61,
+   "lo": 1.38,
+   "hi": 1.87,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:RXRB-gene": {
+   "k": 1,
+   "est": 0.88,
+   "lo": 0.82,
+   "hi": 0.94,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:RXRB-gene": {
+   "k": 1,
+   "est": 0.88,
+   "lo": 0.82,
+   "hi": 0.94,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:RXRB-gene": {
+   "k": 1,
+   "est": 0.88,
+   "lo": 0.82,
+   "hi": 0.94,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:Metformin": {
+   "k": 2,
+   "est": 1.1525719212317722,
+   "lo": 0.8493032383994984,
+   "hi": 1.564131600528562,
+   "I2": 0.0,
+   "HK_lo": 0.15922253134159867,
+   "HK_hi": 8.343178709813877
+  },
+  "MR_strict:Metformin": {
+   "k": 1,
+   "est": 0.83,
+   "lo": 0.2,
+   "hi": 3.49,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:Metformin": {
+   "k": 2,
+   "est": 1.1525719212317722,
+   "lo": 0.8493032383994984,
+   "hi": 1.564131600528562,
+   "I2": 0.0,
+   "HK_lo": 0.15922253134159867,
+   "HK_hi": 8.343178709813877
+  },
+  "MR_v29pool:Sulfonylurea": {
+   "k": 1,
+   "est": 0.6,
+   "lo": 0.35,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:Sulfonylurea": {
+   "k": 1,
+   "est": 0.6,
+   "lo": 0.35,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:Sulfonylurea": {
+   "k": 1,
+   "est": 0.6,
+   "lo": 0.35,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:GLP1R": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.71,
+   "hi": 0.85,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:GLP1R": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.71,
+   "hi": 0.85,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:GLP1R": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.71,
+   "hi": 0.85,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:SBP-genome-wide": {
+   "k": 2,
+   "est": 0.8494856792304452,
+   "lo": 0.818003956935073,
+   "hi": 0.882179007937107,
+   "I2": 0.0,
+   "HK_lo": 0.6650168099078803,
+   "HK_hi": 1.0851243283873864
+  },
+  "MR_strict:SBP-genome-wide": {
+   "k": 1,
+   "est": 0.8547008547008548,
+   "lo": 0.819672131147541,
+   "hi": 0.9009009009009008,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:SBP-genome-wide": {
+   "k": 2,
+   "est": 0.8494856792304452,
+   "lo": 0.818003956935073,
+   "hi": 0.882179007937107,
+   "I2": 0.0,
+   "HK_lo": 0.6650168099078803,
+   "HK_hi": 1.0851243283873864
+  },
+  "MR_v29pool:SBP-drug-target": {
+   "k": 1,
+   "est": 0.64,
+   "lo": 0.54,
+   "hi": 0.77,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:SBP-drug-target": {
+   "k": 1,
+   "est": 0.64,
+   "lo": 0.54,
+   "hi": 0.77,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:SBP-drug-target": {
+   "k": 1,
+   "est": 0.64,
+   "lo": 0.54,
+   "hi": 0.77,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:Beta-blocker": {
+   "k": 1,
+   "est": 0.52,
+   "lo": 0.35,
+   "hi": 0.78,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:Beta-blocker": {
+   "k": 1,
+   "est": 0.52,
+   "lo": 0.35,
+   "hi": 0.78,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:Beta-blocker": {
+   "k": 1,
+   "est": 0.52,
+   "lo": 0.35,
+   "hi": 0.78,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:CCB": {
+   "k": 1,
+   "est": 0.5,
+   "lo": 0.36,
+   "hi": 0.7,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:CCB": {
+   "k": 1,
+   "est": 0.5,
+   "lo": 0.36,
+   "hi": 0.7,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:CCB": {
+   "k": 1,
+   "est": 0.5,
+   "lo": 0.36,
+   "hi": 0.7,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:ACE-gene": {
+   "k": 1,
+   "est": 1.23,
+   "lo": 0.28,
+   "hi": 5.42,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:ACE-gene": {
+   "k": 1,
+   "est": 1.23,
+   "lo": 0.28,
+   "hi": 5.42,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:ACE-gene": {
+   "k": 1,
+   "est": 1.23,
+   "lo": 0.28,
+   "hi": 5.42,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:AGTR1-gene": {
+   "k": 1,
+   "est": 1.15,
+   "lo": 0.32,
+   "hi": 4.09,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:AGTR1-gene": {
+   "k": 1,
+   "est": 1.15,
+   "lo": 0.32,
+   "hi": 4.09,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:AGTR1-gene": {
+   "k": 1,
+   "est": 1.15,
+   "lo": 0.32,
+   "hi": 4.09,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:MRA": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.38,
+   "hi": 2.15,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:MRA": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.38,
+   "hi": 2.15,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:MRA": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.38,
+   "hi": 2.15,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:Thiazide": {
+   "k": 1,
+   "est": 1.0,
+   "lo": 0.66,
+   "hi": 1.53,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:Thiazide": {
+   "k": 1,
+   "est": 1.0,
+   "lo": 0.66,
+   "hi": 1.53,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:Thiazide": {
+   "k": 1,
+   "est": 1.0,
+   "lo": 0.66,
+   "hi": 1.53,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:URAT1": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.85,
+   "hi": 0.97,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:URAT1": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.85,
+   "hi": 0.97,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:URAT1": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.85,
+   "hi": 0.97,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:XOi": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.56,
+   "hi": 1.06,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:XOi": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.56,
+   "hi": 1.06,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:XOi": {
+   "k": 1,
+   "est": 0.78,
+   "lo": 0.56,
+   "hi": 1.06,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:TSH-lower": {
+   "k": 3,
+   "est": 1.1461400157646382,
+   "lo": 1.1143035550497389,
+   "hi": 1.1788860672515118,
+   "I2": 2.6490099601397463,
+   "HK_lo": 1.076508399375738,
+   "HK_hi": 1.2202756025858568
+  },
+  "MR_strict:TSH-lower": {
+   "k": 2,
+   "est": 1.1726880189414954,
+   "lo": 1.0813744109655907,
+   "hi": 1.2717123466431723,
+   "I2": 30.985325627123668,
+   "HK_lo": 0.6933359866173673,
+   "HK_hi": 1.9834498948745065
+  },
+  "MR_fulltext:TSH-lower": {
+   "k": 2,
+   "est": 1.1426084678323734,
+   "lo": 1.1104360656328032,
+   "hi": 1.1757129934520352,
+   "I2": 0.0,
+   "HK_lo": 0.9494773677221947,
+   "HK_hi": 1.3750239396377404
+  },
+  "MR_v29pool:HCN4": {
+   "k": 1,
+   "est": 1.08,
+   "lo": 1.04,
+   "hi": 1.13,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:HCN4": {
+   "k": 1,
+   "est": 1.08,
+   "lo": 1.04,
+   "hi": 1.13,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:HCN4": {
+   "k": 1,
+   "est": 1.08,
+   "lo": 1.04,
+   "hi": 1.13,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:GIPR": {
+   "k": 1,
+   "est": 2.164,
+   "lo": 0.962,
+   "hi": 4.866,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:GIPR": {
+   "k": 1,
+   "est": 2.164,
+   "lo": 0.962,
+   "hi": 4.866,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:GIPR": {
+   "k": 1,
+   "est": 2.164,
+   "lo": 0.962,
+   "hi": 4.866,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_v29pool:IL1RN": {
+   "k": 1,
+   "est": 0.99,
+   "lo": 0.96,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_strict:IL1RN": {
+   "k": 1,
+   "est": 0.99,
+   "lo": 0.96,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_fulltext:IL1RN": {
+   "k": 1,
+   "est": 0.99,
+   "lo": 0.96,
+   "hi": 1.03,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_overlap_sens:PCSK9": {
+   "k": 3,
+   "est": 0.8458515710861589,
+   "lo": 0.7072200338555683,
+   "hi": 1.011658106471343,
+   "I2": 81.29329469564625,
+   "HK_lo": 0.5602179860564407,
+   "HK_hi": 1.277118725418505
+  },
+  "MR_overlap_sens:HMGCR": {
+   "k": 3,
+   "est": 1.1304584194185092,
+   "lo": 1.0534918060630258,
+   "hi": 1.2130481041043244,
+   "I2": 0.0,
+   "HK_lo": 0.968339958963044,
+   "HK_hi": 1.319718582513815
+  },
+  "MR_overlap_sens:TSH-lower": {
+   "k": 4,
+   "est": 1.1434213767938703,
+   "lo": 1.1163626114921443,
+   "hi": 1.171136001376547,
+   "I2": 0.0,
+   "HK_lo": 1.0998105565569858,
+   "HK_hi": 1.1887614981639316
+  },
+  "MR_unit_sens:PCSK9:primary_MR105_MR104": {
+   "k": 2,
+   "est": 0.7995292545608337,
+   "lo": 0.5949926211426817,
+   "hi": 1.0743780782876438,
+   "I2": 89.54959871812022,
+   "HK_lo": 0.11774259698856947,
+   "HK_hi": 5.429190838729854
+  },
+  "MR_unit_sens:PCSK9:drop_inferred_MR104_MR105_alone": {
+   "k": 1,
+   "est": 0.68,
+   "lo": 0.57,
+   "hi": 0.81,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_unit_sens:PCSK9:inferred_only_MR104": {
+   "k": 1,
+   "est": 0.92,
+   "lo": 0.85,
+   "hi": 0.99,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "MR_unit_sens:PCSK9:explicit_unit_MR105_MR043": {
+   "k": 2,
+   "est": 0.8005117626416912,
+   "lo": 0.5958322881380154,
+   "hi": 1.0755024440355128,
+   "I2": 90.36215830451401,
+   "HK_lo": 0.1180265561240266,
+   "HK_hi": 5.429448279879583
+  },
+  "MR_unit_sens:PCSK9:per_mmol_MR101FG_MR101NL": {
+   "k": 2,
+   "est": 0.8494881145940341,
+   "lo": 0.7019503136789261,
+   "hi": 1.0280358064867283,
+   "I2": 90.35279840363235,
+   "HK_lo": 0.24662831441920977,
+   "HK_hi": 2.925982195255677
+  },
+  "RCT:BP": {
+   "k": 4,
+   "est": 0.7630813560328412,
+   "lo": 0.6194383652833242,
+   "hi": 0.9400340511014124,
+   "I2": 0.0,
+   "HK_lo": 0.5438829460708265,
+   "HK_hi": 1.070622199375031
+  },
+  "RCT:SGLT2i": {
+   "k": 4,
+   "est": 0.795317944213456,
+   "lo": 0.5661158475361369,
+   "hi": 1.117316597196198,
+   "I2": 80.08429120738394,
+   "HK_lo": 0.4546970105730275,
+   "HK_hi": 1.391103564966872
+  },
+  "RCT:GLP1RA": {
+   "k": 2,
+   "est": 0.8945232001960891,
+   "lo": 0.744460097918133,
+   "hi": 1.074834981655452,
+   "I2": 57.50990413718041,
+   "HK_lo": 0.2720075792502347,
+   "HK_hi": 2.9417259544555945
+  },
+  "RCT:Statin": {
+   "k": 4,
+   "est": 0.9315509842103773,
+   "lo": 0.8047311430237322,
+   "hi": 1.078356720385719,
+   "I2": 0.0,
+   "HK_lo": 0.7345296515799968,
+   "HK_hi": 1.1814189315798003
+  },
+  "RCT:RAS": {
+   "k": 3,
+   "est": 0.8843158033910741,
+   "lo": 0.6808509882694783,
+   "hi": 1.1485838364057457,
+   "I2": 86.77960672525992,
+   "HK_lo": 0.49810701913072236,
+   "HK_hi": 1.5699727369671341
+  },
+  "RCT:Omega3": {
+   "k": 1,
+   "est": 1.6834,
+   "lo": 1.2676863522945336,
+   "hi": 2.2353328048936985,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "RCT:Thyroid": {
+   "k": 1,
+   "est": 0.69,
+   "lo": 0.32,
+   "hi": 1.52,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "RCT:PCSK9i_primary": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.77,
+   "hi": 1.09,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "RCT:MRA_FINE-HEART": {
+   "k": 1,
+   "est": 0.83,
+   "lo": 0.71,
+   "hi": 0.97,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "RCT:MRA_HFrEF": {
+   "k": 1,
+   "est": 0.62,
+   "lo": 0.43,
+   "hi": 0.9,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "RCT:BP_noSPRINT": {
+   "k": 3,
+   "est": 0.7929447577171584,
+   "lo": 0.5799464907223061,
+   "hi": 1.0841713827908839,
+   "I2": 22.739862532042494,
+   "HK_lo": 0.3630288743633285,
+   "HK_hi": 1.7319872693152305
+  },
+  "RCT:BP_noACCORD-BP": {
+   "k": 3,
+   "est": 0.7392889837517592,
+   "lo": 0.5831740950766375,
+   "hi": 0.9371956095287199,
+   "I2": 16.353257125828797,
+   "HK_lo": 0.4183559509421047,
+   "HK_hi": 1.3064190918425456
+  },
+  "RCT:BP_noSTEP": {
+   "k": 3,
+   "est": 0.7351972711317825,
+   "lo": 0.5871694756947808,
+   "hi": 0.9205434714399001,
+   "I2": 0.0,
+   "HK_lo": 0.44880396114292914,
+   "HK_hi": 1.2043454921902608
+  },
+  "RCT:BP_noCardio-Sis": {
+   "k": 3,
+   "est": 0.7964424465781837,
+   "lo": 0.6409596638345395,
+   "hi": 0.9896419486315596,
+   "I2": 0.0,
+   "HK_lo": 0.4944111865882462,
+   "HK_hi": 1.2829818335799827
+  },
+  "RCT:BP_ECG_only": {
+   "k": 2,
+   "est": 0.7703543626233689,
+   "lo": 0.6085583589319545,
+   "hi": 0.9751666956877879,
+   "I2": 0.0,
+   "HK_lo": 0.16707817980264608,
+   "HK_hi": 3.5519051303637577
+  },
+  "RCT:BP_per10": {
+   "k": 4,
+   "est": 0.8311902279867495,
+   "lo": 0.710615714817401,
+   "hi": 0.972223356020478,
+   "I2": 21.12858821923399,
+   "HK_lo": 0.6241003298807007,
+   "HK_hi": 1.1069970035630785
+  },
+  "RCT:BP_per10_ECG_only": {
+   "k": 2,
+   "est": 0.8360029836751522,
+   "lo": 0.7115663809684699,
+   "hi": 0.9822006876751611,
+   "I2": 0.0,
+   "HK_lo": 0.29407336466010714,
+   "HK_hi": 2.376621186082437
+  },
+  "RCT:PCSK9i": {
+   "k": 1,
+   "est": 0.91,
+   "lo": 0.77,
+   "hi": 1.09,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:POAF:Colchicine": {
+   "k": 9,
+   "est": 0.6811745508778757,
+   "lo": 0.5576798821001971,
+   "hi": 0.8320163298992915,
+   "I2": 27.147370102664176,
+   "HK_lo": 0.5383281565304718,
+   "HK_hi": 0.8619255060967839
+  },
+  "SEC:POAF:SGLT2i": {
+   "k": 3,
+   "est": 0.9087219006444033,
+   "lo": 0.6423958122620659,
+   "hi": 1.285462135568687,
+   "I2": 38.718484306577466,
+   "HK_lo": 0.40119372304444323,
+   "HK_hi": 2.058296142931676
+  },
+  "SEC:POAF:MRA": {
+   "k": 1,
+   "est": 0.3846,
+   "lo": 0.1454495634333758,
+   "hi": 1.0170466695872904,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:POAF:Beta-blocker": {
+   "k": 5,
+   "est": 0.5107855458760794,
+   "lo": 0.32499060101717736,
+   "hi": 0.8027982134232072,
+   "I2": 67.60185232703545,
+   "HK_lo": 0.2691956088831522,
+   "HK_hi": 0.9691906749830089
+  },
+  "SEC:POAF:CCB": {
+   "k": 1,
+   "est": 0.61,
+   "lo": 0.3887025125754443,
+   "hi": 0.9573813284015998,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:SGLT2i": {
+   "k": 2,
+   "est": 0.6821411903152651,
+   "lo": 0.31863855442138517,
+   "hi": 1.460327374286812,
+   "I2": 62.439672779455094,
+   "HK_lo": 0.004906718686298227,
+   "HK_hi": 94.83254151579973
+  },
+  "SEC:Recurrent:ARNI": {
+   "k": 1,
+   "est": 0.59,
+   "lo": 0.36,
+   "hi": 0.98,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:Colchicine": {
+   "k": 2,
+   "est": 0.5080536431994049,
+   "lo": 0.2831595189120791,
+   "hi": 0.9115656975259021,
+   "I2": 51.02474822297638,
+   "HK_lo": 0.011482783941620089,
+   "HK_hi": 22.47873910024737
+  },
+  "SEC:Recurrent:Beta-blocker": {
+   "k": 1,
+   "est": 0.8136,
+   "lo": 0.677355816658647,
+   "hi": 0.9771507886848334,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:BP": {
+   "k": 1,
+   "est": 0.94,
+   "lo": 0.65,
+   "hi": 1.38,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:Metformin": {
+   "k": 1,
+   "est": 0.5,
+   "lo": 0.2,
+   "hi": 0.9,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:ARB": {
+   "k": 1,
+   "est": 1.0824,
+   "lo": 0.8593449222878226,
+   "hi": 1.3632336200399255,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC:Recurrent:CCB": {
+   "k": 1,
+   "est": 0.9836,
+   "lo": 0.6033454403216947,
+   "hi": 1.6035289157058743,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  },
+  "SEC_v30pre:POAF:Colchicine": {
+   "k": 8,
+   "est": 0.7167415524030679,
+   "lo": 0.5917607326954831,
+   "hi": 0.8681185225000668,
+   "I2": 19.260063388842333,
+   "HK_lo": 0.568807112386217,
+   "HK_hi": 0.903150543927003
+  },
+  "SEC_sens_noLiang:Recurrent:Colchicine": {
+   "k": 1,
+   "est": 0.6275,
+   "lo": 0.443250853989194,
+   "hi": 0.8881984755401661,
+   "I2": 0.0,
+   "HK_lo": NaN,
+   "HK_hi": NaN
+  }
+ },
+ "strict_decisions": {
+  "PCSK9": {
+   "mode": "pooled strictly cohort-disjoint estimates",
+   "selected": [
+    "MR-105",
+    "MR-104"
+   ],
+   "candidates": [
+    "MR-105",
+    "MR-104"
+   ],
+   "overlapping_dropped": []
+  },
+  "HMGCR": {
+   "mode": "pooled strictly cohort-disjoint estimates",
+   "selected": [
+    "MR-105",
+    "MR-104"
+   ],
+   "candidates": [
+    "MR-105",
+    "MR-104"
+   ],
+   "overlapping_dropped": []
+  },
+  "LPL": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-085"
+   ],
+   "candidates": [
+    "MR-085"
+   ],
+   "overlapping_dropped": []
+  },
+  "SGLT2": {
+   "mode": "no single representative: heterogeneous estimates across UKB-overlapping studies (range reported)",
+   "selected": [],
+   "candidates": [
+    "MR-109",
+    "MR-099",
+    "MR-077",
+    "MR-S00134"
+   ],
+   "overlapping_dropped": [],
+   "range": "0.47-1.11"
+  },
+  "PPARG-gene": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-077"
+   ],
+   "candidates": [
+    "MR-077"
+   ],
+   "overlapping_dropped": []
+  },
+  "RXRB-gene": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-045"
+   ],
+   "candidates": [
+    "MR-045"
+   ],
+   "overlapping_dropped": []
+  },
+  "Metformin": {
+   "mode": "single representative (all candidates share cohorts)",
+   "selected": [
+    "MR-103"
+   ],
+   "candidates": [
+    "MR-103",
+    "MR-S00022"
+   ],
+   "overlapping_dropped": [
+    "MR-S00022"
+   ]
+  },
+  "Sulfonylurea": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-077"
+   ],
+   "candidates": [
+    "MR-077"
+   ],
+   "overlapping_dropped": []
+  },
+  "GLP1R": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-075"
+   ],
+   "candidates": [
+    "MR-075"
+   ],
+   "overlapping_dropped": []
+  },
+  "SBP-genome-wide": {
+   "mode": "single representative (all candidates share cohorts)",
+   "selected": [
+    "MR-143"
+   ],
+   "candidates": [
+    "MR-140",
+    "MR-143"
+   ],
+   "overlapping_dropped": [
+    "MR-140"
+   ]
+  },
+  "SBP-drug-target": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "Beta-blocker": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "CCB": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "ACE-gene": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "AGTR1-gene": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "MRA": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "Thiazide": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-100"
+   ],
+   "candidates": [
+    "MR-100"
+   ],
+   "overlapping_dropped": []
+  },
+  "URAT1": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-044"
+   ],
+   "candidates": [
+    "MR-044"
+   ],
+   "overlapping_dropped": []
+  },
+  "XOi": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-044-XO"
+   ],
+   "candidates": [
+    "MR-044-XO"
+   ],
+   "overlapping_dropped": []
+  },
+  "TSH-lower": {
+   "mode": "pooled strictly cohort-disjoint estimates",
+   "selected": [
+    "MR-154",
+    "MR-182"
+   ],
+   "candidates": [
+    "MR-154",
+    "MR-138",
+    "MR-182"
+   ],
+   "overlapping_dropped": [
+    "MR-138"
+   ]
+  },
+  "HCN4": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-146"
+   ],
+   "candidates": [
+    "MR-146"
+   ],
+   "overlapping_dropped": []
+  },
+  "GIPR": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-S00154"
+   ],
+   "candidates": [
+    "MR-S00154"
+   ],
+   "overlapping_dropped": []
+  },
+  "IL1RN": {
+   "mode": "single study (only candidate)",
+   "selected": [
+    "MR-S00196"
+   ],
+   "candidates": [
+    "MR-S00196"
+   ],
+   "overlapping_dropped": []
+  }
+ },
+ "abstract_only_in_dataset": [
+  "MR-034",
+  "MR-125",
+  "MR-148",
+  "MR-182"
+ ]
+}

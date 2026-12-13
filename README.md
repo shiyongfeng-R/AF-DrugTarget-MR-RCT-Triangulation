@@ -1,0 +1,79 @@
+# AF-DrugTarget-MR-RCT-Triangulation
+
+Reproducibility package for:
+
+> Luo Q, Liu M, Song Y, Zheng X, Shi Y. **Triangulating genetic and randomised evidence for atrial fibrillation prevention: a systematic review and meta-analysis.** *European Heart Journal*. [DOI to be added on acceptance]
+
+- **Registration:** PROSPERO CRD420261613099 (registered retrospectively; record published 12 December 2026)
+- **Package version:** v3.0 (14 December 2026)
+- **Repository:** https://github.com/shiyongfeng-R/AF-DrugTarget-MR-RCT-Triangulation
+- **Corresponding author:** Yongfeng Shi, Department of Cardiology, The Second Hospital of Jilin University
+
+## What this package does
+
+`run_meta_analysis.py` recomputes the meta-analyses reported in the manuscript from the packaged input files:
+
+- random-effects pooling with restricted maximum-likelihood (REML) estimation of between-study variance;
+- modified Hartung–Knapp confidence intervals and DerSimonian–Laird sensitivity estimates;
+- the AF-GWAS underlying-cohort overlap guard and selection of strictly cohort-independent MR estimates;
+- the PCSK9 exposure-unit sensitivity analysis;
+- postoperative and recurrent AF secondary-strata pools;
+- the inference and evidence robustness matrix.
+
+All file paths are resolved relative to the folder containing the script, so the package runs from any location.
+
+## Contents
+
+| File | Role |
+|---|---|
+| `run_meta_analysis.py` | Analysis script |
+| `trial_level_inputs.csv` | Trial and stratum-level inputs (76 rows) |
+| `mr_study_level_inputs.csv` | MR study-level estimates (69 rows) |
+| `af_gwas_case_counts.json` | AF-GWAS case counts and cohort mapping (required input) |
+| `abstract_only_status.json` | Full-text / abstract-only status of MR studies (required input) |
+| `secondary_strata_pools_v30.csv` | Output: postoperative and recurrent AF pools (regenerated on each run) |
+| `pcsk9_unit_sensitivity_v30.csv` | Output: PCSK9 exposure-unit sensitivity analysis (regenerated on each run) |
+| `af_gwas_cohort_overlap_matrix.csv` | Output: AF-GWAS underlying-cohort overlap matrix (regenerated on each run) |
+| `robustness_matrix_v30.csv` | Output: robustness matrix across inference choices (regenerated on each run) |
+| `v30_results.json` | Output: all computed estimates and strict-selection decisions (regenerated on each run) |
+| `verification_output_v30.txt` | Captured console output of a verified standalone run |
+| `prisma_counts_v30.json` | PRISMA flow counts, including the Scopus audit (reference) |
+| `mr_quality_assessment_matrix.csv` | MR quality assessment matrix (reference) |
+| `requirements.txt` | Exact package versions used |
+| `LICENSE` | MIT License |
+
+## Requirements
+
+- Python 3.13.5
+- numpy 2.5.5
+- scipy 1.18.1
+- pandas 3.0.6
+
+Install the dependencies with:
+
+```
+pip install -r requirements.txt
+```
+
+## Run
+
+```
+python3 run_meta_analysis.py
+```
+
+## Expected output
+
+- Exit code 0.
+- `Regression checks vs v2.9 values: 9/9 PASS`
+- `All v3.0 assertions passed.`
+- The console output matches `verification_output_v30.txt`, and the regenerated output files listed above are rewritten in this folder.
+
+Verified on 14 December 2026 from a fresh copy of this folder.
+
+## Scope
+
+This package documents computational reproducibility from the packaged input files. It is distinct from the primary-source data-extraction audit. Independent dual-reviewer verification of the inputs and of the RoB 2 judgements was pending at the time of submission.
+
+## Licence
+
+Code is released under the MIT License (see `LICENSE`). The input data were extracted from published articles and ClinicalTrials.gov records, which remain the property of their respective sources; please cite the original sources when reusing them.
