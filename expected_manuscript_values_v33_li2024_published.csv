@@ -8,8 +8,6 @@ MR_fulltext:HMGCR,2,1.11,1.01,1.22,0,0.61,2.03
 MR_v29pool:LPL,1,0.85,0.82,0.89,0,,
 MR_strict:LPL,1,0.85,0.82,0.89,0,,
 MR_fulltext:LPL,1,0.85,0.82,0.89,0,,
-MR_v29pool:SGLT2,3,0.65,0.37,1.14,87,0.19,2.24
-MR_fulltext:SGLT2,3,0.65,0.37,1.14,87,0.19,2.24
 MR_v29pool:PPARG-gene,1,1.61,1.38,1.87,0,,
 MR_strict:PPARG-gene,1,1.61,1.38,1.87,0,,
 MR_fulltext:PPARG-gene,1,1.61,1.38,1.87,0,,
@@ -53,7 +51,7 @@ MR_fulltext:URAT1,1,0.91,0.85,0.97,0,,
 MR_v29pool:XOi,1,0.78,0.56,1.06,0,,
 MR_strict:XOi,1,0.78,0.56,1.06,0,,
 MR_fulltext:XOi,1,0.78,0.56,1.06,0,,
-MR_v29pool:TSH-lower,3,1.15,1.11,1.18,3,1.08,1.22
+MR_v29pool:TSH-lower,2,1.14,1.11,1.18,0,0.95,1.38
 MR_strict:TSH-lower,1,1.15,1.11,1.19,0,,
 MR_fulltext:TSH-lower,2,1.14,1.11,1.18,0,0.95,1.38
 MR_v29pool:HCN4,1,1.08,1.04,1.13,0,,
@@ -68,9 +66,6 @@ MR_fulltext:IL1RN,1,0.99,0.96,1.03,0,,
 MR_single:SGLT2:MR-099,1,0.47,0.37,0.61,0,,
 MR_single:SGLT2:MR-109,1,0.51,0.27,0.97,0,,
 MR_single:SGLT2:MR-077,1,1.11,0.77,1.59,0,,
-MR_alt_disjoint:SGLT2:MR099_MR077,2,0.71,0.31,1.66,93,0.00,167.73
-MR_alt_disjoint:SGLT2:MR109_MR077,2,0.79,0.37,1.68,77,0.01,106.42
-MR_sens_v33pair:TSH-lower:MR154_MR182,2,1.17,1.08,1.27,31,0.69,1.98
 MR_li2024_recomputed:PCSK9,2,0.80,0.60,1.07,90,0.12,5.31
 MR_li2024_publishedCI:PCSK9,2,0.80,0.59,1.07,90,0.12,5.43
 MR_MR105_alone:PCSK9,1,0.68,0.57,0.81,0,,
@@ -79,7 +74,7 @@ MR_li2024_publishedCI:HMGCR,2,1.11,1.01,1.22,0,0.61,2.03
 MR_MR105_alone:HMGCR,1,1.10,0.84,1.44,0,,
 MR_overlap_sens:PCSK9,3,0.85,0.71,1.01,81,0.56,1.28
 MR_overlap_sens:HMGCR,3,1.13,1.05,1.21,0,0.97,1.32
-MR_overlap_sens:TSH-lower,4,1.14,1.12,1.17,0,1.10,1.19
+MR_overlap_sens:TSH-lower,3,1.14,1.11,1.17,0,1.08,1.20
 MR_unit_sens:PCSK9:primary_MR105_MR104,2,0.80,0.59,1.07,90,0.12,5.43
 MR_unit_sens:PCSK9:MR105_alone,1,0.68,0.57,0.81,0,,
 MR_unit_sens:PCSK9:MR104_alone,1,0.92,0.85,0.99,0,,
@@ -135,5 +130,6 @@ SEC:Recurrent:BP,1,0.94,0.65,1.38,0,,
 SEC:Recurrent:Metformin,1,0.50,0.20,0.90,0,,
 SEC:Recurrent:ARB,1,1.08,0.86,1.36,0,,
 SEC:Recurrent:CCB,1,0.98,0.60,1.60,0,,
+SEC_sens_countsOnly:POAF:Colchicine,7,0.76,0.65,0.88,0,0.63,0.91
 SEC_sens_noKhuri:POAF:Beta-blocker,5,0.51,0.32,0.80,68,0.27,0.97
 SEC_sens_noLiang:Recurrent:Colchicine,1,0.63,0.44,0.89,0,,

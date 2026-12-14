@@ -109,24 +109,6 @@
    "HK_lo": NaN,
    "HK_hi": NaN
   },
-  "MR_v29pool:SGLT2": {
-   "k": 3,
-   "est": 0.6496517776947972,
-   "lo": 0.36943973999183577,
-   "hi": 1.1423985743150888,
-   "I2": 86.6254207577474,
-   "HK_lo": 0.18816478915053678,
-   "HK_hi": 2.242967104352139
-  },
-  "MR_fulltext:SGLT2": {
-   "k": 3,
-   "est": 0.6496517776947972,
-   "lo": 0.36943973999183577,
-   "hi": 1.1423985743150888,
-   "I2": 86.6254207577474,
-   "HK_lo": 0.18816478915053678,
-   "HK_hi": 2.242967104352139
-  },
   "MR_v29pool:PPARG-gene": {
    "k": 1,
    "est": 1.61,
@@ -515,13 +497,13 @@
    "HK_hi": NaN
   },
   "MR_v29pool:TSH-lower": {
-   "k": 3,
-   "est": 1.1461400157646382,
-   "lo": 1.1143035550497389,
-   "hi": 1.1788860672515118,
-   "I2": 2.6490099601397463,
-   "HK_lo": 1.076508399375738,
-   "HK_hi": 1.2202756025858568
+   "k": 2,
+   "est": 1.1426084678323734,
+   "lo": 1.1104360656328032,
+   "hi": 1.1757129934520352,
+   "I2": 0.0,
+   "HK_lo": 0.9494773677221947,
+   "HK_hi": 1.3750239396377404
   },
   "MR_strict:TSH-lower": {
    "k": 1,
@@ -649,33 +631,6 @@
    "HK_lo": NaN,
    "HK_hi": NaN
   },
-  "MR_alt_disjoint:SGLT2:MR099_MR077": {
-   "k": 2,
-   "est": 0.7147841870478908,
-   "lo": 0.3079841386771867,
-   "hi": 1.6589050210447067,
-   "I2": 93.16437779599259,
-   "HK_lo": 0.00304602334685816,
-   "HK_hi": 167.73227775181098
-  },
-  "MR_alt_disjoint:SGLT2:MR109_MR077": {
-   "k": 2,
-   "est": 0.7881556301624192,
-   "lo": 0.3698177641536754,
-   "hi": 1.679717302867552,
-   "I2": 76.74442858635774,
-   "HK_lo": 0.005836893150788791,
-   "HK_hi": 106.42464772081246
-  },
-  "MR_sens_v33pair:TSH-lower:MR154_MR182": {
-   "k": 2,
-   "est": 1.1726880189414954,
-   "lo": 1.0813744109655907,
-   "hi": 1.2717123466431723,
-   "I2": 30.985325627123668,
-   "HK_lo": 0.6933359866173673,
-   "HK_hi": 1.9834498948745065
-  },
   "MR_li2024_recomputed:PCSK9": {
    "k": 2,
    "est": 0.7987201773119978,
@@ -749,13 +704,13 @@
    "HK_hi": 1.3289528460961473
   },
   "MR_overlap_sens:TSH-lower": {
-   "k": 4,
-   "est": 1.1434213767938703,
-   "lo": 1.1163626114921443,
-   "hi": 1.171136001376547,
+   "k": 3,
+   "est": 1.1408390918019478,
+   "lo": 1.1135755355233885,
+   "hi": 1.1687701389486542,
    "I2": 0.0,
-   "HK_lo": 1.0998105565569858,
-   "HK_hi": 1.1887614981639316
+   "HK_lo": 1.0818416540224707,
+   "HK_hi": 1.203053911396593
   },
   "MR_unit_sens:PCSK9:primary_MR105_MR104": {
    "k": 2,
@@ -1252,6 +1207,15 @@
    "HK_lo": NaN,
    "HK_hi": NaN
   },
+  "SEC_sens_countsOnly:POAF:Colchicine": {
+   "k": 7,
+   "est": 0.7566050902592577,
+   "lo": 0.6521899528619088,
+   "hi": 0.8777370152579262,
+   "I2": 0.0,
+   "HK_lo": 0.6285653745135354,
+   "HK_hi": 0.9107266894064212
+  },
   "SEC_sens_noKhuri:POAF:Beta-blocker": {
    "k": 5,
    "est": 0.5107855458760794,
@@ -1520,8 +1484,10 @@
   }
  },
  "not_pooled": {
+  "MR_v29pool:SGLT2": "exposure unit: HbA1c SD definitions not verifiably equivalent (Li 2024/Huang 2025: '6.75 mmol/mol or 1.09%'; Li 2023: not stated); three estimates reported separately",
   "MR_v29pool:Metformin": "unit: per metformin-proxied effect | per metformin-proxied hba1c lowering",
   "MR_fulltext:Metformin": "unit: per metformin-proxied effect | per metformin-proxied hba1c lowering",
+  "MR_v29pool:TSH-lower": "measure: MR-182 (HR) listed separately",
   "MR_fulltext:TSH-lower": "measure: MR-182 (HR) listed separately",
   "SEC:POAF:Colchicine": "HR and RR not combined; COP-AF pilot (lung resection) (adjusted HR) listed separately",
   "SEC:Recurrent:SGLT2i": "HR and RR not combined; DARE-AF (12 mo) (HR) listed separately",

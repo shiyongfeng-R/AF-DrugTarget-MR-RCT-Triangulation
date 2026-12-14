@@ -11,4 +11,5 @@ secondary_Recurrent,Recurrent:BP,1,SMAC-AF,184,0.94,0.65,1.38,0,,
 secondary_Recurrent,Recurrent:Metformin,1,META-AF,99,0.5,0.2,0.9,0,,
 secondary_Recurrent,Recurrent:ARB,1,CAPRAF (candesartan after cardioversion),137,1.082,0.859,1.363,0,,
 secondary_Recurrent,Recurrent:CCB,1,PRUF (verapamil arm after PVI),121,0.984,0.603,1.604,0,,
+sensitivity,"POAF:Colchicine, seven count-based trials (published-RR trial removed)",7,"COP-AF; COCS; END-AF; COPPS-2; Colchicine post-CABG (Brazil); END-AF Low Dose; Sarzaeem 2014 (colchicine, CABG; Iran)",4677,0.757,0.652,0.878,0,0.63,0.91
 sensitivity,POAF:Beta-blocker excluding Khuri 1987,5,"Landiolol low-dose ICU (NCT04607122); Landiolol CABG (JTCVS 2011); Landiolol OPCAB; Landiolol oesophagectomy; Lucio 2004 (oral metoprolol, CABG)",894,0.511,0.325,0.803,68,0.27,0.97
