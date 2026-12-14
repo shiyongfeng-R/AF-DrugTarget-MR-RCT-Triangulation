@@ -14,7 +14,7 @@ LPL              v2.9-candidates 0.85 (0.82-0.89) k=1 I2=0%
                  STRICT [single study (only candidate): MR-085] 0.85 (0.82-0.89) k=1 I2=0%
                  full-text-only 0.85 (0.82-0.89) k=1 I2=0%
 SGLT2            v2.9-candidates 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24
-                 STRICT [pooled strictly cohort-disjoint estimates: MR-099, MR-077] 0.71 (0.31-1.66) k=2 I2=93% HK 0.00-167.73
+                 STRICT [not pooled: HbA1c SD definitions not verifiably equivalent (Li 2024/Huang 2025: '6.75 mmol/mol or 1.09%'; Li 2023: not stated); three estimates reported separately: ] no estimate
                  full-text-only 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24
 PPARG-gene       v2.9-candidates 1.61 (1.38-1.87) k=1 I2=0%
                  STRICT [single study (only candidate): MR-077] 1.61 (1.38-1.87) k=1 I2=0%
@@ -22,9 +22,11 @@ PPARG-gene       v2.9-candidates 1.61 (1.38-1.87) k=1 I2=0%
 RXRB-gene        v2.9-candidates 0.88 (0.82-0.94) k=1 I2=0%
                  STRICT [single study (only candidate): MR-045] 0.88 (0.82-0.94) k=1 I2=0%
                  full-text-only 0.88 (0.82-0.94) k=1 I2=0%
-Metformin        v2.9-candidates 1.15 (0.85-1.56) k=2 I2=0% HK 0.16-8.34
+  not pooled (MR_v29pool:Metformin): mixed inputs -> unit: per metformin-proxied effect | per metformin-proxied hba1c lowering
+  not pooled (MR_fulltext:Metformin): mixed inputs -> unit: per metformin-proxied effect | per metformin-proxied hba1c lowering
+Metformin        v2.9-candidates no estimate
                  STRICT [single representative (all candidates share cohorts): MR-103] 0.83 (0.20-3.49) k=1 I2=0%
-                 full-text-only 1.15 (0.85-1.56) k=2 I2=0% HK 0.16-8.34
+                 full-text-only no estimate
 Sulfonylurea     v2.9-candidates 0.60 (0.35-1.03) k=1 I2=0%
                  STRICT [single study (only candidate): MR-077] 0.60 (0.35-1.03) k=1 I2=0%
                  full-text-only 0.60 (0.35-1.03) k=1 I2=0%
@@ -62,7 +64,7 @@ XOi              v2.9-candidates 0.78 (0.56-1.06) k=1 I2=0%
                  STRICT [single study (only candidate): MR-044-XO] 0.78 (0.56-1.06) k=1 I2=0%
                  full-text-only 0.78 (0.56-1.06) k=1 I2=0%
 TSH-lower        v2.9-candidates 1.15 (1.11-1.18) k=3 I2=3% HK 1.08-1.22
-                 STRICT [pooled strictly cohort-disjoint estimates: MR-154, MR-182] 1.17 (1.08-1.27) k=2 I2=31% HK 0.69-1.98
+                 STRICT [single representative (all candidates share cohorts): MR-154] 1.15 (1.11-1.19) k=1 I2=0%
                  full-text-only 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
 HCN4             v2.9-candidates 1.08 (1.04-1.13) k=1 I2=0%
                  STRICT [single study (only candidate): MR-146] 1.08 (1.04-1.13) k=1 I2=0%
@@ -76,7 +78,7 @@ IL1RN            v2.9-candidates 0.99 (0.96-1.03) k=1 I2=0%
   SGLT2 alternative disjoint pair MR-109 + MR-077: 0.79 (0.37-1.68) k=2 I2=77% HK 0.01-106.42; range of the three HbA1c-scaled studies 0.47-1.11
   SGLT2 HbA1c MR overlap-tolerant pool (sensitivity; MR-099 and MR-109 share AFGen): 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24 [v3.0 with Chen 2024: 0.67 (0.42-1.07) k=4]
   Chen 2024 (MR-S00134; urinary-sodium SLC5A2 instrument; listed separately, not pooled): 0.81 (0.30-2.19)
-TSH strict (presumed CGPS-disjoint): 1.17 (1.08-1.27) k=2 I2=31% HK 0.69-1.98 | full-text-verified only: 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
+TSH strict (Larsson 2019 alone): 1.15 (1.11-1.19) k=1 I2=0% | full-text-verified only: 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
   PCSK9 MR-105 + MR-104, recomputed MR-104 SE: 0.80 (0.60-1.07) k=2 I2=90% HK 0.12-5.31 | published-CI-derived SE: 0.80 (0.59-1.07) k=2 I2=90% HK 0.12-5.43
   HMGCR MR-105 + MR-104, recomputed MR-104 SE: 1.11 (1.01-1.23) k=2 I2=0% HK 0.58-2.11 | published-CI-derived SE: 1.11 (1.01-1.22) k=2 I2=0% HK 0.61-2.03
   overlap-tolerant sensitivity PCSK9 + ['MR-043']: 0.85 (0.71-1.01) k=3 I2=81% HK 0.56-1.27
@@ -110,6 +112,8 @@ MRA HFrEF summary (Raveendra, AE-dominant; RR):            0.62 (0.43-0.90) k=1 
   BP study-ECG-ascertained only (SPRINT + ACCORD-BP): 0.77 (0.61-0.98) k=2 I2=0% HK 0.17-3.55
   BP per 10 mmHg (exploratory; Cardio-Sis dSBP 3.8 mmHg -> x2.6 extrapolation): 0.83 (0.71-0.97) k=4 I2=21% HK 0.62-1.11
   BP per 10 mmHg, ECG-only: 0.84 (0.71-0.98) k=2 I2=0% HK 0.29-2.38
+PCSK9i Tier 3 SAE RR pool (6 trials): 0.92 (0.76-1.10) k=6 I2=0% HK 0.72-1.17
+Ivabradine Tier 3 SAE RR pool (3 trials): 1.19 (0.92-1.53) k=3 I2=77% HK 0.68-2.08
 
 Recurrent-AF stratum (not triangulated; per trial):
   DARE-AF (12 mo)                          0.97 (0.55-1.72)
@@ -123,12 +127,14 @@ Recurrent-AF stratum (not triangulated; per trial):
   PRUF (verapamil arm after PVI)           0.98 (0.60-1.60)
 
 Secondary strata pools (REML; modified HK; not triangulated):
-  POAF:Colchicine          N=  4940 0.68 (0.56-0.83) k=9 I2=27% HK 0.54-0.86
+  POAF:Colchicine: COP-AF pilot (lung resection) (adjusted HR) listed separately: 0.69 (0.20-2.34) k=1 I2=0%
+  POAF:Colchicine          N=  4840 0.68 (0.55-0.83) k=8 I2=36% HK 0.53-0.87
   POAF:SGLT2i              N=  1010 0.91 (0.64-1.29) k=3 I2=39% HK 0.40-2.06
   POAF:MRA                 N=   130 0.38 (0.15-1.02) k=1 I2=0%
   POAF:Beta-blocker        N=  1035 0.52 (0.36-0.77) k=6 I2=60% HK 0.32-0.87
   POAF:CCB                 N=   330 0.61 (0.39-0.96) k=1 I2=0%
-  Recurrent:SGLT2i         N=   307 0.68 (0.32-1.46) k=2 I2=62% HK 0.00-94.83
+  Recurrent:SGLT2i: DARE-AF (12 mo) (HR) listed separately: 0.97 (0.55-1.72) k=1 I2=0%
+  Recurrent:SGLT2i: Lian 2025 (dapagliflozin, paroxysmal AF + HFpEF) (RR) listed separately, no pool
   Recurrent:ARNI           N=   240 0.59 (0.36-0.98) k=1 I2=0%
   Recurrent:Colchicine     N=   206 0.63 (0.44-0.89) k=1 I2=0%
   Recurrent:Beta-blocker   N=   394 0.81 (0.68-0.98) k=1 I2=0%
@@ -138,32 +144,33 @@ Secondary strata pools (REML; modified HK; not triangulated):
   Recurrent:CCB            N=   121 0.98 (0.60-1.60) k=1 I2=0%
   POAF beta-blocker excluding Khuri 1987 (arm counts derived from percentages): 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97
   Khuri 1987 fold-in: POAF beta-blocker 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97 -> 0.52 (0.36-0.77) k=6 I2=60% HK 0.32-0.87
+  not pooled (SEC_sens_withLiang:Recurrent:Colchicine): mixed inputs -> af_data_type: publication AF outcome | publication outcome: composite AF/AT/AFL recurrence
   Recurrent colchicine (primary; Liang 2026 excluded, design unconfirmed): 0.63 (0.44-0.89) k=1 I2=0%
-  Recurrent colchicine sensitivity INCLUDING Liang 2026: 0.51 (0.28-0.91) k=2 I2=51% HK 0.01-22.48
+  Recurrent colchicine sensitivity INCLUDING Liang 2026: no estimate
 
-Regression checks vs v2.9 values: 9/9 PASS
+Regression checks vs v2.9 values: 11/11 PASS
 
 ROBUSTNESS MATRIX
-                                                                                     strategy            a_REML_RCT             a_REML_MR              b_modHK_RCT c_strict_cohort_independent_MR d_adjudicated_or_studyECG_RCT e_fulltext_verified_MR minimal_rule_met_REML minimal_rule_met_HK
-0                                                                       Intensive BP lowering  0.76 (0.62-0.94) k=4  0.64 (0.54-0.77) k=1         0.76 (0.54-1.07)           0.64 (0.54-0.77) k=1          0.77 (0.61-0.98) k=2   0.64 (0.54-0.77) k=1                   yes                 yes
-1   Genome-wide SBP (directional contrast; MR-140 and MR-143 share UKB and AFGen, not pooled)                    NA  0.85 (0.82-0.90) k=1                       NA           0.85 (0.82-0.90) k=1                none available   0.85 (0.82-0.88) k=2                    no                  no
-2                                                                            MRA / finerenone  0.83 (0.71-0.97) k=1  0.91 (0.38-2.15) k=1  k=1 (HK not applicable)           0.91 (0.38-2.15) k=1          0.83 (0.71-0.97) k=1   0.91 (0.38-2.15) k=1                   yes                 yes
-3                                                              MRA HFrEF summary (supportive)  0.62 (0.43-0.90) k=1                    NA  k=1 (HK not applicable)                             NA                none available                     NA                    no                  no
-4                                                                                      SGLT2i  0.80 (0.57-1.12) k=4  0.65 (0.37-1.14) k=3         0.80 (0.45-1.39)           0.71 (0.31-1.66) k=2                none available   0.65 (0.37-1.14) k=3                    no                  no
-5                                                                                     GLP-1RA  0.89 (0.74-1.07) k=2  0.78 (0.71-0.85) k=1         0.89 (0.27-2.94)           0.78 (0.71-0.85) k=1                none available   0.78 (0.71-0.85) k=1                   yes                 yes
-6                                                                                      PCSK9i  0.91 (0.77-1.09) k=1  0.80 (0.60-1.07) k=2  k=1 (HK not applicable)           0.80 (0.60-1.07) k=2                none available   0.80 (0.60-1.07) k=2                    no                  no
-7                                                                              Statin / HMGCR  0.93 (0.80-1.08) k=4  1.11 (1.01-1.23) k=2         0.93 (0.73-1.18)           1.11 (1.01-1.23) k=2                none available   1.11 (1.01-1.23) k=2                    no                  no
-8                                                                    RAS inhibition: ACE gene  0.88 (0.68-1.15) k=3  1.23 (0.28-5.42) k=1         0.88 (0.50-1.57)           1.23 (0.28-5.42) k=1                none available   1.23 (0.28-5.42) k=1                    no                  no
-9                                                                  RAS inhibition: AGTR1 gene  0.88 (0.68-1.15) k=3  1.15 (0.32-4.09) k=1         0.88 (0.50-1.57)           1.15 (0.32-4.09) k=1                none available   1.15 (0.32-4.09) k=1                    no                  no
-10                                                                     Thyroid / TSH-lowering  0.69 (0.32-1.52) k=1  1.17 (1.08-1.27) k=2  k=1 (HK not applicable)           1.17 (1.08-1.27) k=2                none available   1.14 (1.11-1.18) k=2                    no                  no
-11                                                                    PPARG gene (TZD target)                    NA  1.61 (1.38-1.87) k=1                       NA           1.61 (1.38-1.87) k=1                none available   1.61 (1.38-1.87) k=1                    no                  no
-12                                                      RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA           0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
-13                                                       HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA           1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
+                                                                                     strategy            a_REML_RCT             a_REML_MR              b_modHK_RCT               c_strict_cohort_independent_MR d_adjudicated_or_studyECG_RCT e_fulltext_verified_MR minimal_rule_met_REML minimal_rule_met_HK
+0                                                                       Intensive BP lowering  0.76 (0.62-0.94) k=4  0.64 (0.54-0.77) k=1         0.76 (0.54-1.07)                         0.64 (0.54-0.77) k=1          0.77 (0.61-0.98) k=2   0.64 (0.54-0.77) k=1                   yes                 yes
+1   Genome-wide SBP (directional contrast; MR-140 and MR-143 share UKB and AFGen, not pooled)                    NA  0.85 (0.82-0.90) k=1                       NA                         0.85 (0.82-0.90) k=1                none available   0.85 (0.82-0.88) k=2                    no                  no
+2                                                                            MRA / finerenone  0.83 (0.71-0.97) k=1  0.91 (0.38-2.15) k=1  k=1 (HK not applicable)                         0.91 (0.38-2.15) k=1          0.83 (0.71-0.97) k=1   0.91 (0.38-2.15) k=1                   yes                 yes
+3                                                              MRA HFrEF summary (supportive)  0.62 (0.43-0.90) k=1                    NA  k=1 (HK not applicable)                                           NA                none available                     NA                    no                  no
+4                                                                                      SGLT2i  0.80 (0.57-1.12) k=4                    NA         0.80 (0.45-1.39)  not pooled; three estimates 0.47-1.11 (k=3)                none available   0.65 (0.37-1.14) k=3                    no                  no
+5                                                                                     GLP-1RA  0.89 (0.74-1.07) k=2  0.78 (0.71-0.85) k=1         0.89 (0.27-2.94)                         0.78 (0.71-0.85) k=1                none available   0.78 (0.71-0.85) k=1                   yes                 yes
+6                                                                                      PCSK9i  0.91 (0.77-1.09) k=1  0.80 (0.60-1.07) k=2  k=1 (HK not applicable)                         0.80 (0.60-1.07) k=2                none available   0.80 (0.60-1.07) k=2                    no                  no
+7                                                                              Statin / HMGCR  0.93 (0.80-1.08) k=4  1.11 (1.01-1.23) k=2         0.93 (0.73-1.18)                         1.11 (1.01-1.23) k=2                none available   1.11 (1.01-1.23) k=2                    no                  no
+8                                                                    RAS inhibition: ACE gene  0.88 (0.68-1.15) k=3  1.23 (0.28-5.42) k=1         0.88 (0.50-1.57)                         1.23 (0.28-5.42) k=1                none available   1.23 (0.28-5.42) k=1                    no                  no
+9                                                                  RAS inhibition: AGTR1 gene  0.88 (0.68-1.15) k=3  1.15 (0.32-4.09) k=1         0.88 (0.50-1.57)                         1.15 (0.32-4.09) k=1                none available   1.15 (0.32-4.09) k=1                    no                  no
+10                                                                     Thyroid / TSH-lowering  0.69 (0.32-1.52) k=1  1.15 (1.11-1.19) k=1  k=1 (HK not applicable)                         1.15 (1.11-1.19) k=1                none available   1.14 (1.11-1.18) k=2                    no                  no
+11                                                                    PPARG gene (TZD target)                    NA  1.61 (1.38-1.87) k=1                       NA                         1.61 (1.38-1.87) k=1                none available   1.61 (1.38-1.87) k=1                    no                  no
+12                                                      RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA                         0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
+13                                                       HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA                         1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
 
-Pinned expected values (expected_manuscript_values_v32.csv): 119/119 PASS
+Pinned expected values (expected_manuscript_values_v33.csv): 123/123 PASS
 
-All v3.0 assertions passed.
+All v3.0-v3.3 assertions passed.
 all pooled k>=2 analyses covered
 
-ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 46 pooled analyses (k>=2) -> estimator_sensitivity_v32.csv; pinned 46x6 values PASS
-All v3.2 assertions passed.
+ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 43 pooled analyses (k>=2) -> estimator_sensitivity_v33.csv; pinned 43x6 values PASS
+All v3.3 assertions passed.

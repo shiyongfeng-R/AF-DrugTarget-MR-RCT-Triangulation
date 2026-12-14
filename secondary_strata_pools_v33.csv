@@ -1,10 +1,9 @@
 stratum,analysis,k,trials,N,est,lo,hi,I2,HK_lo,HK_hi
-secondary_POAF,POAF:Colchicine,9,"COP-AF; COCS; END-AF; COPPS-2; COP-AF pilot (lung resection); Colchicine post-CABG (Brazil); END-AF Low Dose; Colchicine on-pump CABG (Iran); Sarzaeem 2014 (colchicine, CABG; Iran)",4940,0.681,0.558,0.832,27,0.54,0.86
+secondary_POAF,POAF:Colchicine,8,"COP-AF; COCS; END-AF; COPPS-2; Colchicine post-CABG (Brazil); END-AF Low Dose; Colchicine on-pump CABG (Iran); Sarzaeem 2014 (colchicine, CABG; Iran)",4840,0.679,0.552,0.835,36,0.53,0.87
 secondary_POAF,POAF:SGLT2i,3,Dapagliflozin cardiac surgery (JAMA 2026); POST-CABGDM; Empagliflozin valve surgery,1010,0.909,0.642,1.285,39,0.4,2.06
 secondary_POAF,POAF:MRA,1,Spironolactone CABG,130,0.385,0.145,1.017,0,,
 secondary_POAF,POAF:Beta-blocker,6,"Landiolol low-dose ICU (NCT04607122); Landiolol CABG (JTCVS 2011); Landiolol OPCAB; Landiolol oesophagectomy; Lucio 2004 (oral metoprolol, CABG); Khuri 1987 (oral nadolol, CABG)",1035,0.524,0.356,0.772,60,0.32,0.87
 secondary_POAF,POAF:CCB,1,Diltiazem thoracic surgery,330,0.61,0.389,0.957,0,,
-secondary_Recurrent,Recurrent:SGLT2i,2,"DARE-AF (12 mo); Lian 2025 (dapagliflozin, paroxysmal AF + HFpEF)",307,0.682,0.319,1.46,62,0.0,94.83
 secondary_Recurrent,Recurrent:ARNI,1,FUNCTION,240,0.59,0.36,0.98,0,,
 secondary_Recurrent,Recurrent:Colchicine,1,Colchicine after PVI (Deftereos),206,0.627,0.443,0.888,0,,
 secondary_Recurrent,Recurrent:Beta-blocker,1,Metoprolol CR/XL after cardioversion,394,0.814,0.677,0.977,0,,
@@ -12,5 +11,4 @@ secondary_Recurrent,Recurrent:BP,1,SMAC-AF,184,0.94,0.65,1.38,0,,
 secondary_Recurrent,Recurrent:Metformin,1,META-AF,99,0.5,0.2,0.9,0,,
 secondary_Recurrent,Recurrent:ARB,1,CAPRAF (candesartan after cardioversion),137,1.082,0.859,1.363,0,,
 secondary_Recurrent,Recurrent:CCB,1,PRUF (verapamil arm after PVI),121,0.984,0.603,1.604,0,,
-sensitivity,Recurrent:Colchicine including Liang 2026 (design unconfirmed),2,Colchicine after PVI (Deftereos); Liang 2026 (colchicine after RFA; J Chin Physician),360,0.508,0.283,0.912,51,0.01,22.48
 sensitivity,POAF:Beta-blocker excluding Khuri 1987,5,"Landiolol low-dose ICU (NCT04607122); Landiolol CABG (JTCVS 2011); Landiolol OPCAB; Landiolol oesophagectomy; Lucio 2004 (oral metoprolol, CABG)",894,0.511,0.325,0.803,68,0.27,0.97

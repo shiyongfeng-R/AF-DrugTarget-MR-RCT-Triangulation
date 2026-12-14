@@ -12,8 +12,9 @@
   "note": "abstract_only; PMID 32223966 verified correct (PubMed title/abstract match). The mismatch was the PMCID linkage PMC7611848 (unrelated thyroid MR manuscript), corrected; publisher PDF still needed"
  },
  "MR-182": {
-  "status_v30": "abstract_only",
-  "note": "abstract_only (Atherosclerosis 2023; no OA full text found)"
+  "status_v30": "full_text",
+  "note": "abstract_only (Atherosclerosis 2023; no OA full text found)",
+  "note_v33": "Full text archived (references_fulltext/056_Dalila_2023_37263031.pdf; body checked 15 Dec 2026): one-sample MR in the Copenhagen General Population Study, HR 1.28 (1.08-1.52) per 1-SD genetically lower TSH (Results 3.5)."
  },
  "MR-102": {
   "status_v30": "abstract_only",
