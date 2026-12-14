@@ -1,0 +1,46 @@
+{
+ "run_at": "2026-12-14 Samoa (UTC+13)",
+ "why": "RCT-direction retry of the supplementary search without a mandatory AF term in title/abstract (the first attempt timed out in Europe PMC; this run used paged NCBI E-utilities).",
+ "steps": [
+  {
+   "source": "PubMed",
+   "string": "randomized controlled trial[pt] AND (PCSK9[tiab] OR evolocumab[tiab] OR alirocumab[tiab] OR inclisiran[tiab] OR ezetimibe[tiab] OR \"bempedoic acid\"[tiab] OR statin*[tiab] OR CETP[tiab] OR obicetrapib[tiab] OR \"omega-3\"[tiab] OR icosapent[tiab] OR fibrate*[tiab] OR SGLT2[tiab] OR gliflozin*[tiab] OR \"GLP-1\"[tiab] OR semaglutide[tiab] OR liraglutide[tiab] OR tirzepatide[tiab] OR metformin[tiab] OR colchicine[tiab] OR finerenone[tiab] OR spironolactone[tiab] OR eplerenone[tiab] OR \"mineralocorticoid receptor antagonist*\"[tiab] OR \"ACE inhibitor*\"[tiab] OR sartan*[tiab] OR sacubitril[tiab] OR beta-blocker*[tiab] OR canakinumab[tiab] OR methotrexate[tiab] OR levothyroxine[tiab] OR allopurinol[tiab] OR febuxostat[tiab] OR \"blood pressure lowering\"[tiab] OR \"intensive blood pressure\"[tiab]) NOT (\"atrial fibrillation\"[tiab] OR \"atrial flutter\"[tiab] OR arrhythmia*[tiab] OR \"atrial arrhythmia*\"[tiab]) AND 2000:2026[dp]",
+   "count": 19167,
+   "note": "RCTs on the nine Raveendra classes plus uncovered classes, AF/flutter/arrhythmia absent from title/abstract; too large to screen, so PMC full-text AF phrasing was used as the filter"
+  },
+  {
+   "source": "PMC E-utilities (full text)",
+   "string": "(randomized controlled trial[Title/Abstract] OR randomised[Title/Abstract] OR \"randomized\"[Title/Abstract]) AND (PCSK9[Title/Abstract] OR evolocumab[Title/Abstract] OR alirocumab[Title/Abstract] OR inclisiran[Title/Abstract] OR ezetimibe[Title/Abstract] OR bempedoic[Title/Abstract] OR statin*[Title/Abstract] OR CETP[Title/Abstract] OR omega-3[Title/Abstract] OR icosapent[Title/Abstract] OR SGLT2[Title/Abstract] OR gliflozin*[Title/Abstract] OR semaglutide[Title/Abstract] OR liraglutide[Title/Abstract] OR tirzepatide[Title/Abstract] OR GLP-1[Title/Abstract] OR metformin[Title/Abstract] OR colchicine[Title/Abstract] OR finerenone[Title/Abstract] OR spironolactone[Title/Abstract] OR eplerenone[Title/Abstract] OR sacubitril[Title/Abstract] OR beta-blocker*[Title/Abstract] OR canakinumab[Title/Abstract] OR methotrexate[Title/Abstract] OR levothyroxine[Title/Abstract] OR allopurinol[Title/Abstract] OR febuxostat[Title/Abstract]) AND (\"new-onset atrial fibrillation\"[All Fields] OR \"incident atrial fibrillation\"[All Fields] OR \"atrial fibrillation or flutter\"[All Fields] OR \"atrial fibrillation and flutter\"[All Fields]) AND 2000:2026[pdat]",
+   "count": 430
+  },
+  {
+   "step": "PMC->PMID (idconv) and PubMed title/abstract has no AF/flutter/arrhythmia",
+   "count": 241
+  },
+  {
+   "step": "PMIDs not already in Scopus set or trial inputs",
+   "count": 241
+  },
+  {
+   "step": "PubMed publication type RCT/clinical trial and not review/meta-analysis",
+   "count": 59
+  },
+  {
+   "step": "full texts attempted (31); retrieved and searched for AF results",
+   "count": 11,
+   "not_retrievable": 20
+  }
+ ],
+ "candidates": [
+  {
+   "pmid": "34996756",
+   "title": "Atorvastatin versus placebo in patients with covid-19 in intensive care: randomized controlled trial.",
+   "why": "CANDIDATE: INSPIRATION-S (atorvastatin vs placebo, COVID-19 ICU; BMJ 2022): 30-day incident AF 2 vs 4 patients, OR 0.51 (0.09-2.87) as a secondary outcome - needs human full-text check for eligibility (acute-illness setting; likely sensitivity/narrative only)"
+  }
+ ],
+ "not_eligible_secondary_analyses": [
+  "REDUCE-IT USA (PMID 31707829)",
+  "PARADIGM-HF age (PMID 26231885)"
+ ],
+ "limitations": "Phrase filter ('new-onset/incident AF', 'AF or flutter', 'AF and flutter') can miss AF reported as 'atrial fibrillation' adverse events; ~20 shortlisted full texts could not be retrieved; single screener; nothing folded into analyses."
+}

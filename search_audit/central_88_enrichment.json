@@ -1,0 +1,714 @@
+{
+ "1": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "2": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Sacubitril/Valsartan",
+   "Standard Care"
+  ],
+  "outcomes": [
+   "The difference in the proportion of late atrial tachyarrhythmia recurrence between the two treatment groups.",
+   "The difference in the proportion of early atrial tachyarrhythmia recurrence between the two treatment groups.",
+   "Changes in office and 24-hour ambulatory blood pressure from baseline to 12 months.",
+   "Changes in NT-proBNP from baseline to 12 months.",
+   "Changes in left atrial global longitudinal strain from baseline to 12 months.",
+   "Changes in atrial fibrosis imaging in the CMR or [68Ga]FAPI-PET-CMR sub-cohort from baseline to 12 months."
+  ]
+ },
+ "3": {
+  "kind": "pubmed",
+  "pmid": "42663341",
+  "ptitle": "Metformin as an Adjunctive Therapy to Catheter Ablation of Atrial Fibrillation (META-AF).",
+  "abstract": "Obesity is a prevalent risk factor for recurrent atrial fibrillation (AF) after catheter ablation. Experimental and observational studies suggest that metformin may reduce the risk of AF. To determine the effect of metformin on recurrent atrial arrhythmias after catheter ablation for AF. In this single-center, randomized, open-label trial, patients undergoing AF ablation with body mass index (BMI) > 25 kg/m2 and without diabetes were randomized (1:1) to metformin or usual care before ablation. Metformin was titrated to the maximum tolerated dose and continued for 1 year after ablation. All patients received handheld electrocardiogram monitors in addition to usual clinical monitoring. The primary endpoint was freedom from recurrent atrial arrhythmia assessed at 12 months after ablation with a 3-month blanking period. Of 99 participants (mean age 63 ± 9.5 years, 70% men, BMI 32 ± 5.4 kg/m2, A1c 5.7 ± 0.5, 46% paroxysmal, and 22% prior ablation), 49 were randomized to metformin and 50 to usual care. At 12 months, the primary endpoint occurred in 38 (78%) of the metformin group and 29 (58%) of the usual care group (HR: 0.5; 95% CI: 0.2-0.9; P = 0.04). In the year after ablation, AF burden was lower in the metformin group (IQR: 0%-0%; median 0%) compared with usual care (IQR: 0%-25%; median 0%) (P = 0.03). Antiarrhythmic drugs were used in 4 of 49 patients (8%) in the metformin group and in 9 of 50 patients (18%) in the control group after ablation. In patients with AF, elevated BMI, and without diabetes, treatment with metformin may reduce recurrent atrial arrhythmias after ablation. These findings require confirmation in larger trials.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "4": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Metoprolol succinate",
+   "Amiodarone"
+  ],
+  "outcomes": [
+   "New-Onset Atrial Fibrillation",
+   "Freedom from Atrial Arrhythmias",
+   "Safety Endpoint",
+   "Clinical Efficacy Endpoint",
+   "Drug Tolerability"
+  ]
+ },
+ "5": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "6": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Colchicine",
+   "Amiodarone",
+   "Posterior pericardiotomy"
+  ],
+  "outcomes": [
+   "Difference in the number of patients presenting an episode of persistent AF between control group and the two experimental groups",
+   "Difference in the number of patients presenting an episode of persistent AF between the two experimental groups",
+   "Impact on the duration of hospitalisation",
+   "Incidence of pericardial effusion requiring surgical correction during the hospitalization",
+   "Incidence of the introduction of anticoagulants during hospitalization",
+   "Incidence of cardiac conduction disorders requiring temporary electro-training during hospitalization"
+  ]
+ },
+ "7": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Ezetimibe",
+   "Standardized post-ablation clinical management"
+  ],
+  "outcomes": [
+   "Recurrence of atrial tachyarrhythmia (≥30 seconds) after blanking period within 6 months post-ablation",
+   "Early recurrence within blanking period:",
+   "Rehospitalization rate",
+   "Cardioversion rate",
+   "Atrial fibrillation burden at 6 months post-ablation",
+   "Change in left atrial anteroposterior diameter (LAD) from baseline to month 6"
+  ]
+ },
+ "8": {
+  "kind": "pubmed",
+  "pmid": "42132185",
+  "ptitle": "Short-Term, Weight-Adjusted Colchicine to Prevent Post-CABG Arrhythmias: A Randomized, Double-Blind, Controlled Trial.",
+  "abstract": "Postoperative arrhythmias are common after coronary artery bypass graft (CABG) surgery and are linked to adverse outcomes. Colchicine, an anti-inflammatory agent, has shown inconsistent results in prior studies, possibly due to dosing and timing variations. To evaluate the efficacy and safety of short-term, weight-adjusted colchicine initiated preoperatively for preventing postoperative arrhythmias after CABG. In this randomized, double-blind, placebo-controlled trial, 172 adults scheduled for on-pump CABG received colchicine or placebo. The regimen included a preoperative loading dose (1 mg twice daily) followed by a weight-based maintenance dose (0.5 mg daily if <70 kg; 1 mg daily if ≥70 kg) for 14 days. The primary outcome was incidence of postoperative atrial fibrillation (POAF). Secondary outcomes included early (≤48 h) and late (>48 h) POAF, other arrhythmias, inflammatory markers (CRP, ESR), length of stay, and adverse events. Of 163 analyzed patients (81 colchicine, 82 placebo), POAF incidence was significantly lower in the colchicine group (17.3% vs. 46.3%; RR 0.37, 95% CI 0.21-0.66; p < 0.001), with an absolute risk reduction of 29.0% and number needed to treat (NNT) of 4. Colchicine reduced both early and late POAF (p < 0.001 and p = 0.002). No significant reduction was seen in other arrhythmias. Gastrointestinal events, primarily diarrhea, were more common with colchicine (25.9% vs. 8.5%, p = 0.003), but were manageable and without serious adverse events. Short-term perioperative weight-adjusted colchicine is effective and safe for preventing POAF after CABG, with a low NNT and manageable side effects, though it did not significantly affect other arrhythmias. Iranian Registry of Clinical Trials, IRCT20200328046886N6.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "9": {
+  "kind": "pubmed",
+  "pmid": "42744416",
+  "ptitle": "Colchicine to prevent cardiovascular events in thoracic surgery patients with or without coronary artery disease: a secondary analysis.",
+  "abstract": "This exploratory post hoc secondary analysis of the Colchicine for the Prevention of Perioperative Atrial Fibrillation (COP-AF) randomised controlled trial evaluated the association between coronary artery disease (CAD) and postoperative ischaemic outcomes after non-cardiac thoracic surgery and assessed whether colchicine had differential effects by CAD status. Patients were randomised to colchicine 0.5 mg or placebo two times per day for 10 days. Follow-up was 14 days. The primary outcome was myocardial injury after non-cardiac surgery (MINS). A key secondary outcome was the composite of death, MINS and stroke. Cox proportional hazards models assessed the association between CAD and outcomes, with interaction terms to explore whether colchicine had differential effects by CAD status. Of 3209 patients enrolled, 331 (10.3%) had CAD. MINS occurred in 29.3% (n=97) and 18.2% (n=523) of patients with and without CAD, adjusted HR (aHR) 1.53 (95% CI 1.22 to 1.92; p<0.001). For colchicine versus placebo, the HR for MINS was 0.82 (95% CI 0.55 to 1.22) in CAD versus 0.91 (95% CI 0.77 to 1.08) in non-CAD patients (p for interaction=0.61). Death, stroke or MINS occurred in 30.2% (n=100) vs 18.6% (n=535), respectively (aHR 1.53, 95% CI 1.22 to 1.91; p<0.001). Colchicine HRs were 0.77 (95% CI 0.52 to 1.14) vs 0.91 (95% CI 0.76 to 1.07; p for interaction=0.45). Patients with CAD undergoing thoracic surgery had a higher risk of MINS and other ischaemic outcomes than non-CAD patients. There was no evidence that the effect of colchicine differed between patients with and without CAD; however, these analyses were limited by sample size and do not exclude modest differences between subgroups.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Multicenter Study"
+  ]
+ },
+ "10": {
+  "kind": "pubmed",
+  "pmid": "42247324",
+  "ptitle": "Estimated Plasma Volume Status May Modify the Association between Estimated Glomerular Filtration Rate and Atrial Fibrillation in Heart Failure with Preserved Ejection Fraction: A post hoc Analysis of the TOPCAT Trial.",
+  "abstract": "This post hoc analysis of the Treatment of Preserved Cardiac Function Heart Failure with an Aldosterone Antagonist (TOPCAT) trial examined whether estimated plasma volume status (ePVS) modifies the association between estimated glomerular filtration rate (eGFR) and incident atrial fibrillation (AF) in patients with heart failure with preserved ejection fraction (HFpEF). A total of 2,202 HFpEF patients without baseline AF were included. ePVS was calculated using the Duarte formula, and participants were stratified into low and high ePVS groups based on the cohort median. Multivariable Cox proportional hazards models were used to assess the association between eGFR and incident AF, with stratified analyses by spironolactone treatment. During follow-up, 4.9% of patients developed incident AF. No significant association between eGFR and AF was observed in the low ePVS group. In contrast, among patients with high ePVS, higher eGFR was associated with a reduced risk of incident AF after multivariable adjustment, with a significant nonlinear relationship (p for nonlinearity <0.001) and a statistically significant eGFR × ePVS interaction (p for interaction = 0.010). The association was consistent regardless of spironolactone use. This exploratory post hoc analysis suggested that ePVS may modify the association between eGFR and incident AF in HFpEF, with lower eGFR linked to higher AF risk primarily in patients with elevated ePVS. These hypothesis-generating findings should be interpreted cautiously given the limited number of events. Prospective studies are warranted to validate this potential interaction and its clinical implications.",
+  "ptypes": [
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "11": {
+  "kind": "pubmed",
+  "pmid": "42159524",
+  "ptitle": "The Liraglutide Effects in Atrial Fibrillation (LEAF) Study.",
+  "abstract": "Atrial fibrillation (AF) ablation continues to offer mediocre outcomes, particularly for persistent AF. Obesity and epicardial adipose tissue (EAT) are associated with AF and ablation outcomes. Risk factor modification (RFM), including weight loss, improves AF treatment outcomes. Liraglutide, a glucagon-like peptide-1 receptor agonist, leads to weight loss and EAT reduction. This study sought to test the effects of adjunctive therapy with liraglutide in patients with AF undergoing ablation. In this randomized study of overweight/obese (body mass index ≥27 kg/m2) patients with AF (80% persistent AF) who opted for catheter ablation for treatment, 28 patients were assigned to RFM and 31 to risk factor modification (plus liraglutide (RFM+L) for 3 months preablation. EAT was evaluated with serial computed tomography scans at enrollment and preablation, and serial echocardiograms up to 1-year postablation. The primary endpoint was change in left atrial epicardial adipose tissue (LAEAT) volume. Total EAT and recurrent AF at 1 year were secondary endpoints. There were 28 patients (age 61.8 ± 10.3 years, 8 female) assigned to RFM and 31 patients (age 62.2 ± 8.6 years, 8 female) to RFM+L for 3 months preablation. Baseline characteristics were well-balanced between groups with median body mass index of 34.2-37.2 kg/m2. Forty-seven (80%) had persistent AF. One patient in the RFM group and 3 in the RFM+L group opted not to proceed with ablation, and \"preablation\" testing was performed at the time of this decision. Overall, there were reductions in LAEAT (median -1.0 [Q1-Q3: -4.5 to 1.4] mL; P = 0.02) and weight (-2.8 ± 4.0 kg; P < 0.001) but no difference between groups. One-year freedom from AF/atrial flutter was 81% (95% CI: 62%-91%) for RFM+L and 54% (95% CI: 34%-70%) for RFM (log-rank P = 0.007). Logistic regression models showed RFM+L was associated with lower risk of 12-month recurrence (LAEAT model: OR: 0.19; 95% CI: 0.05-0.73; P = 0.015; EAT model: OR: 0.08; 95% CI: 0.01-0.40; P = 0.002). Change in EAT density was associated with lower recurrence (OR: 0.55; 95% CI: 0.36-0.84; P = 0.006). Whereas adding liraglutide to RFM in obese patients with AF did not produce significant differences in early weight loss or LAEAT reduction, improved freedom from AF/atrial flutter was noted. Pleiotropic glucagon-like peptide-1 receptor agonist effects may provide novel pharmacologic targets for AF treatment that can substantially improve AF ablation outcomes. (Liraglutide Effect in Atrial Fibrillation [LEAF]; NCT03856632).",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "12": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Finerenone"
+  ],
+  "outcomes": [
+   "Atrial fibrillation recurrence after the blanking period",
+   "Time to first atrial fibrillation recurrence",
+   "Atrial fibrillation burden",
+   "Use of antiarrhythmic drugs after the blanking period",
+   "Repeat ablation or cardioversion",
+   "Hospitalization"
+  ]
+ },
+ "13": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Tirzepatide",
+   "Structured Lifestyle Intervention"
+  ],
+  "outcomes": [
+   "Number of Participants With Recurrence of atrial fibrillation, atrial flutter, or atrial tachycardia",
+   "Percentage of Monitoring Time Spent in AF (AF Burden)",
+   "Change in body weight",
+   "Change in body mass index (BMI)",
+   "Change in waist circumference",
+   "Change in left atrial volume index (LAVI)"
+  ]
+ },
+ "14": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Tirzepatide",
+   "Structured Lifestyle Intervention"
+  ],
+  "outcomes": [
+   "Number of Participants With Recurrence of Atrial Fibrillation, Atrial Flutter, or Atrial Tachycardia",
+   "Percentage of Monitoring Time Spent in Atrial Fibrillation (AF Burden)",
+   "Change in body weight",
+   "Change in BMI",
+   "Change in waist circumference",
+   "Change in left atrial volume index (LAVI)"
+  ]
+ },
+ "15": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": null,
+  "interventions": [
+   "Finerenone",
+   "Placebo"
+  ],
+  "outcomes": [
+   "Time to first documented occurrence of any atrial or ventricular tachyarrhythmia on a 12-lead ECG or 24-hour Holter monitor during the 6-month study period.",
+   "Change in LA and LV structure and function from baseline to 6 months."
+  ]
+ },
+ "16": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Semaglutide 2.4 mg",
+   "Standard medical treatment"
+  ],
+  "outcomes": [
+   "Arrhythmia-free survival at 12 months after catheter ablation, excluding the 3-month blanking period, with recurrence defined as any ILR-detected AF, atrial flutter, or atrial tachycardia ≥30 seconds.",
+   "Atrial fibrillation burden (%) measured by implantable loop recorder",
+   "Per protocol analysis of the primary outcome",
+   "Time to first arrhythmia recurrence after the blanking period",
+   "Number of repeat ablations required to achieve sinus rhythm",
+   "Freedom from symptomatic AF without redo ablation"
+  ]
+ },
+ "17": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Tirzepatide",
+   "Standard Care (in control arm)"
+  ],
+  "outcomes": [
+   "Atrial fibrillation burden at 3 months after catheter ablation",
+   "Atrial fibrillation recurrence within 3 months after catheter ablation",
+   "Change in left atrial structure by echocardiography at 3 months",
+   "Change in atrial fibrillation-related quality of life questionnaire",
+   "Atrial fibrillation recurrence within 12 months after catheter ablation",
+   "Cardiovascular death or cardiovascular hospitalization within 12 months"
+  ]
+ },
+ "18": {
+  "kind": "pubmed",
+  "pmid": "36107363",
+  "ptitle": "Effect of Clinical and Genetic Factors on the Development of Postoperative Atrial Fibrillation After Coronary Artery Bypass Grafting (CABG) in Egyptian Patients Receiving Beta-Blockers.",
+  "abstract": "Prophylactic beta-blockers are recommended to prevent postoperative atrial fibrillation (POAF) after coronary artery bypass grafting (CABG). Polymorphisms in the beta-1 adrenergic receptor (ADRB1) and G protein-coupled receptor kinase 5 (GRK5) genes are associated with variable responses to beta-blockers. The aim of this study was to determine the clinical and genetic factors that influence the response to beta-blockers for POAF prophylaxis after CABG. Patients undergoing isolated CABG and receiving prophylactic beta-blockers (n = 249) were prospectively recruited and followed up for 6 postoperative days. Genotyping of ADRB1 rs1801253, and 3 GRK5 SNPs (rs3740563, rs10787959, and rs17098707) was performed. Of the 249 patients, 52 patients (20.8%) experienced POAF. Age, hypertension, vasopressor use, calculated POAF risk score, GRK5 rs2230345 T-allele, and GRK5 rs3740563 A-allele were associated with POAF despite beta-blocker prophylaxis. The multivariate analysis revealed that age [odds ratio (OR) 1.06, 95% CI 1.02-1.11, p = 0.003] and GRK5 rs2230345 T-allele [OR 2.81, 95% CI 1.39-5.67, p = 0.004] were independent predictors of POAF after CABG despite beta-blocker prophylaxis. GRK5 rs2230345 T-allele carriers were less responsive than AA genotype carriers to prophylactic beta-blockers for the prevention of POAF after CABG. The study was registered on http://clinicaltrials.gov in March 2019, with trial registration number (TRN): NCT03871647.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "19": {
+  "kind": "pubmed",
+  "pmid": "42280313",
+  "ptitle": "Effect of Omega-3 Fatty Acid Intake on Circulating Biomarkers of Atrial Fibrillation-Related Pathways in the PREDIMED-Plus Study.",
+  "abstract": "Background/Objectives: Whether habitual dietary omega-3 fatty acid intake is reflected in circulating biomarkers of atrial fibrillation (AF)-related pathways is unclear. We assessed whether usual dietary intake of n-3 fatty acids-considered as total, marine-derived, or non-marine-derived-was associated with the trajectories of five serum markers that reflect AF-related mechanistic pathways [N-terminal pro-B-type natriuretic peptide (NT-pro-BNP), high-sensitivity troponin T (hs-TnT), high-sensitivity C-reactive protein (CRP), the C-terminal propeptide of type-I procollagen (PICP), and 3-nitrotyrosine (3-NT)] over 5 years of follow-up. Methods: In 510 participants of the PREDIMED-Plus trial (older Spanish adults with metabolic syndrome), we measured plasma NT-pro-BNP, hs-TnT, CRP, PICP, and 3-NT at baseline and after 3 and 5 years. Energy-adjusted omega-3 intake was assessed with a validated 143-item food-frequency questionnaire. Cross-sectional and 5-year longitudinal associations according to tertiles of omega-3 fatty acid intake were estimated with linear regression and mixed-effects models. Results: Median total omega-3 intake was 2.0 g/day. Total omega-3 intake was not associated with any biomarker, neither cross-sectionally nor longitudinally. Marine omega-3 was directly associated cross-sectionally with 3-NT (highest vs. lowest tertile +28.4%, 95% CI 5.5 to 56.2; p-trend = 0.014) but not longitudinally. Moderate baseline non-marine omega-3 fatty acid intake was associated with a decrease in PICP after 5 years of follow-up. Conclusions: Overall, habitual total omega-3 fatty acid intake was not associated with circulating AF-related pathways. The sporadic association between marine omega-3 fatty acid intake and 3-NT in the cross-sectional assessment and the isolated non-linear association between baseline non-marine omega-3 fatty acid intake and PICP after 5 years warrant further investigation.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "20": {
+  "kind": "pubmed",
+  "pmid": "42043924",
+  "ptitle": "The effectiveness of care coordination on medication adherence among high-need, high-cost commercially insured beneficiaries: A randomized controlled trial.",
+  "abstract": "High-need, high-cost (HNHC) beneficiaries experience life stressors that complicate their medication self-management. Care coordination programs may improve medication-taking behavior, including for chronic conditions that require daily medication adherence. To determine whether nurse-led care coordination is associated with improved adherence among an HNHC commercial population with a chronic condition. We analyzed data from a pragmatic, national randomized controlled trial of a comprehensive care coordination program conducted by a large national insurer and assessed its impacts on medication adherence in diabetes, atrial fibrillation, and hypothyroidism. We performed intention-to-treat (ITT) analyses (primary) and instrumental variable (IV) analyses (secondary) for HNHC beneficiaries from 2019 through 2022. Analyses compared treatment of control arms for metformin in diabetes (n = 3,602), statins in diabetes (n = 3,938), direct oral anticoagulants in atrial fibrillation (n = 326), and levothyroxine in hypothyroidism (n = 2,496). The primary adherence outcome was defined as proportion of days covered (PDC) greater than or equal to 80%, with continuous adherence measured as a secondary outcome. We used multivariate regression models to compare outcomes between arms. For the IV analyses, we used randomization status as the instrument. Covariates included age, sex, geographic location, plan type, and 18 comorbidity indicators. We also conducted sensitivity analyses limited to beneficiaries with baseline PDC less than 80%. In the primary ITT analyses, we did not observe statistically significant differences between treatment and control arms in the percentage of beneficiaries with PDC greater than or equal to 80% for metformin (66% vs 68%, P = 0.22), statins (69% vs 70%, P = 0.55) or direct oral anticoagulants (71% vs 68%, P = 0.6). However, beneficiaries taking levothyroxine were more likely to have PDC greater than or equal to 80% than those assigned to control (77% vs 73%, P = 0.02). Similar results were observed in the secondary IV analyses. In the secondary ITT analyses examining adherence as a continuous outcome, we did not observe any differences between arms. Finally, in the sensitivity analyses limited to beneficiaries with baseline PDC less than 80%, we also found no adherence differences. We found that care coordination did not improve medication adherence in HNHC beneficiaries. Our results align with prior studies and emphasize the challenges of improving adherence within a complex HNHC beneficiary population. ClinicalTrials.gov NCT04415515.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Pragmatic Clinical Trial"
+  ]
+ },
+ "21": {
+  "kind": "pubmed",
+  "pmid": "41462450",
+  "ptitle": "Quantification and impact of circulating cardiotonic steroids in the RATE-AF randomised trial of patients with atrial fibrillation and heart failure.",
+  "abstract": "The presence and role of endogenous digoxin-like cardiotonic steroids (CTS) in humans is controversial. This study utilises a novel pipeline to quantify CTS and examines their interaction with digoxin within a randomised trial. The RAte control Therapy Evaluation in permanent Atrial Fibrillation (RATE-AF) trial randomised patients with permanent AF and symptoms of heart failure to low-dose digoxin or beta-blocker therapy; clinicaltrials.gov NCT02391337. Circulating CTS were detected and quantified using a new ultra-high-performance liquid chromatography tandem mass spectrometry (LC-MS/MS) pipeline. All 160 participants of the RATE-AF trial were included, with mean age 76 years (SD 8) and 46% women. Endogenous CTS detected and quantified in baseline samples included digoxigenin and digitoxigenin, plus low or unquantifiable levels of ouabain, telocinobufagin, cinobufagin, marinobufagenin, bufalin, cinobufotalin, dihydroouabain, and ouabagenin. Compared to beta-blockers, patients randomised to digoxin had better functional outcomes at 12 months for heart failure (- 0.57 New York Heart Association class, 95% CI - 0.82 to - 0.32; p < 0.001) and atrial fibrillation (odds ratio 2.24 for a two-class improvement in modified European Heart Rhythm Association class, 95% CI 1.43-3.84; p < 0.001), with lower NT-pro-B-type natriuretic peptide (geometric mean ratio 0.78, 95% CI 0.61 to 0.99; p = 0.006). No interactions were observed for any baseline CTS with each outcome. Digoxin was associated with fewer adverse events (odds ratio 0.16, 95% CI 0.07-0.34; p < 0.001), again without any interaction from circulating CTS. Digoxin levels by LC-MS/MS were strongly correlated with measurement by a clinical immunoassay (r = 0.87; p < 0.001), and treatment with digoxin did not affect CTS concentrations at 6-month follow-up. A range of CTS are detected in the circulation of patients with atrial fibrillation and heart failure. Within this randomised trial but limited by low circulating levels, CTS do not appear to interact with the ability of digoxin to improve wellbeing compared to conventional first-line treatment with beta-blockers.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "22": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Ivabradine 5mg Tab",
+   "Placebo Oral Tablet"
+  ],
+  "outcomes": [
+   "Hierarchical Composite Clinical Recovery at 72 Hours Assessed Using the Win Ratio"
+  ]
+ },
+ "23": {
+  "kind": "ctgov",
+  "status": "ENROLLING_BY_INVITATION",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Colchicine 0.5 MG oral tablet twice daily",
+   "Placebo Oral Tablet"
+  ],
+  "outcomes": [
+   "Percentage change in plasma colchicine concentration following initiation of cardiopulmonary bypass in the ONCAB stratum",
+   "Incidence of new-onset atrial fibrillation or atrial flutter within 14 days after OPCAB surgery",
+   "Total duration of postoperative atrial fibrillation or atrial flutter",
+   "Proportion of participants requiring cardioversion for postoperative atrial fibrillation or atrial flutter",
+   "Cumulative dose of intravenous amiodarone used for POAF treatment",
+   "Length of stay in the intensive care unit (ICU)"
+  ]
+ },
+ "24": {
+  "kind": "pubmed",
+  "pmid": "40780448",
+  "ptitle": "Differences in Characteristics and Clinical Outcomes According to Age in Patients Following High-Risk Myocardial Infarction: Insights from PARADISE-MI.",
+  "abstract": "The prevalence of coronary heart disease is increasing in an aging population. A better understanding of how risk profiles and outcomes differ by age may allow for targeted treatment and prevention strategies. PARADISE-MI randomized 5661 adults without prior heart failure (HF) to sacubitril/valsartan versus ramipril within 0.5 to 7 days of a MI complicated by pulmonary congestion and/or LVEF ≤40%. Associations between age and clinical outcomes were analyzed using Cox models, adjusted for potential confounders. Mean age was 63.7 ± 11.5 years. Patients aged ≥75 years (n = 1051, 18.6%) were more often women, had more atrial fibrillation and lower eGFR. They more commonly presented with non-ST-segment elevation MI and were less likely to receive primary reperfusion and guideline-based medical therapies. Age was associated with all-cause death (HR 1.54 per 10-year increase; 95% CI, 1.41 to 1.68) and was more strongly associated with non-CV death (HR 2.09; 95% CI, 1.70 to 2.56) than with CV death (HR 1.43; 95% CI, 1.29 to 1.57). Age was associated with incident HF (HR 1.37; 95% CI, 1.25 to 1.49) and stroke (HR 1.31; 95% CI, 1.11 to 1.54). These risk relationships were similar after multivariable adjustment. The treatment effect of sacubitril/valsartan versus ramipril was not significantly modified by age (p-interaction = 0.19) and tolerability did not differ by treatment arm. In conclusion, the heightened risk of death, HF and stroke after MI with advancing age was not explained by differences in clinical characteristics. Older patients may require closer surveillance and more guidelines-based therapies after MI to mitigate the elevated risk of death and HF.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Multicenter Study"
+  ]
+ },
+ "25": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Colchicine (Colcrys®)",
+   "Placebo"
+  ],
+  "outcomes": [
+   "Change in Inflammatory markers",
+   "Rate of post-operative atrial fibrillation (POAF)",
+   "Number of participants discontinuing treatment",
+   "Change in Liver Function",
+   "Change in creatinine level",
+   "Creatine kinase level"
+  ]
+ },
+ "26": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 20
+ },
+ "27": {
+  "kind": "pubmed",
+  "pmid": "42234492",
+  "ptitle": "Safety of low lipoprotein(a) levels: the FOURIER trial.",
+  "abstract": "Lipoprotein(a) (Lp(a)) is considered a causal risk factor for atherogenesis. A higher prevalence of certain adverse events, including diabetes mellitus (DM), has been reported for patients with low Lp(a) concentrations. Therapeutics that lower Lp(a) are now in clinical testing. Thus, the association between lower Lp(a) concentration and safety outcomes is of clinical importance. The FOURIER (Further Cardiovascular Outcomes Research with PCSK9 Inhibition in Subjects with Elevated Risk) trial randomized 27 564 patients with stable atherosclerotic cardiovascular disease (ASCVD) to evolocumab versus placebo on a background of statin therapy. The relationship between Lp(a) and the risk of prevalent and incident adverse outcomes of interest was examined, adjusting for relevant predictors. Lp(a) was assessed in 25 090 participants at baseline (median 37 nmol/L, interquartile range 13-165). There was no association between Lp(a) concentration and incident risk of haemorrhagic stroke, serious bleeding, neurocognitive events, malignancy, or atrial fibrillation, including those with Lp(a) levels ≤13 nmol/L. There was an inverse association between lower baseline Lp(a) levels and prevalent DM at baseline (adjusted odds ratio 1.03, 95% confidence interval [CI] 1.02-1.04, P < .001; for every 50 nmol/L lower Lp(a)), as well as the incident risk of developing DM during follow-up (adjusted hazard ratio [HR] 1.05, 95% CI 1.02-1.08, P = .002; for every 50 nmol/L lower Lp(a)), with consistent results by treatment arm. Evolocumab did not increase the risk of DM irrespective of baseline Lp(a), even in participants in the top decile of baseline Lp(a) (adjusted HR .72, 95% CI .38-1.35) in whom evolocumab reduced Lp(a) by a median of 71 nmol/L. In patients with ASCVD, low Lp(a) concentration was not associated with an increased risk of most adverse safety outcomes, but lower Lp(a) was associated with an increased risk of prevalent and incident DM.",
+  "ptypes": [
+   "Clinical Trial, Phase III",
+   "Journal Article",
+   "Multicenter Study",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "28": {
+  "kind": "pubmed",
+  "pmid": "42233928",
+  "ptitle": "Effects of Finerenone on Sudden Death Across the Cardio-Kidney-Metabolic Landscape: A FINE-HEART Analysis.",
+  "abstract": "The nonsteroidal mineralocorticoid receptor antagonist finerenone has been shown to improve cardiovascular and kidney outcomes in patients with cardio-kidney-metabolic (CKM) syndrome, but its effects on sudden death (SD) are uncertain. We investigated independent predictors of SD and treatment effects of finerenone on SD. In this prespecified FINE-HEART analysis, we pooled participant-level data from 3 placebo-controlled trials of finerenone in CKM syndrome, including 2 trials of chronic kidney disease with type 2 diabetes (FIDELIO-DKD [Finerenone in Reducing Kidney Failure and Disease Progression in Diabetic Kidney Disease] and FIGARO-DKD [Finerenone in Reducing Cardiovascular Mortality and Morbidity in Diabetic Kidney Disease]) and a trial of heart failure with mildly reduced ejection fraction/heart failure with preserved ejection fraction (FINEARTS-HF [FINerenone trial to investigate Efficacy and sAfety superioR to placebo in paTientS with Heart Failure]). SD in each trial was centrally adjudicated by a blinded clinical endpoint committee. We identified clinical predictors of SD in multivariable Cox regression models and examined treatment effects of finerenone on SD in Cox models stratified by region and trial. Of the 18,991 participants, 418 (2.2%) (0.77 per 100 patient-years) experienced SD during a median follow-up of 2.9 years. Overall, rates of SD were higher in FINEARTS-HF than in the chronic kidney disease trials (1.5 vs 0.5 per 100 patient-years). For the pooled population, higher risk of SD was associated with older age, history of heart failure, atrial fibrillation, prior myocardial infarction, higher urine albumin-to-creatinine ratio, and lower baseline systolic blood pressure. Randomization to finerenone reduced the risk of SD compared with placebo (HR: 0.81; 95% CI: 0.67-0.98; P = 0.034). Relative risk reductions were consistent across subgroups defined by number of baseline CKM conditions (Pinteraction = 0.93) and trial (Pinteraction = 0.71). The nonsteroidal mineralocorticoid receptor antagonist finerenone was associated with a lower risk of SD across the CKM spectrum. (FINE-HEART: An Integrated Pooled Analysis of Finerenone across 3 Phase III Trials of Heart Failure and Chronic Kidney Disease and Type 2 Diabetes; CRD42024570467).",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "29": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 20
+ },
+ "30": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "31": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Catheter Ablation for Atrial Fibrillation",
+   "Rate Control Medications (beta-blockers, calcium channel blockers, digoxin)"
+  ],
+  "outcomes": [
+   "Feasibility of Trial Conduct",
+   "Composite of Cardiovascular Mortality and Heart Failure Hospitalization",
+   "All-Cause Mortality",
+   "Cardiovascular Hospitalizations and ED Visits (Non-HF)",
+   "Quality of Life: EQ-5D (Euroquol 5D Questionnaire)",
+   "Quality of Life: AFEQT (Atrial Fibrillation Effect on Quality of Life) Questionnaire"
+  ]
+ },
+ "32": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "33": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "34": {
+  "kind": "ctgov",
+  "status": "COMPLETED",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "A standard on-pump coronary artery bypass grafting (ON-CAB)",
+   "adjunctive LoM resection"
+  ],
+  "outcomes": [
+   "Incidence of postoperative atrial fibrillation (POAF)",
+   "In-hospital all-cause mortality",
+   "Major postoperative complications",
+   "Use of amiodarone therapy",
+   "Duration of inotropic support",
+   "Length of intensive care unit (ICU) stay"
+  ]
+ },
+ "35": {
+  "kind": "pubmed",
+  "pmid": "41091441",
+  "ptitle": "Anti-hypertensive Drug Classes and Risk of New-Onset Atrial Fibrillation in Healthy Older Adults: A Post Hoc Analysis of ASPREE Trial.",
+  "abstract": "Prior studies have suggested potential benefits of antihypertensive medication (AHM) in preventing atrial fibrillation. It remains uncertain whether these benefits are uniform across different AHM classes. This study aims to compare the risk of AF across AHM classes in older adults. This study included 8942 individuals from a randomized trial of aspirin, who were aged ≥ 65 years, free of cardiovascular disease (CVD) and AF, treated with any AHM at baseline. Exposures of interest included four first-line AHM medications: angiotensin-converting-enzyme inhibitors (ACEIs), angiotensin-receptor blockers (ARBs), calcium channel blockers (CCBs), and diuretics. Participants were assigned a diagnosis of probable, possible or no AF via a clinical algorithm. Possible AF cases were excluded. Cox proportional-hazards model was used to compare risk of probable AF among baseline users of different AHM classes, adjusting for potential confounders and blood pressure. Over 4.5 years, 535 (6.0%) participants developed probable AF. CCB-based therapy, alone or in combination, showed the lowest AF risk among all classes (HR [95% CI] for CCB-based therapy versus ARB-, ACEI-, and diuretic-based therapy, alone or in combination: 0.74 [0.57-0.98], 0.85 [0.64-1.13], and 0.81 [0.62-1.06], respectively). A lower AF risk was also observed with CCB monotherapy (HR from 0.58-0.71 compared with monotherapy of other classes). CCB-based AHM therapy was linked to a lower risk of probable AF events compared with non-CCB regimens in older adults who were initially free of CVD and AF and treated with any AHM. Additional studies are warranted to clarify the mechanisms underlying this association.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "36": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "38": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "42": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "43": {
+  "kind": "pubmed",
+  "pmid": "42734721",
+  "ptitle": "DUTCH weight control in atrial fibrillation study (DUTCH-WAIST) : Design and rationale of a randomised controlled trial.",
+  "abstract": "Obesity is a well-established and highly prevalent risk factor for atrial fibrillation (AF) and its progression by promoting structural and electrical atrial remodelling, leading to AF recurrence and persistence. Weight loss is expected to reverse atrial remodelling and improve rhythm control. Optimal strategies for weight management are, however, under-explored. To quantify the effect of clinically meaningful weight loss on rhythm control in overweight patients with first detected persistent AF. A multicentre, double-blind, randomised, placebo-controlled trial evaluating semaglutide 2.4 mg once weekly versus placebo, in addition to combined lifestyle intervention (CLI), during a one-year period. Adults with a BMI > 30 kg/m2, or BMI > 27 kg/m2 with a weight-related comorbidity, and first detected (< 6 months) persistent AF scheduled for electrical cardioversion. Weekly subcutaneous injections of semaglutide 2.4 mg or placebo, alongside CLI and standard AF care in both groups. The co-primary outcome is (i) a hierarchical assessment of rhythm status at one year, ranking patients by severity from arrhythmic death to sinus rhythm without any additional rhythm control support. (ii) the composite of either persistent atrial fibrillation on ECG, catheter ablation for AF, arrhythmic death, or any serious adverse event due to anti-arrhythmic drugs occurring within 1 year. This study investigates whether treatment of overweight with semaglutide, as an adjunct to lifestyle intervention, enhances rhythm control in AF patients with first detected persistent AF and overweight, offering a potential new approach to reducing AF burden and cardiovascular risk in this population.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "45": {
+  "kind": "pubmed",
+  "pmid": "42395094",
+  "ptitle": "Novel risk model for predicting incident atrial fibrillation in patients taking ω-3 fatty acid: sub-analysis of the STRENGTH randomized trial.",
+  "abstract": "Fish oils are associated with higher risk of incident atrial fibrillation (AF) in randomized trials, risk factors for this remain unknown. We analyzed associated factors and developed a novel risk score for predicting AF in patients at elevated cardiovascular risk in this secondary analysis of the STRENGTH trial. The STRENGTH trial randomized 13,078 patients at high cardiovascular risk at 1:1 ratio to receive either ω-3 carboxylic acid (CA) or corn oil placebo at 675 centers during 10/30/2014-6/14/2017. Multivariable Cox proportional hazards regression was performed to develop a risk score to help identify new AF during follow-up in the ω-3 CA group without prior history of AF. Amongst 6000 ω-3 CA group and 6012 placebo group patients without history of AF, 126 (2.1 %) and 75 (1.2 %) developed AF, respectively, during mean follow-up of 3.5 ± 0.8 years. In the ω-3 CA arm, older age, males, higher body mass index, history of heart failure, diabetes on insulin, and elevated high-sensitivity C-reactive protein were independently associated with incident AF during follow-up. A novel risk score based on these six parameters predicted incident AF with c-index 0.72 in the ω-3 CA group, and 0.73 when applied to the placebo group. A novel risk score for predicting AF development in patients at elevated cardiovascular risk receiving ω-3 CA had moderate discriminative ability in both patients receiving ω-3 CA and placebo. Further research is necessary to externally validate our risk score and determine how it may guide AF management and prevention and improve clinical outcomes.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "47": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "48": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "49": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "50": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "51": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "52": {
+  "kind": "pubmed",
+  "pmid": "42043924",
+  "ptitle": "The effectiveness of care coordination on medication adherence among high-need, high-cost commercially insured beneficiaries: A randomized controlled trial.",
+  "abstract": "High-need, high-cost (HNHC) beneficiaries experience life stressors that complicate their medication self-management. Care coordination programs may improve medication-taking behavior, including for chronic conditions that require daily medication adherence. To determine whether nurse-led care coordination is associated with improved adherence among an HNHC commercial population with a chronic condition. We analyzed data from a pragmatic, national randomized controlled trial of a comprehensive care coordination program conducted by a large national insurer and assessed its impacts on medication adherence in diabetes, atrial fibrillation, and hypothyroidism. We performed intention-to-treat (ITT) analyses (primary) and instrumental variable (IV) analyses (secondary) for HNHC beneficiaries from 2019 through 2022. Analyses compared treatment of control arms for metformin in diabetes (n = 3,602), statins in diabetes (n = 3,938), direct oral anticoagulants in atrial fibrillation (n = 326), and levothyroxine in hypothyroidism (n = 2,496). The primary adherence outcome was defined as proportion of days covered (PDC) greater than or equal to 80%, with continuous adherence measured as a secondary outcome. We used multivariate regression models to compare outcomes between arms. For the IV analyses, we used randomization status as the instrument. Covariates included age, sex, geographic location, plan type, and 18 comorbidity indicators. We also conducted sensitivity analyses limited to beneficiaries with baseline PDC less than 80%. In the primary ITT analyses, we did not observe statistically significant differences between treatment and control arms in the percentage of beneficiaries with PDC greater than or equal to 80% for metformin (66% vs 68%, P = 0.22), statins (69% vs 70%, P = 0.55) or direct oral anticoagulants (71% vs 68%, P = 0.6). However, beneficiaries taking levothyroxine were more likely to have PDC greater than or equal to 80% than those assigned to control (77% vs 73%, P = 0.02). Similar results were observed in the secondary IV analyses. In the secondary ITT analyses examining adherence as a continuous outcome, we did not observe any differences between arms. Finally, in the sensitivity analyses limited to beneficiaries with baseline PDC less than 80%, we also found no adherence differences. We found that care coordination did not improve medication adherence in HNHC beneficiaries. Our results align with prior studies and emphasize the challenges of improving adherence within a complex HNHC beneficiary population. ClinicalTrials.gov NCT04415515.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Pragmatic Clinical Trial"
+  ]
+ },
+ "53": {
+  "kind": "pubmed",
+  "pmid": "42088959",
+  "ptitle": "Guideline-directed medical therapy in Polish patients with chronic coronary syndrome and advanced chronic kidney disease: insights from the ISCHEMIA-CKD trial.",
+  "abstract": "The ISCHEMIA-CKD trial showed similar outcomes with an initial conservative vs invasive approach to chronic coronary syndrome in patients with advanced chronic kidney disease. Guideline-directed medical therapy (GDMT) was recommended regardless of the randomized strategy assignment. To describe GDMT attainment in ISCHEMIA-CKD participants in Poland compared to other world regions. Among 777 trial participants, 105 were randomized in Poland. Patients were followed for a median of 2.2 years with the following GDMT recommendations: not smoking, systolic blood pressure (SBP) < 140/ diastolic blood pressure (DBP) < 90 mm Hg, high/moderate-intensity statin, antiplatelet/anticoagulant, angiotensin-converting-enzyme inhibitors (ACE-I)/angiotensin receptor blockers (ARB) and b-blocker therapy, glycated hemoglobin (HbA1c) < 8% when indicated. Participants in Poland vs other regions of the world (age 67 [60, 76] vs. 63 [55, 70] years, p < 0.001, 32% vs. 31% females, p = 0.86) had higher incidence of prior myocardial infarction (25% vs. 16%, p = 0.04), peripheral vascular disease (12% vs. 5%, p = 0.009), atrial fibrillation (23% vs. 7%, p < 0.001), and less frequently diabetes (44% vs. 59%, p = 0.004). At baseline, Polish participants were more often on antiplatelets/anticoagulants (91% vs. 83%, p = 0.04), b-blockers (95% vs. 72%, p < 0.001), and ACE-I/ARBs (62% vs. 45%, p = 0.002), with better attainment of SBP < 140 (73% vs. 53%, p < 0.001), and HbA1c < 8% (86% vs. 56%, p = 0.003) and similar smoking and high-/moderate-intensity statin treatment frequencies. This degree of GDMT goal attainment was maintained at the last follow-up visit. In Polish patients with advanced kidney disease, high GDMT goal attainment was observed and maintained until the last follow-up visit under trial-specific, strict medical surveillance. The impact of GDMT on long-term outcomes remains to be studied in this patient population.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "54": {
+  "kind": "pubmed",
+  "pmid": "41453729",
+  "ptitle": "Baseline characteristics of patients with heart failure and mild cognitive impairment in Cog-HF trial.",
+  "abstract": "Dementia and heart failure (HF) are two major epidemics that adversely influence each other, yet few studies have explored strategies to prevent cognitive decline in HF. The Reducing Cognitive impairment by management of Heart Failure as a Modifiable Risk Factor (Cog-HF) trial is a randomized controlled trial assessing whether a disease management program (DMP) compared to usual care can mitigate cognitive decline in HF patients with mild cognitive impairment (MCI). This report describes the baseline characteristics of patients enrolled in Cog-HF and their comparability to recent Japanese HF registries. Patients with HF and MCI, defined as a Montreal Cognitive Assessment (MoCA) <26, were recruited for Cog-HF. Baseline characteristics of patients in Cog-HF were compared to those of the FRAGILE-HF, JROADHF, and CURE-HF cohorts. Among 176 participants (mean age 79 ± 6 years; 53 % men; body mass index 22.3 ± 3.4 kg/m2), prevalence of hypertension, atrial fibrillation, coronary artery disease, and chronic obstructive pulmonary disease was 68 %, 46 %, 25 %, and 7 %, respectively. Most patients had a preserved ejection fraction (HFpEF, 74 %), were in New York Heart Association class II (61 %), and exhibited lower rates of physical (50 %) and social frailty (35 %). The Cog-HF cohort had similarly high rates of background medical therapy (69 % angiotensin-converting enzyme inhibitor/angiotensin receptor blocker/angiotensin receptor-neprilysin inhibitors, 51 % mineralocorticoid receptor antagonists, and 66 % beta blockers), with a higher rate of sodium glucose cotransporter 2 inhibitors (56 %) compared to those in recent registries. Patients in Cog-HF were similar to those in recent HF registries and were receiving guideline-recommended HF treatment, supporting the external validity of future trial findings.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ]
+ },
+ "56": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "57": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "58": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "59": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "60": {
+  "kind": "pubmed",
+  "pmid": "40232214",
+  "ptitle": "Finerenone and NYHA Functional Class in Heart Failure: The FINEARTS-HF Trial.",
+  "abstract": "The NYHA functional classification remains an important and widely used metric in heart failure (HF)-oriented clinical care and research. This study aims to evaluate whether the effect of finerenone varies according to NYHA functional class in HF with mildly reduced or preserved ejection fraction. In this prespecified analysis of the FINEARTS-HF trial, treatment effects of finerenone according to baseline NYHA functional class (II or III/IV) were examined on the primary endpoint (cardiovascular death and total HF events) and key secondary endpoints. Effects of finerenone on change in NYHA functional class were evaluated using ordinal logistic regression. At baseline, 4,146 (69%) and 1,854 (31%) participants were NYHA functional class II and III/IV, respectively. Participants with baseline NYHA functional class III/IV vs II experienced a significantly higher rate of cardiovascular death and total HF events (adjusted rate ratio: 1.28 [95% CI: 1.11-1.46]; P < 0.001). Finerenone consistently reduced the primary endpoint irrespective of baseline NYHA functional class (Pinteraction = 0.54), with greater absolute benefits in NYHA functional class III/IV (absolute rate reduction [ARR]: 4.5 per 100 person-years) vs II (ARR: 2.0 per 100 person-years). Benefits of finerenone on Kansas City Cardiomyopathy Questionnaire-Total Symptom Score at 12 months were consistent irrespective of NYHA functional class (Pinteraction = 0.93). NYHA functional class improved similarly in the finerenone and placebo arms out to 12 months. The safety profile of finerenone was similar among participants with baseline NYHA functional class III/IV vs II. In this FINEARTS-HF analysis, finerenone reduced clinical outcomes and improved patient-reported health status in HF with mildly reduced or preserved ejection fraction irrespective of baseline NYHA functional class. (Finerenone Trial to Investigate Efficacy and Safety Superior to Placebo in Patients with Heart Failure [FINEARTS-HF]; NCT04435626).",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Multicenter Study",
+   "Research Support, N.I.H., Extramural"
+  ]
+ },
+ "64": {
+  "kind": "pubmed",
+  "pmid": "40982548",
+  "ptitle": "Benefit of Icosapent Ethyl Across Types and Sizes of Myocardial Infarction in REDUCE-IT.",
+  "abstract": "We studied the efficacy and safety of icosapent ethyl (IPE) 4g daily in reducing the risk of myocardial infarction (MI) across different MI subtypes and sizes, among REDUCE-IT high-risk patients with hypertriglyceridemia. REDUCE-IT was a phase 3b, double-blind multicenter trial. Patients with established CVD or diabetes who were treated with statins and had moderate hypertriglyceridemia were randomized to receive IPE 4g daily or placebo. The current analysis focused on MI subtypes (fatal MI, nonfatal MI, ST-segment elevation MI (STEMI), non-STEMI (NSTEMI)), as well as MI size (measured by multiples of troponin upper limit of normal) and MI-related complications. Safety outcomes included treatment emergent adverse events (TEAEs), bleeding, atrial fibrillation, and flutter. At 5.7 years follow-up, MI incidence was lower with IPE compared with placebo (8.6% vs 12.0%), hazard ratio (HR) 0.69 (95% CI 0.58-0.81, P<0.0001). STEMI incidence was lower with IPE (2.7% vs 3.9%, HR 0.60, 95% CI 0.44-0.81, P=0.0008), as was NSTEMI incidence (5.9% vs 7.8%, HR 0.73, 95% CI 0.60-0.89, P=0.001). Fatal and nonfatal MIs were reduced with IPE (HR 0.55, 95% CI 0.30-1.01, P=0.05 and HR 0.70, 95% CI 0.59-0.82, P<0.0001, respectively). Stratification by size revealed IPE reduced most MIs, but the protective effect was higher for larger MIs (P<0.0001). Further analyses showed benefits in MI-related outcomes, including reductions in spontaneous MI and MI-related complications. Among patients who developed MI, safety outcomes showed no significant increase in serious bleeding, atrial fibrillation or flutter, or adverse events with IPE. IPE significantly reduced MI across most subtypes and sizes in statin-treated patients with elevated triglycerides at increased cardiovascular risk. ClinicalTrials.gov Identifier NCT01492361. Among patients at high risk for heart and vascular diseases who are receiving statins, icosapent ethyl (IPE) 4 g daily as an added treatment significantly lowers the risk of heart attack, also known as myocardial infarction (MI), across sizes and subtypes, including ST-segment elevation MI (STEMI) and non-STEMI (NSTEMI).In this secondary analysis of REDUCE-IT, IPE 4 g daily significantly reduced the risk of heart attack by 31% compared with placebo.IPE reduced incidence of large heart attacks by up to 65% and was associated with fewer related complications, including heart attack-related cardiac arrests and resuscitated heart attacks.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "66": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "Sacubitril / Valsartan",
+   "Valsartan"
+  ],
+  "outcomes": [
+   "Mean Change in Left Atrial Volume Index (LAVI)",
+   "Mean Change in Systolic Blood Pressure (SBP)",
+   "Echocardiographic Parameters of Diastolic Function"
+  ]
+ },
+ "67": {
+  "kind": "ctgov",
+  "status": "NOT_YET_RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "PADN",
+   "Sham procedure",
+   "GDMT"
+  ],
+  "outcomes": [
+   "Clinical worsening",
+   "Clinical worsening",
+   "Kansas City Cardiomyopathy Questionnaire Clinical Summary Score (KCCQ-CSS)",
+   "N-terminal pro-B-type natriuretic peptide (NT-proBNP)",
+   "6-minute walk distance (6MWD)",
+   "KCCQ-CSS increase ≥6 points"
+  ]
+ },
+ "68": {
+  "kind": "pubmed",
+  "pmid": "42897716",
+  "ptitle": "Tirzepatide for Obstructive Sleep Apnea: Trial Evidence, Cardiometabolic Effects, and Implications for Cardiovascular Practice.",
+  "abstract": "Obstructive sleep apnea affects approximately one billion adults worldwide and is associated with hypertension, atrial fibrillation, heart failure, and stroke. Obesity is its dominant reversible cause, yet positive airway pressure therapy splints the pharyngeal airway without addressing the adiposity that narrows it, and randomized trials have not shown that it reduces cardiovascular events. In December 2024, the United States Food and Drug Administration approved tirzepatide, a dual glucose-dependent insulinotropic polypeptide and glucagon-like peptide-1 receptor agonist, as the first drug for moderate-to-severe obstructive sleep apnea in adults with obesity. We summarize the pharmacology of tirzepatide and the anatomic basis by which weight reduction improves upper airway patency, notably reduction of tongue and parapharyngeal fat. We then review the SURMOUNT-OSA program: two parallel 52-week, double-blind, placebo-controlled phase 3 trials enrolling 469 adults with obesity and an apnea-hypopnea index of at least 15 events per hour, one conducted without positive airway pressure and one during established positive airway pressure use. Tirzepatide reduced the apnea-hypopnea index by an estimated 20.0 and 23.8 events per hour relative to placebo, with concurrent reductions in sleep apnea-specific hypoxic burden, body weight, systolic blood pressure, and high-sensitivity C-reactive protein.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "69": {
+  "kind": "pubmed",
+  "pmid": "42965558",
+  "ptitle": "Colchicine and Perioperative Acute Kidney Injury: A Substudy of the COP-AF Randomized Clinical Trial.",
+  "abstract": "Perioperative inflammation may result in organ injury, including acute kidney injury (AKI). Colchicine, an anti-inflammatory drug, may help protect the organs from inflammation. This clinical trial substudy examined whether colchicine reduced the risk of perioperative AKI compared with placebo. Prespecified substudy of a placebo-controlled randomized clinical trial. Patients aged 55 years or older undergoing major noncardiac thoracic surgery enrolled in the Colchicine for the Prevention of Perioperative Atrial Fibrillation (COP-AF) trial from 45 centers in 11 countries (2018-2023). Patients were excluded for a history of atrial fibrillation, for taking antiarrhythmic medication, or for a preoperative estimated glomerular filtration rate (eGFR) < 30 mL/min per 1.73 m2. Participants were randomized 1:1 to 0.5 mg oral colchicine or placebo, given twice daily for a total of 10 days. Patients, health care providers, data collectors, and outcome adjudicators were masked to the treatment assignment. Perioperative AKI, defined as an increase in serum creatinine concentration of either ≥0.3 mg/dL within 48 hours of surgery or ≥50% within 7 days of surgery. Alternative definitions of AKI were examined, as was effect modification by pre-existing chronic kidney disease (CKD). Among 3,209 patients enrolled in the main trial, 2,947 were included in this substudy (mean age, 68 years; mean eGFR, 83 mL/min/1.73 m2) and were randomly allocated to receive colchicine (n = 1,476) or placebo (n = 1,471). Perioperative AKI occurred in 67 participants (4.7%) in the colchicine group and in 63 participants (4.4%) in the placebo group (risk ratio [RR], 1.07 [95% CI, 0.76-1.50], P = 0.72; risk difference [RD], 0.3% [95% CI, -1.2% to 1.8%]). The RD of AKI in patients with CKD treated with colchicine versus placebo was -0.9%, and it was 0.5% in those without CKD (interaction P = 0.62). Limited statistical power to detect small clinically important effects on AKI treated with dialysis. Among patients undergoing noncardiac thoracic surgery, the risk of perioperative AKI did not differ between patients allocated to receive colchicine versus placebo. Grants from academic (Department of Medicine, Western University; Division of Cardiology, McMaster University), government (Canadian Institutes of Health Research; General Research Fund, Research Grants Council, Hong Kong Special Administrative Region, China), and not-for-profit (Accelerating Clinical Trials Consortium; Innovation Fund of the Alternative Funding Plan for the Academic Health Sciences Centres of Ontario; Population Health Research Institute; Hamilton Health Sciences; Hanela Foundation) sources. Registered at ClinicalTrials.gov with study number NCT03310125. Inflammation during and after surgery can lead to organ injury, including acute kidney injury (AKI). Colchicine, an anti-inflammatory drug, may help protect the organs from inflammation. This prespecified kidney substudy of the COP-AF trial (a placebo-controlled, randomized clinical trial of 3,209 patients aged 55 years and older having major noncardiac thoracic surgery), examined the effect of oral colchicine (0.5 mg tablet, taken twice daily starting within 4 hours before surgery for a total of 10 days) on the risk of perioperative AKI. The study found that the risk of perioperative AKI did not differ between patients assigned to receive colchicine versus placebo. The results were consistent for multiple definitions of AKI and in patients with pre-existing chronic kidney disease.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "71": {
+  "kind": "pubmed",
+  "pmid": "42032789",
+  "ptitle": "Evaluating fitness-for-use of electronic health records in ascertaining baseline characteristics and clinical outcomes in clinical trials: insights from the VESALIUS EHR demonstration project.",
+  "abstract": "A tremendous amount of clinical data is collected and stored in electronic health records (EHRs). Whether this data can be harnessed at scale to facilitate clinical trial conduct remains to be seen. The Effect of Evolocumab in Patients at High Cardiovascular Risk Without Prior Myocardial Infarction or Stroke (VESALIUS-CV) trial included an embedded study evaluating the fitness-for-use of EHR data to ascertain baseline demographics (age, sex, race/ethnicity, history of coronary disease, cerebrovascular disease, peripheral artery disease, heart failure, diabetes, hypertension, and atrial fibrillation), laboratory (creatinine, lipid values), and outcomes (myocardial infarction, stroke, revascularization, and heart failure) data, compared to trial data collected through a study case report form (CRF). These are described using concordance statistics (overall agreement, sensitivity, specificity, negative predictive value, positive predictive value, kappa statistic and bias). The VESALIUS-CV EHR substudy included 75 participants (9 sites). For categorical baseline variables, the overall agreement between EHR and CRF data ranged between 81.3 and 98.7%, sensitivity ranged between 42.9 and 100%, specificity ranged between 50.0 and 100%, and kappa statistic ranged between 0.2 and 0.8. Identification of a history of peripheral artery disease in EHR data was poor (positive predictive value 23.1%). Of 431 continuous variables, bias was generally low but was associated with moderate imprecision, with exact matches observed in 95.8% of cases. Of a total of 20 outcome events, the overall agreement ranged between 86.7 and 100%, sensitivity ranged between 50 and 100%, specificity ranged between 86.7 and 100%, and kappa statistic ranged between 0.7 and 1.0. EHR data has the potential to facilitate and reduce the burden of data collection for clinical trials, but further work is required to optimize data extraction and improve accuracy.",
+  "ptypes": [
+   "Journal Article",
+   "Multicenter Study",
+   "Observational Study"
+  ]
+ },
+ "72": {
+  "kind": "pubmed",
+  "pmid": "41729762",
+  "ptitle": "Primary care Adherence to Heart failure guidelines in post-discharge, evaluation & routine management (PATHFINDER): a randomized controlled trial.",
+  "abstract": "Heart failure (HF) management guidelines offer evidence-based recommendations but can be difficult to implement in primary care. This randomized controlled trial evaluated a multifaceted intervention to improve adherence to pharmacological and nonpharmacological HF management guidelines in primary care. Patients hospitalized with HF were randomized 1:1 to an intervention or control group. The intervention group received guideline-based inpatient education, a postdischarge plan including referral to cardiac rehabilitation (CR) and scheduled general practitioner follow-ups at 1 and 4 weeks, and 3 months, supported by a cardiologist-approved medication titration plan. The control group received usual care. The primary outcome, measured at 6 months, was adherence to five recommended treatments: (i) ACEI/ARB/ARNI ≥50% target dose, (ii) beta blocker ≥50% target dose, (iii) MRA at any dose, (iv) anticoagulation for atrial fibrillation, and (v) CR referral. Adherence was compared using chi-squared tests and logistic regression.Of 225 participants (25% female), a greater proportion in the intervention group achieved the primary outcome (61.8% vs. 28.7%; P < .01). The unadjusted odds ratio showed that the intervention group was 6.27 times more likely to achieve the outcome compared to the control group (95% confidence interval [CI], 3.35-11.76, P < .01). This difference was driven by higher prescription rates of ACEI/ARB/ARNI and beta blocker, and higher referral rates to CR. Hospital-based support for HF-management in primary care improved adherence to pharmacological and non-pharmacological components of guideline-recommended care. Greater implementation of transitional care processes of this nature has the potential to improve clinical outcomes for patients with HF.",
+  "ptypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ]
+ },
+ "73": {
+  "kind": "pubmed",
+  "pmid": "41221791",
+  "ptitle": "Estimating the risk of cardiovascular outcomes and all-cause mortality in individuals with type 2 diabetes: Validation of the UKPDS outcomes model using TECOS and EXSCEL data.",
+  "abstract": "To evaluate United Kingdom Prospective Diabetes Study Outcomes Model version 2 (UKPDS-OM2) cardiovascular risk estimates for people with type 2 diabetes using TECOS and EXSCEL data. We compared model-simulated and TECOS and EXSCEL observed event rates for the composite outcome of cardiovascular death, myocardial infarction (MI) or stroke, each component, and all-cause mortality. Risk factors analysed were age, sex, race/ethnicity, height, diabetes duration, atrial fibrillation, albuminuria, and baseline plus annual measures of smoking, HDL-cholesterol, LDL-cholesterol, weight, systolic blood pressure, HbA1c, heart rate, white cell count, haemoglobin, and estimated glomerular filtration rate. Other factors were prior ischemic heart disease, heart failure, amputation, blindness, kidney failure, MI, stroke, and diabetic foot ulcer. Median follow-up was 3.0 and 3.2 years for the 14 671 TECOS and 14 752 EXSCEL participants, respectively. The primary outcome occurred in TECOS for 839 (11.4%) and 851 (11.6%) sitagliptin and placebo group participants, respectively (hazard ratio [HR] 0.98, 95%CI 0.89-1.08), compared with UKPDS-OM2 simulated events of 776 (10.6%) and 778 (10.6%), respectively (relative risk 1.00). The primary outcome occurred in EXSCEL for 839 (11.4%) and 905 (12.2%) once-weekly exenatide and placebo group participants, respectively (HR 0.92, 95%CI 0.84-1.01), compared with UKPDS-OM2-simulated events of 579 (7.9%) and 593 (8.0%), respectively (relative risk 0.98). UKPDS-OM2 accurately simulated relative risks between randomized groups in both trials. The proportion of participants with the primary outcome was accurately estimated in both TECOS arms but underestimated by around one-third in both EXSCEL arms.",
+  "ptypes": [
+   "Journal Article",
+   "Validation Study"
+  ]
+ },
+ "75": {
+  "kind": "pubmed",
+  "pmid": "41493497",
+  "ptitle": "Highlights of Cardiovascular Disease Prevention Studies Presented at the 2025 American Heart Association Scientific Sessions.",
+  "abstract": "To summarize key findings from cardiovascular disease prevention trials at the 2025 American Heart Association (AHA) Scientific Sessions. In a phase 2 trial, DR10624, a novel triple agonist, rapidly led to significant reductions in triglycerides and liver fat in patients with severe hypertriglyceridemia (sHTG). The CORE-TIMI 72a and CORE2-TIMI 72b trials showed that olezarsen markedly lowered triglycerides and reduced the risk of acute pancreatitis in patients with severe hypertriglyceridemia. The VESALIUS-CV trial demonstrated that evolocumab significantly lowered first major cardiovascular events in high-risk adults without prior myocardial infarction or stroke. The CORALreef Lipids trial found that the oral Proprotein Convertase Subtilisin/Kexin Type 9 (PCSK9) inhibitor enlicitide reduced low-density lipoprotein cholesterol (LDL-C) by over 55%, with sustained lipid-lowering effects at 52 weeks. The CORALreef HeFH trial confirmed similar LDL-C reductions in patients with heterozygous familial hypercholesterolemia, supporting enlicitide as an effective oral alternative to injectable PCSK9 inhibitors. The BETTER-BP trial demonstrated that a lottery-based behavioral economics incentive model did not result in a significant reduction of SBP at 6 months. The GoFresh trial found that home-delivered DASH-style groceries, combined with brief counseling, significantly improved systolic blood pressure and LDL-C levels among Black adults living in food-insecure urban settings. The Healthy Family Program in rural China showed that a low-cost, family-centered intervention meaningfully reduced systolic and diastolic blood pressure, with benefits persisting after the program ended. The ELM lifestyle trial showed that a long-term behavioral intervention increased sustained remission of metabolic syndrome while improving multiple cardiometabolic behaviors. Finally, the DECAF trial challenged common assumptions by demonstrating that caffeinated coffee consumption reduced recurrence of atrial fibrillation following cardioversion compared with abstinence. Trials presented at the 2025 AHA Scientific Sessions emphasized new therapeutic, behavioral, and community-based strategies for cardiovascular disease risk reduction. These findings underscore a growing shift toward more effective and accessible approaches to improving cardiovascular health.",
+  "ptypes": [
+   "Journal Article",
+   "Review"
+  ]
+ },
+ "78": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 20
+ },
+ "79": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 20
+ },
+ "80": {
+  "kind": "pubmed",
+  "pmid": "42575462",
+  "ptitle": "The HFpEF-ABA Score, Incident Heart Failure, and Finerenone in Chronic Kidney Disease with Type 2 Diabetes.",
+  "abstract": "Patients with chronic kidney disease (CKD) and type 2 diabetes (T2D) face high but modifiable risks of incident heart failure (HF). We aimed to ascertain whether the HFpEF-ABA score, a simple three-variable tool to facilitate timely diagnosis of HFpEF, is associated with adverse cardiovascular (CV) outcomes in patients with CKD and T2D but without HF. In this participant-level pooled analysis of the FIDELITY program, including FIDELIO-DKD and FIGARO-DKD, HFpEF-ABA scores (based on age, body mass index, and atrial fibrillation status) were calculated at baseline. Clinical outcomes and treatment effects of finerenone versus placebo were evaluated according to continuous and categorical (low/intermediate, <75%; high, ≥75%) HFpEF-ABA scores among FIDELITY participants without HF. Among 12,990 FIDELITY participants, 11,950 (mean age, 65±10 years; 30% female; median HFpEF-ABA score, 62%[47%,77%]) had a calculable HFpEF-ABA. Among FIDELITY patients without HF, those with a high (28%) vs. low/intermediate (72%) HFpEF-ABA score had a higher rate of CV death or incident HF hospitalization (HR, 2.18; 95% CI, 1.86‒2.55; P < .001), incident HF hospitalization (HR, 2.61; 95% CI, 2.13‒3.19; P < .001), and CV death (HR, 1.79; 95% CI, 1.41‒2.26; P < .001). Finerenone reduced CV death or incident HF hospitalization irrespective of baseline HFpEF-ABA score category (Pinteraction = 0.68), with greater absolute benefits among those with a high (absolute rate reduction [ARR], 0.8 per 100 person-years) vs. low/intermediate (ARR, 0.2 per 100 person-years) HFpEF-ABA score. Serious adverse events were less common with finerenone vs. placebo in both HFpEF-ABA score categories. Among persons with CKD and T2D, the HFpEF-ABA model identified increased risks of incident HF and CV death. Finerenone consistently reduced CV events across a broad HFpEF-ABA score spectrum.",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "82": {
+  "kind": "pubmed",
+  "pmid": "40892613",
+  "ptitle": "Natriuretic Peptides, Body Mass Index, and Clinical Outcomes in Heart Failure With Mildly Reduced or Preserved Ejection Fraction.",
+  "abstract": "Natriuretic peptides are the primary biomarkers recommended in heart failure (HF) guidelines to risk stratify patients in clinical practice and serve as key eligibility criteria in contemporary clinical trials. However, threshold levels typically do not account for measures of adiposity, such as body mass index (BMI). The purpose of this study was to evaluate the association between N-terminal pro-B-type natriuretic peptide (NT-proBNP) with clinical outcomes in individuals with heart failure and mildly reduced or preserved ejection fraction (HFmrEF/HFpEF), stratified according to BMI. In this participant-level pooled analysis of 4 global, randomized, outcomes trials including adults with HFmrEF/HFpEF, the association between NT-proBNP and clinical outcomes (cardiovascular death or HF hospitalization, cardiovascular death, and all-cause death) was evaluated according to BMI as a continuous and categorical variable. Among 14,750 participants (mean age, 72 ± 9 years; 50% female; mean BMI, 30 ± 6 kg/m2; median NT-proBNP, 836 pg/mL), higher baseline BMI was significantly and nonlinearly associated with lower NT-proBNP levels. Over a median follow-up of 2.8 years, each doubling of baseline NT-proBNP was associated with a 40% higher covariate-adjusted rate of cardiovascular death or HF hospitalization (HR: 1.40; 95% CI: 1.36-1.43; P < 0.001); however, this association appeared incrementally blunted with higher baseline BMI (Pinteraction = 0.008). For the same absolute risk of cardiovascular death or HF hospitalization (5 events per 100 person-years), NT-proBNP levels in participants without atrial fibrillation were nearly 3-fold lower among those with BMI ≥35 kg/m2 (158 pg/mL) vs <35 kg/m2 (450 pg/mL). At a contemporary NT-proBNP-based trial eligibility threshold, absolute risk of cardiovascular death or HF hospitalization ranged from 3.5 per 100 person-years among persons with BMI <30 kg/m2 to 7.3 per 100 person-years among those with BMI ≥40 kg/m2. In this analysis, current NT-proBNP thresholds substantially underestimated the absolute risk of adverse HF outcomes among persons with higher BMI. These data question single fixed thresholds and instead suggest that lower NT-proBNP cutoffs may more appropriately risk stratify patients with higher BMI. (Irbesartan in Heart Failure and Preserved Ejection Fraction [I-PRESERVE], NCT00095238; Treatment of Preserved Cardiac Function Heart Failure With an Aldosterone Antagonist [TOPCAT], NCT00094302; Prospective Comparison of Angiotensin Receptor-Neprilysin Inhibitor with Angiotensin Receptor Blocker Global Outcomes in HF with Preserved Ejection Fraction [PARAGON-HF], NCT01920711; Dapagliflozin Evaluation to Improve the Lives of Patients With Preserved Ejection Fraction Heart Failure [DELIVER], NCT03619213).",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "83": {
+  "kind": "pubmed",
+  "pmid": null,
+  "nhits": 0
+ },
+ "84": {
+  "kind": "pubmed",
+  "pmid": "40938666",
+  "ptitle": "Effect of Finerenone on Morbidity and Mortality in CKD.",
+  "abstract": "In three trials, finerenone reduced a range of cardiovascular and kidney outcomes in persons with diabetes and CKD. Benefits of finerenone were observed across a broad spectrum of glycemia and kidney structure and function. In exploratory analyses, cardiovascular benefits of finerenone appeared consistent in CKD populations without diabetes. Finerenone has been shown to reduce cardiovascular and kidney events in individuals with CKD and type 2 diabetes. Pooling data from all completed outcomes trials evaluating finerenone to date may enhance understanding of its effects on morbidity and mortality in this high-risk population. In this prespecified participant-level pooled analysis of the Finerenone in Reducing Kidney Failure and Disease Progression in Diabetic Kidney Disease (FIDELIO-DKD), Finerenone in Reducing Cardiovascular Mortality and Morbidity in Diabetic Kidney Disease (FIGARO-DKD), and Finerenone Trial to Investigate Efficacy and Safety Superior to Placebo in Patients with Heart Failure (FINEARTS-HF) trials (FINE-HEART), FINEARTS-HF participants with type 2 diabetes, CKD, and albuminuria were pooled with persons enrolled in FIDELIO-DKD and FIGARO-DKD. Treatment effects of finerenone versus placebo on cardiovascular events, composite kidney outcomes, all-cause hospitalization, and mortality were evaluated using Cox proportional hazards regression models, stratified by trial and geographic region. Among 18,991 pooled trial participants, 14,180 (mean age, 65±10 years; 31% female; mean eGFR, 58±22 ml/min per 1.73 m2; median urine albumin-to-creatinine ratio (UACR), 478 [interquartile range, 167–1103] mg/g) were included in the analysis. Finerenone reduced cardiovascular death or heart failure hospitalization (hazard ratio, 0.83; 95% confidence interval, 0.75 to 0.93; P = 0.001) compared with placebo, without evidence of heterogeneity according to baseline eGFR (Pinteraction = 0.18), UACR (Pinteraction = 0.60), or glycated hemoglobin (Pinteraction = 0.51). Finerenone additionally appeared to reduce cardiovascular death, heart failure hospitalization, major adverse cardiovascular events, new-onset atrial fibrillation, and the composite kidney outcome. Benefits on the composite kidney outcome appeared greater with higher baseline UACR (Pinteraction = 0.04). In sensitivity analyses evaluating a broader range of participants with CKD, finerenone appeared to consistently reduce cardiovascular death or heart failure hospitalization irrespective of (1) UACR (Pinteraction = 0.22) when FINEARTS-HF participants with type 2 diabetes and at least moderate-risk CKD were included and (2) glycated hemoglobin (Pinteraction = 0.59) when FINEARTS-HF participants with albuminuric CKD but without diabetes were included. Serious adverse events were less common with finerenone versus placebo (34% versus 36%), but hyperkalemia-related permanent treatment discontinuations were more common (2% versus 1%). In this prespecified FINE-HEART analysis, finerenone reduced cardiovascular, kidney, and mortality events across a wide spectrum of CKD in persons with type 2 diabetes. PROSPERO, CRD42024570467",
+  "ptypes": [
+   "Journal Article"
+  ]
+ },
+ "88": {
+  "kind": "ctgov",
+  "status": "RECRUITING",
+  "hasResults": false,
+  "alloc": "RANDOMIZED",
+  "interventions": [
+   "High-flux hemodialysis",
+   "Hemodiafiltration"
+  ],
+  "outcomes": [
+   "Change in dialysis recovery time",
+   "Change in fatigue score",
+   "Change in STS-30",
+   "Change in SF-12 scores",
+   "Number of episodes of of symptomatic hypotension",
+   "Number of intradialytic clotting events"
+  ]
+ }
+}

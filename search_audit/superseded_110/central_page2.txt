@@ -1,0 +1,180 @@
+Advanced Search
+
+ Search manager                                                                                                                               
+
+                                                             Save this search               View/Share saved searches           Search help
+
+
+                                                                                                     View fewer lines        Print search history
+
+
+            #1   [mh "Atrial Fibrillation"]                                                                           Limits       8066
+
+            #2   [mh "Atrial Flutter"]                                                                                Limits        501
+
+            #3   ("atrial fibrillation" OR "atrial flutter" OR atrial NEXT arrhythmia*):ti,ab,kw                      Limits      19456
+
+            #4   #1 OR #2 OR #3                                                                                       Limits      19456
+
+            #5   [mh "Sodium-Glucose Transporter 2 Inhibitors"] OR [mh "Glucagon-Like Peptide-1                       Limits      17488
+                   Receptor Agonists"] OR [mh "Angiotensin-Converting Enzyme Inhibitors"] OR [mh
+                   "Angiotensin Receptor Antagonists"] OR [mh "Mineralocorticoid Receptor
+                   Antagonists"] OR [mh "Adrenergic beta-Antagonists"] OR [mh "Calcium Channel
+                                                                   
+                   Blockers"] OR [mh "Hydroxymethylglutaryl-CoA Reductase Inhibitors"] OR [mh
+                   "PCSK9 Inhibitors"] OR [mh "Ezetimibe"] OR [mh "Fatty Acids, Omega-3"] OR [mh
+                   "Colchicine"] OR [mh "Ivabradine"] OR [mh "Metformin"] OR [mh
+                   "Thi    lidi   di       "] OR [ h "All   i   l"] OR [ h "F b         "]
+            #6   (gliflozin* OR semaglutide OR liraglutide OR dulaglutide OR exenatide OR                             Limits      72283
+                   tirzepatide OR metformin OR pioglitazone OR ACE NEXT inhibitor* OR angiotensin
+                   NEXT receptor NEXT blocker* OR spironolactone OR eplerenone OR finerenone
+                   OR beta NEXT blocker* OR calcium NEXT channel NEXT blocker* OR sacubitril OR
+                   statin* OR evolocumab OR alirocumab OR inclisiran OR ezetimibe OR anacetrapib
+                   OR obicetrapib OR "omega-3" OR "fish oil" OR icosapent OR colchicine OR
+                   tocilizumab OR ziltivekimab OR canakinumab OR ivabradine OR allopurinol OR
+                   f b         ) i bk
+            #7   #4 AND (#5 OR #6)                                                                                    Limits       1739
+
+            #8   Type a search term or use the S or MeSH buttons to compose                   S      MeSH           Limits        N/A
+
+ Clear all                                                                                                             Highlight orphan lines
+
+
+
+                                                             Save this search               View/Share saved searches           Search help
+
+
+                                                                                                     View fewer lines        Print search history
+Filter your results                                                                                                                
+
+Cochrane Reviews      Cochrane Protocols      Trials    Editorials    Special Collections     Clinical Answers
+8                     0                       1730      1             0                       0
+
+Date: Custom date range 
+
+110 Trials matching "#7 - #4 AND (#5 OR #6)"
+Cochrane Central Register of Controlled Trials
+Issue 11 of 12, November 2026
+
+
+ Authenticate to get access to full CENTRAL content                       Unlock the potential of Cochrane Evidence 
+
+
+
+Order by Relevancy                                                                                      Results per page 100
+
+101
+
+  Exercise Performance With Aficamten vs Metoprolol in Obstructive Hypertrophic
+  Cardiomyopathy: the MAPLE-HCM Randomized Clinical Trial
+  GD Lewis, P Garcia-Pavia, A Masri, B Merkely, ME Nassif, ML Peña-Peña, R Barriales-Villa, O Bilen, M Burroughs, B Claggett, JP
+  Costabel, E de Barros Correia, AM Dybro, IJ Kulac, NK Lakdawala, A Mann, MS Maron, S McGinnis, A Nair, C Newlands, SH
+  Poulsen, P Reant, PC Schulze, SD Solomon, A Wang, R Sohn, I Berhane, SB Heitner, DL Jacoby, S Kupfer, FI Malik, A Wohltman,
+  MA Fifer, PM Elliott
+  JAMA cardiology, 2026, 11(8), 736‐746 | added to CENTRAL: 31
+                                                              July 2026 | 2026 Issue 7
+      PubMed
+
+
+
+
+102
+
+  UPFRONT-HF Study
+  jRCT1030260088
+  https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-jRCT1030260088, 2026 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+      ICTRP
+
+
+
+
+103
+
+  A Study to Find Out if Colchicine Can Help People with Heart Failure
+  CTRI/2025/11/097560
+  https://trialsearch.who.int/Trial2.aspx?TrialID=CTRI/2025/11/097560, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue
+  12
+      ICTRP
+
+
+
+
+104
+
+  Natriuretic Peptides, Body Mass Index, and Clinical Outcomes in Heart Failure with Mildly
+  Reduced or Preserved Ejection Fraction
+  JW Ostrominski, BL Neuen, BL Claggett, IS Anand, AS Desai, PS Jhund, CSP Lam, MA Pfeffer, B Pitt, F Zannad, MR Zile, M Packer,
+  KF Docherty, JJV McMurray, SD Solomon, M Vaduganathan
+ Journal of the American College of Cardiology, 2025, 86(20), 1823‐1839 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+      PubMed
+
+
+
+
+105
+
+ Effects of VALsartan On atRIAl Mitral Regurgitation (VALORIA) - Pilot
+ NCT07539298
+ https://clinicaltrials.gov/study/NCT07539298, 2026 | added to CENTRAL: 30 April 2026 | 2026 Issue 4
+      CT.gov
+
+
+
+
+106
+
+ A Single-center, Open-label, Randomized, Three-way Cross-over Study Evaluating Drug-Drug
+ Interaction Between Milvexian & Atorvastatin in Healthy Participants
+ D Steinbach, A Ajavon-Hartmann, P Zannikos, L Alexander, C Xu, V Hillewaert, A Plotnikov
+ Clinical pharmacology in drug development, 2025, 14, 104‐105 | added to CENTRAL: 30 November 2025 | 2025 Issue 11
+      Embase
+
+
+
+
+107
+
+ Effect of Finerenone on Morbidity and Mortality in CKD
+ JW Ostrominski, G Filippatos, BL Claggett, ZM Miao, AS Desai, PS Jhund, A Henderson, K Rohwedder, MD Brinker, A Scalise, P
+ Schloemer, CSP Lam, M Senni, SJ Shah, AA Voors, F Zannad, P Rossing, LM Ruilope, SD Anker, B Pitt, R Agarwal, JJV McMurray,
+ SD Solomon, M Vaduganathan
+ Journal of the American Society of Nephrology: JASN, 2026, 37(2), 312‐325 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+      PubMed
+                                                             
+
+
+108
+
+ A study to compare heart failure medicines in one combined pill with usual care
+ CTIS2026-526510-90-00
+ https://trialsearch.who.int/Trial2.aspx?TrialID=CTIS2026-526510-90-00, 2026 | added to CENTRAL: 30 November 2026 | 2026
+ Issue 11
+      ICTRP
+
+
+
+
+109
+
+ Effectiveness of educational interventions on the quality use of medicines in Australian general
+ practice for secondary prevention of stroke
+ ACTRN12626000815369
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ACTRN12626000815369, 2026 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+      ICTRP
+
+
+
+
+110
+
+ Hemodiafiltration Versus Hemodialysis in Older People
+ NCT07278973
+ https://clinicaltrials.gov/study/NCT07278973, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+      CT.gov
+    Previous 1 2
+
+
+
+
+
+

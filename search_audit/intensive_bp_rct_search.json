@@ -1,0 +1,141 @@
+{
+ "run_timestamp_utc13": "2026-12-13T21:20:09+13:00",
+ "pubmed_queries": {
+  "PubMed_A_trials_any_outcome": "((\"intensive blood pressure\"[tiab] OR \"intensive blood-pressure\"[tiab] OR \"intensive BP\"[tiab] OR \"blood pressure target\"[tiab] OR \"blood pressure targets\"[tiab] OR \"blood-pressure target\"[tiab] OR \"blood-pressure targets\"[tiab] OR \"systolic blood pressure target\"[tiab] OR \"systolic blood-pressure target\"[tiab] OR \"BP target\"[tiab] OR \"BP targets\"[tiab] OR \"intensive systolic\"[tiab] OR \"intensive antihypertensive\"[tiab] OR \"tight blood pressure control\"[tiab] OR \"strict blood pressure control\"[tiab] OR \"lower blood pressure target\"[tiab] OR \"intensive blood pressure control\"[tiab] OR \"intensive hypertension treatment\"[tiab] OR \"standard blood pressure\"[tiab]) OR ((\"tight control\"[tiab] OR \"usual control\"[tiab] OR \"intensive control\"[tiab] OR \"intensive lowering\"[tiab] OR \"intensive treatment\"[tiab] OR \"intensive versus standard\"[tiab] OR \"intensive vs standard\"[tiab] OR \"lower target\"[tiab] OR \"target systolic\"[tiab] OR \"systolic target\"[tiab] OR \"SBP target\"[tiab] OR \"SBP targets\"[tiab] OR \"more intensive\"[tiab] OR \"less than 120 mm Hg\"[tiab] OR \"<120 mm Hg\"[tiab] OR \"130 mm Hg\"[tiab]) AND (\"Hypertension\"[Mesh] OR \"Blood Pressure\"[Mesh] OR \"blood pressure\"[tiab] OR \"blood-pressure\"[tiab]))) AND randomized controlled trial[pt] NOT (\"Animals\"[Mesh] NOT \"Humans\"[Mesh])",
+  "PubMed_B_AF_reporting": "((\"intensive blood pressure\"[tiab] OR \"intensive blood-pressure\"[tiab] OR \"intensive BP\"[tiab] OR \"blood pressure target\"[tiab] OR \"blood pressure targets\"[tiab] OR \"blood-pressure target\"[tiab] OR \"blood-pressure targets\"[tiab] OR \"systolic blood pressure target\"[tiab] OR \"systolic blood-pressure target\"[tiab] OR \"BP target\"[tiab] OR \"BP targets\"[tiab] OR \"intensive systolic\"[tiab] OR \"intensive antihypertensive\"[tiab] OR \"tight blood pressure control\"[tiab] OR \"strict blood pressure control\"[tiab] OR \"lower blood pressure target\"[tiab] OR \"intensive blood pressure control\"[tiab] OR \"intensive hypertension treatment\"[tiab] OR \"standard blood pressure\"[tiab]) OR ((\"tight control\"[tiab] OR \"usual control\"[tiab] OR \"intensive control\"[tiab] OR \"intensive lowering\"[tiab] OR \"intensive treatment\"[tiab] OR \"intensive versus standard\"[tiab] OR \"intensive vs standard\"[tiab] OR \"lower target\"[tiab] OR \"target systolic\"[tiab] OR \"systolic target\"[tiab] OR \"SBP target\"[tiab] OR \"SBP targets\"[tiab] OR \"more intensive\"[tiab] OR \"less than 120 mm Hg\"[tiab] OR \"<120 mm Hg\"[tiab] OR \"130 mm Hg\"[tiab]) AND (\"Hypertension\"[Mesh] OR \"Blood Pressure\"[Mesh] OR \"blood pressure\"[tiab] OR \"blood-pressure\"[tiab]))) AND (randomized controlled trial[pt] OR randomized[tiab] OR randomised[tiab] OR randomly[tiab]) AND (\"Atrial Fibrillation\"[Mesh] OR \"Atrial Flutter\"[Mesh] OR \"atrial fibrillation\"[tiab] OR \"atrial flutter\"[tiab] OR \"atrial arrhythmia\"[tiab] OR \"atrial arrhythmias\"[tiab]) NOT (\"Animals\"[Mesh] NOT \"Humans\"[Mesh])"
+ },
+ "pubmed_counts": {
+  "PubMed_A_trials_any_outcome": 1133,
+  "PubMed_B_AF_reporting": 48
+ },
+ "pubmed_unique": 1155,
+ "europepmc_query": "(ABSTRACT:\"intensive blood pressure\" OR ABSTRACT:\"intensive blood-pressure\" OR ABSTRACT:\"blood pressure target\" OR ABSTRACT:\"intensive systolic\" OR TITLE:\"intensive blood pressure\") AND (ABSTRACT:\"atrial fibrillation\" OR BODY:\"atrial fibrillation\") AND (PUB_TYPE:\"Randomized Controlled Trial\" OR ABSTRACT:randomized OR ABSTRACT:randomised)",
+ "europepmc_count": 82,
+ "ctgov_query": {
+  "query.intr": "intensive blood pressure OR blood pressure target OR intensive systolic blood pressure",
+  "filter.overallStatus": "COMPLETED,ACTIVE_NOT_RECRUITING,TERMINATED",
+  "query.term": "AREA[StudyType]INTERVENTIONAL AND AREA[DesignAllocation]RANDOMIZED"
+ },
+ "ctgov_count": 648,
+ "decisions_by_source": {
+  "PubMed": {
+   "exclude_rule_flag_for_human_check": 504,
+   "linked_report_of_identified_trial": 408,
+   "exclude": 236,
+   "include_primary_report": 6,
+   "flag_secondary_new_record": 1
+  },
+  "EuropePMC": {
+   "exclude": 23,
+   "linked_report_of_identified_trial": 4,
+   "exclude_rule_flag_for_human_check": 5
+  },
+  "ClinicalTrials.gov": {
+   "exclude": 284,
+   "exclude_rule_flag_for_human_check": 350,
+   "registry_record_of_identified_trial": 14
+  }
+ },
+ "target_trials": {
+  "SPRINT": {
+   "status": "INCLUDED (primary pool): incident AF on study ECGs, PMID 32362229",
+   "primary_pmid": "26551272",
+   "af_pmid": "32362229",
+   "n_records": 179
+  },
+  "ACCORD-BP": {
+   "status": "INCLUDED (primary pool): incident AF on study ECGs, PMID 26476086 / PMC5055733",
+   "primary_pmid": "20228401",
+   "af_pmid": "26476086",
+   "n_records": 160
+  },
+  "STEP": {
+   "status": "INCLUDED (primary pool): AF = component of primary composite, reported separately (NEJM 2021 full text). 6-year extension (PMID 41105077) not used: after trial end BOTH arms received intensive treatment (no randomised contrast)",
+   "primary_pmid": "34491661",
+   "af_pmid": "34491661",
+   "n_records": 20
+  },
+  "Cardio-Sis": {
+   "status": "INCLUDED (primary pool): new-onset AF on ECG reported (Lancet 2009 full text)",
+   "primary_pmid": "19683638",
+   "af_pmid": "19683638",
+   "n_records": 4
+  },
+  "ESPRIT": {
+   "status": "ELIGIBLE, AF NOT IDENTIFIED: abstract (PMID 38945140) + CT.gov NCT04030234 (no posted results; AF not a registered outcome) checked; Lancet full text/supplement NOT accessed (paywalled; not on box)",
+   "primary_pmid": "38945140",
+   "af_pmid": "",
+   "n_records": 8
+  },
+  "BPROAD": {
+   "status": "ELIGIBLE, AF NOT IDENTIFIED: abstract (PMID 39555827) + CT.gov NCT03808311 (no posted results; AF not a registered outcome) checked; NEJM full text/supplement NOT accessed (paywalled; not on box)",
+   "primary_pmid": "39555827",
+   "af_pmid": "",
+   "n_records": 4
+  },
+  "SPS3": {
+   "status": "BP-target trial in lacunar-stroke survivors; AF not identified in title/abstract (query B); full text not checked",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 14
+  },
+  "HOT": {
+   "status": "Diastolic-target trial (1998); AF not identified in title/abstract; full text not checked",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 21
+  },
+  "JATOS": {
+   "status": "SBP-target trial (Japan); AF not identified in title/abstract; full text not checked",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 0
+  },
+  "VALISH": {
+   "status": "SBP-target trial (Japan); AF not identified in title/abstract; full text not checked",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 2
+  },
+  "AASK/MDRD/REIN-2": {
+   "status": "CKD BP-target trials; AF not identified in title/abstract; full text not checked",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 11
+  },
+  "INFINITY": {
+   "status": "Ambulatory-SBP target trial (n=199); AF not identified in title/abstract",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 3
+  },
+  "SMAC-AF": {
+   "status": "NEW RECORD - SECONDARY (recurrent AF after ablation; aggressive vs standard BP target): outside primary incident-AF question; candidate for recurrent-AF stratum (not pooled in v3.0 Step 1)",
+   "primary_pmid": "28228428",
+   "af_pmid": "28228428",
+   "n_records": 3
+  },
+  "HOWOLD-BP": {
+   "status": "Ongoing/protocol only",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 1
+  },
+  "NCT04347330 (AF patients)": {
+   "status": "Population already has AF (protocol/SAP only); not eligible for incident AF",
+   "primary_pmid": "",
+   "af_pmid": "",
+   "n_records": 3
+  }
+ },
+ "known_trial_capture": {
+  "SPRINT": true,
+  "ACCORD-BP": true,
+  "STEP": true,
+  "Cardio-Sis": true,
+  "ESPRIT": true,
+  "BPROAD": true
+ },
+ "conclusion": "All four pooled trials (SPRINT, ACCORD-BP, STEP, Cardio-Sis) and ESPRIT/BPROAD are captured by the systematic search; no additional chronic BP-target RCT reporting incident AF was identified in title/abstract. One new secondary record (SMAC-AF, recurrent AF after ablation) identified.",
+ "caveat": "Single-reviewer rule-based title/abstract screening with manual adjudication of trial identities; records labelled exclude_rule_flag_for_human_check need duplicate human verification. Full texts of non-AF-reporting BP-target trials (other than ESPRIT/BPROAD abstract+registry) were not checked."
+}

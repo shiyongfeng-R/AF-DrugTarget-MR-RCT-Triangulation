@@ -1,0 +1,53 @@
+{
+ "run_at": "2026-12-14 ~14:05 Samoa (UTC+13)",
+ "rationale": "All three Scopus strings required AF terms; this supplementary search drops the mandatory AF term from title/abstract and uses PMC full-text indexing to find drug-target MR studies that report AF only in the full text.",
+ "steps": [
+  {
+   "source": "PubMed E-utilities esearch",
+   "string": "(\"mendelian randomization\"[tiab] OR \"mendelian randomisation\"[tiab]) AND (\"drug target\"[tiab] OR \"drug-target\"[tiab] OR \"genetically proxied\"[tiab] OR \"cis-pQTL\"[tiab] OR druggable[tiab])",
+   "count": "1759 (all), see next"
+  },
+  {
+   "source": "PubMed E-utilities esearch (AF/flutter/arrhythmia absent from title/abstract)",
+   "string": "(\"mendelian randomization\"[tiab] OR \"mendelian randomisation\"[tiab]) AND (\"drug target\"[tiab] OR \"drug-target\"[tiab] OR \"genetically proxied\"[tiab] OR \"cis-pQTL\"[tiab] OR druggable[tiab]) NOT (\"atrial fibrillation\"[tiab] OR \"atrial flutter\"[tiab] OR arrhythmia[tiab])",
+   "count": 1695
+  },
+  {
+   "source": "PMC E-utilities esearch (full text; AF anywhere)",
+   "string": "(\"mendelian randomization\"[ti] OR \"mendelian randomisation\"[ti] OR \"mendelian randomization\"[ab]) AND (\"drug target\" OR \"drug-target\" OR \"genetically proxied\" OR \"cis-pQTL\" OR druggable) AND \"atrial fibrillation\"",
+   "count": 979
+  },
+  {
+   "step": "intersection: PMC full-text AF hits whose PubMed record lacks AF terms in title/abstract",
+   "count": 106
+  },
+  {
+   "step": "minus records already in the Scopus deduplicated set (by PMID)",
+   "count": 94
+  },
+  {
+   "step": "title screen (single reviewer) -> 15 full texts fetched from PMC and searched for AF result statements",
+   "count": 15
+  }
+ ],
+ "limitation": "RCT-design supplementary search without AF term not run (Europe PMC full-text queries timed out; ClinicalTrials.gov results were already searched without an AF title requirement). PMC efetch capped at 512 KB per article; long articles may be truncated.",
+ "candidates_needing_human_fulltext_check": [
+  {
+   "pmid": "38906890",
+   "pmc": "PMC11192935",
+   "title": "Comparing the effects of CETP in East Asian and European ancestries: a Mendelian randomization study.",
+   "why": "CETP drug-target MR in EAS and EUR; AF (Nielsen 2018, 60,620 cases) listed as an outcome in Methods; AF estimate likely in figure/supplement"
+  },
+  {
+   "pmid": "40026415",
+   "title": "Exploring Potential Drug Targets in Multiple Cardiovascular Diseases: A Study Based on Proteome-Wide Mendelian Randomization and Colocalization Analysis.",
+   "why": "proteome-wide drug-target MR across CVDs; AF outcome ebi-a-GCST90038689 (UKB) in Table 1; AF estimates likely in supplement (pQTL-screen tier)"
+  },
+  {
+   "pmid": "43069990",
+   "title": "Genetically-proxied GLP1R agonism and cardiometabolic outcomes in East Asian Biobank populations.",
+   "why": "GLP1R drug-target MR, East Asian cardiometabolic outcomes; AF mention not found in first 512 KB of PMC XML - needs manual check"
+  }
+ ],
+ "not_eligible_examples": "#36 PMID 40809993 = S00126 (SUA/CKM) already in Scopus set without PMID; #43 = S00154 already included; others mention AF only in Introduction/Discussion/references."
+}

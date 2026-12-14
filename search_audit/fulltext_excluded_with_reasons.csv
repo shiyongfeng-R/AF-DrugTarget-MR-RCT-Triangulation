@@ -1,0 +1,7 @@
+trial,identifiers,reason,verification_level
+ESPRIT,38945140 / NCT04030234,"eligible design; AF NOT identified in abstract or registry (no posted results, AF not a registered outcome); Lancet full text + appendix NOT accessed",verification level = abstract + registry only
+BPROAD,39555827 / NCT03808311,"eligible design; AF NOT identified in abstract or registry (no posted results, AF not a registered outcome); NEJM full text + supplement NOT accessed",verification level = abstract + registry only
+STEP 6-year extension,41105077,after trial end both arms received intensive treatment: no randomised contrast; original 2021 estimate retained,full text not needed
+SMAC-AF,28228428 / NCT00438113,population = AF patients after ablation (recurrent AF); outside primary incident-AF question; candidate for recurrent stratum,abstract
+Intensive BP in AF patients (NCT04347330),39182902; 40892689,prevalent AF population; protocol/SAP only,abstract
+"SPS3, HOT, JATOS, VALISH, AASK/MDRD/REIN-2, INFINITY",see intensive_bp_rct_search.csv,BP-target RCTs; AF not identified in title/abstract (query B); full texts not checked,title/abstract only

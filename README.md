@@ -5,9 +5,10 @@ Reproducibility package for:
 > Luo Q, Liu M, Song Y, Zheng X, Shi Y. **Triangulating genetic and randomised evidence for atrial fibrillation prevention: a systematic review and meta-analysis.** *European Heart Journal*. [DOI to be added on acceptance]
 
 - **Registration:** PROSPERO CRD420261613099 (registered retrospectively; record published 12 December 2026)
-- **Package version:** v3.4 (15 December 2026)
+- **Package version:** v3.5 (15 December 2026)
 - **Current changes (v3.3):** a pooling guard refuses to combine estimates that differ in effect type (HR/RR/OR), outcome definition, time window or exposure unit and lists them in v33_results.json (not_pooled). Consequences: ODYSSEY OUTCOMES HR is listed separately from the Tier 3 PCSK9 SAE count pool (six trials, RR 0.92, 0.76-1.10); the recurrent SGLT2i pool is removed (DARE-AF HR and Lian 2025 RR reported singly); the COP-AF pilot adjusted HR is listed separately from the colchicine POAF pool (eight trials, RR 0.68, 0.55-0.83); SGLT2 MR estimates are reported separately (HbA1c SD units not verifiably identical; pools are sensitivity only); the TSH primary MR estimate is Larsson 2019 alone (1.15, 1.11-1.19); strict MR pools require full-text verification, resolved AF-GWAS cohorts and one exposure unit; MR-182 (Dalila 2023) full text confirmed as a one-sample HR. prisma_counts_v30.json was removed because it no longer matched the current flow counts (current counts: Supplementary Methods S1.12 and Figure 1).
 - **Current changes (v3.4):** no pooled MR value is computed where the effect types differ (TSH: no pooled value of any kind is computed; Larsson 2019, 1.15, 1.11-1.19, is the primary estimate and the other studies are listed individually) or the exposure unit is unresolved (SGLT2: the three HbA1c-scaled studies are listed singly); the colchicine POAF pool is documented as seven arm-count recomputations plus one published RR, with a seven-trial sensitivity analysis (RR 0.76, 0.65-0.88; key SEC_sens_countsOnly:POAF:Colchicine). Pinned values: 131 keys and 47 estimator analyses. File names keep the v33 label.
+- **Current changes (v3.5):** ODYSSEY OUTCOMES HR rows: participant number left blank and labelled "analysis denominator / baseline-AF exclusion of this HR not confirmed"; the HR is a standalone supportive estimate (analysis PCSK9i_ODYSSEY_HR), not pooled. Liang 2026 endpoint recorded as the composite AF/AFL/AT >= 30 s; it remains unpooled because its design could not be confirmed as randomised. robustness_matrix_v33.csv has a new column RCT_indication_strata_as_published; re-pooled Raveendra strata are marked "[re-pooled strata, exploratory]". The pooling guard checks effect type, AF data type, time window and analysis role for trials and exposure unit and measure for MR; outcome definitions are not classified by the code and were checked manually; built-in counter-example tests are run at start-up; the mixed-measure switch was removed. Pinned values: 130 keys (the duplicate key RCT:PCSK9i_primary was removed; no value changed) and 47 estimator analyses. New files: fan2025_target_mapping_v35.csv and fan2025_instrument_positions_v35.csv (prespecified mapping of Fan 2025 proteins to targets; cis rule +/-1 Mb of the gene), new_records_reconciliation_v35.csv (record-by-record disposition of the 76 newly identified records) and search_audit/ (search and screening logs). File names keep the v33 label.
 - **Repository:** https://github.com/shiyongfeng-R/AF-DrugTarget-MR-RCT-Triangulation
 - **Corresponding author:** Yongfeng Shi, Department of Cardiology, The Second Hospital of Jilin University
 
@@ -29,8 +30,8 @@ All file paths are resolved relative to the folder containing the script, so the
 | File | Role |
 |---|---|
 | `run_meta_analysis.py` | Analysis script |
-| `trial_level_inputs.csv` | Trial and stratum-level inputs (77 rows) |
-| `expected_manuscript_values_v33.csv` | Pinned pooled values (131 keys, including the leave-one-stratum-out and most-precise-stratum sensitivity estimates for the Raveendra strata), asserted by run_meta_analysis.py |
+| `trial_level_inputs.csv` | Trial and stratum-level inputs (77 rows; rows are trials or indication strata, not 77 distinct trials) |
+| `expected_manuscript_values_v33.csv` | Pinned pooled values (130 keys, including the leave-one-stratum-out and most-precise-stratum sensitivity estimates for the Raveendra strata), asserted by run_meta_analysis.py |
 | `expected_estimator_values_v33.csv` | Pinned DL/PM/REML +/- HK values (47 analyses) |
 | `expected_manuscript_values_v33_li2024_published.csv`, `expected_estimator_values_v33_li2024_published.csv` | Pinned values for `--li2024-se=published` |
 | `li2024_snp_level_recomputation.csv` | Li 2024 (MR-104) instrument-level data: Li 2024 Table 2 vs GLGC 2013 exposure, Nielsen 2018 AF outcome (21 SNPs; input) |
@@ -46,6 +47,10 @@ All file paths are resolved relative to the folder containing the script, so the
 | `v33_results.json` | Output: all computed estimates and strict-selection decisions (regenerated on each run) |
 | `verification_output_v33.txt` | Captured console output of a verified standalone run |
 | `mr_quality_assessment_matrix.csv` | MR quality assessment matrix (reference) |
+| `fan2025_target_mapping_v35.csv` | Prespecified mapping of Fan 2025 proteins to the drug targets of this review; present/absent status (reference) |
+| `fan2025_instrument_positions_v35.csv` | Instrument positions of the mapped Fan 2025 proteins relative to the gene (cis rule +/-1 Mb) (reference) |
+| `new_records_reconciliation_v35.csv` | Disposition of the 76 newly identified records, with Van Mieghem 1996 listed separately outside the 76 (reference) |
+| `search_audit/` | Search exports, de-duplication and screening logs, CENTRAL update screening, Scopus re-screen worksheet (re-screen columns pending) and supplementary search logs (reference) |
 | `requirements.txt` | Exact package versions used |
 | `LICENSE` | MIT License |
 
@@ -74,8 +79,8 @@ Options: `--li2024-se=published` makes the SEs derived from the published Li 202
 
 - Exit code 0.
 - `Regression checks vs v2.9 values: 9/9 PASS`
-- `Pinned expected values (expected_manuscript_values_v33.csv): 119/119 PASS`
-- `All v3.2 assertions passed.`
+- `Pinned expected values (expected_manuscript_values_v33.csv): 130/130 PASS`
+- `All v3.0-v3.3 assertions passed.`
 - The console output matches `verification_output_v33.txt`, and the regenerated output files listed above are rewritten in this folder.
 
 Verified on 15 December 2026 from a fresh copy of this folder.
@@ -99,3 +104,12 @@ Code is released under the MIT License (see `LICENSE`). The input data were extr
 - **Update (14 December 2026, third commit):** records found by the supplementary full-text search without a mandatory AF term are not part of any input file. SUPPORT (olmesartan in hypertensive heart failure; new-onset AF 21/578 vs 31/568) is cited narratively in the Supplement because no analysis stratum matches its population, and Amar 2015 (perioperative atorvastatin before lung resection) was excluded after full-text review (subgroup-only data, trial stopped early, possible overlap with Amar 2000). All computed values are unchanged; the script output equals verification_output_v31.txt.
 - **Update (14 December 2026, second commit):** pinned expected values added (110/110 asserted); Supplementary Table S5 colchicine POAF rows updated to k = 9 after reproducing the k = 8 values with the same code.
 - **Update (14 December 2026):** Khuri 1987 (oral nadolol vs placebo after CABG) added to the postoperative-AF beta-blocker stratum (AF/flutter 8/67 vs 16/74, derived from reported percentages); beta-blocker POAF pool 0.51 (0.32-0.80), k = 5 -> 0.52 (0.36-0.77), k = 6. The script asserts both values.
+
+## Source data for the Li 2024 (MR-104) recomputation
+
+| Source | Version / file | Location | Download command | SHA-256 | Licence |
+|---|---|---|---|---|---|
+| GLGC 2013, joint analysis of Metabochip and GWAS, LDL cholesterol (Willer et al., Nat Genet 2013) | jointGwasMc_LDL.txt.gz | https://csg.sph.umich.edu/willer/public/lipids2013/ | curl -L -O https://csg.sph.umich.edu/willer/public/lipids2013/jointGwasMc_LDL.txt.gz | ddf75ed591ffcce8c3e81ae2f4c77f4428cd7dbf4628b24467aa8cf6e85e3dce | No separate licence stated on the download page; reuse follows the terms of the source |
+| Nielsen 2018 atrial fibrillation GWAS | GWAS Catalog GCST006414, nielsen-thorolfsdottir-willer-NG2018-AFib-gwas-summary-statistics.tbl.gz | https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST006001-GCST007000/GCST006414/ | curl -L -O https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST006001-GCST007000/GCST006414/nielsen-thorolfsdottir-willer-NG2018-AFib-gwas-summary-statistics.tbl.gz | 87d8c0d8f52f62bb6e0c9f9ebb575c8275a5dabf27ec1b0303438b24eee3f359 | EMBL-EBI terms of use, https://www.ebi.ac.uk/about/terms-of-use/ |
+
+This package contains the extracted instrument rows (li2024_snp_level_recomputation.csv), not the full source files. Running the script verifies the computations from the packaged inputs; it is not a full reproduction from the raw summary statistics.

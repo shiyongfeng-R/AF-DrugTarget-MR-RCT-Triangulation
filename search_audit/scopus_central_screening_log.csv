@@ -1,0 +1,6 @@
+database,query,hits_2026_12_12,exported,screened,status,evidence
+Scopus,3.1 MR (query A),210,False,0,"PROTOCOL DEVIATION (explicit): counts only, never exported; not screened",02_检索策略定稿.md s3.1; stage10_rebuild summary; scopus_queryB_results.png
+Scopus,"3.2 RCT update, 9 Raveendra classes (query B, PUBYEAR>2024)",4846,False,0,"PROTOCOL DEVIATION (explicit): counts only, never exported; not screened",same
+Scopus,"3.3 RCT uncovered classes + statins (query C, no date limit)",7525,False,0,"PROTOCOL DEVIATION (explicit): counts only, never exported; not screened",same
+Cochrane CENTRAL,#7 full period,1464,False,0,Pre-2025-10 period covered by the Raveendra 2026 seed search (9 classes); update window screened (see next row),central_search_counts.png
+Cochrane CENTRAL,#7 update window 2025-10-01 to 2026-12-12,88,True,88,"SCREENED 13 Dec 2026: 88/88 records (browser capture of Cochrane Library result list); 80 excluded, 4 linked reports of included trials, 1 duplicate of included trial, 1 new trial included (META-AF, recurrent stratum), 2 awaiting classification (full text)",central_update_88.txt/.pdf; central_88_screening_decisions.csv

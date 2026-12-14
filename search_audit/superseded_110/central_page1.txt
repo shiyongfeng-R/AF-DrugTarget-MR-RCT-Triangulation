@@ -1,0 +1,1159 @@
+Advanced Search
+
+ Search manager                                                                                                                               
+
+                                                             Save this search               View/Share saved searches           Search help
+
+
+                                                                                                     View fewer lines        Print search history
+
+
+            #1   [mh "Atrial Fibrillation"]                                                                           Limits       8066
+
+            #2   [mh "Atrial Flutter"]                                                                                Limits        501
+
+            #3   ("atrial fibrillation" OR "atrial flutter" OR atrial NEXT arrhythmia*):ti,ab,kw                      Limits      19456
+
+            #4   #1 OR #2 OR #3                                                                                       Limits      19456
+
+            #5   [mh "Sodium-Glucose Transporter 2 Inhibitors"] OR [mh "Glucagon-Like Peptide-1                       Limits      17488
+                   Receptor Agonists"] OR [mh "Angiotensin-Converting Enzyme Inhibitors"] OR [mh
+                   "Angiotensin Receptor Antagonists"] OR [mh "Mineralocorticoid Receptor
+                   Antagonists"] OR [mh "Adrenergic beta-Antagonists"] OR [mh "Calcium Channel
+                   Blockers"] OR [mh "Hydroxymethylglutaryl-CoA Reductase Inhibitors"] OR [mh
+                   "PCSK9 Inhibitors"] OR [mh "Ezetimibe"] OR [mh "Fatty Acids, Omega-3"] OR [mh
+                   "Colchicine"] OR [mh "Ivabradine"] OR [mh "Metformin"] OR [mh
+                   "Thi    lidi   di       "] OR [ h "All   i   l"] OR [ h "F b         "]
+            #6   (gliflozin* OR semaglutide OR liraglutide OR dulaglutide OR exenatide OR                             Limits      72283
+                   tirzepatide OR metformin OR pioglitazone OR ACE NEXT inhibitor* OR angiotensin
+                   NEXT receptor NEXT blocker* OR spironolactone OR eplerenone OR finerenone
+                   OR beta NEXT blocker* OR calcium NEXT channel NEXT blocker* OR sacubitril OR
+                   statin* OR evolocumab OR alirocumab OR inclisiran OR ezetimibe OR anacetrapib
+                   OR obicetrapib OR "omega-3" OR "fish oil" OR icosapent OR colchicine OR
+                   tocilizumab OR ziltivekimab OR canakinumab OR ivabradine OR allopurinol OR
+                   f b         ) i bk
+            #7   #4 AND (#5 OR #6)                                                                                    Limits       1739
+
+            #8   Type a search term or use the S or MeSH buttons to compose                   S      MeSH           Limits        N/A
+
+ Clear all                                                                                                             Highlight orphan lines
+
+
+
+                                                             Save this search               View/Share saved searches           Search help
+
+
+                                                                                                     View fewer lines        Print search history
+Filter your results                                                                                                               
+
+Cochrane Reviews        Cochrane Protocols      Trials    Editorials    Special Collections    Clinical Answers
+8                       0                       1730      1             0                      0
+
+Date: Custom date range 
+
+110 Trials matching "#7 - #4 AND (#5 OR #6)"
+Cochrane Central Register of Controlled Trials
+Issue 11 of 12, November 2026
+
+
+ Authenticate to get access to full CENTRAL content                         Unlock the potential of Cochrane Evidence 
+
+
+
+Order by Relevancy                                                                                        Results per page 100
+
+1
+
+    Early recurrence of atrial arrhythmia and healthcare utilization during the 8-week blanking
+    period following catheter ablation of atrial fibrillation
+    AP Benz, J Singh, G Amit, JG Acosta-Velez, D Conen, B Deif, S Divakaramenon, WF Mcintyre, V Mtwesi, JD Roberts, JA Wong, JS
+    Healey
+    Europace, 2025, 27, i737 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+       Embase
+
+
+
+
+2
+
+    Sacubitril/Valsartan vs Standard Treatment for Preventing Atrial Fibrillation Recurrence After
+    Catheter Ablation in Persistent Atrial Fibrillation Patients With Without Hypertension
+    NCT07910058
+    https://clinicaltrials.gov/study/NCT07910058, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+       CT.gov
+
+
+
+
+3
+
+    Metformin as an Adjunctive Therapy to Catheter Ablation of Atrial Fibrillation (META-AF)
+    A Deshmukh, MM Shah, P Kozlowski, A Chakrabarti, A Turin, K Arps, M Ghannam, JJ Liang, M Saeed, R Cunnane, H Ghanbari, R
+    Latchamsetty, T Crawford, K Jongnarangsin, F Pelosi, F Bogun, A Chugh, F Morady, EA Oral, H Oral
+    JACC. Clinical electrophysiology, 2026 | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+       PubMed
+
+
+
+
+4
+
+    Pharmacological Intervention to Prevent NOAF After TAVR
+    NCT07519161
+    https://clinicaltrials.gov/study/NCT07519161, 2026 | added to CENTRAL: 30 April 2026 | 2026 Issue 4
+       CT.gov
+5
+
+    Tirzepatide and the risk of atrial fibrillation: an updated meta-analysis of randomized controlled
+    trials
+    E Mansouri, LM Barbosa, F Queiroga, AK Azevedo, W Donaldy, MJ Mirbolouk
+    European heart journal, 2025, 46 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+       Embase
+
+
+
+
+6
+
+    Prevention of Atrial Fibrillation Using Colchicine, Amiodarone And a Posterior Pericardiotomy
+    NCT07887022
+    https://clinicaltrials.gov/study/NCT07887022, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+       CT.gov
+
+
+
+
+7
+
+    Ezetimibe for Arrhythmia Recurrence After AF Ablation
+    NCT07752758
+    https://clinicaltrials.gov/study/NCT07752758, 2026 | added to CENTRAL: 31 August 2026 | 2026 Issue 8
+       CT.gov
+
+
+
+
+8
+
+    Treating Atrial Fibrillation in Heart Failure With Preserved Ejection Fraction: ablation or
+    Medication
+    NCT07272902
+    https://clinicaltrials.gov/study/NCT07272902, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+       CT.gov
+
+
+
+
+9
+
+    Anti-hypertensive Drug Classes and Risk of New-Onset Atrial Fibrillation in Healthy Older Adults:
+    a Post Hoc Analysis of ASPREE Trial
+    Z Zhou, MA Fravel, SG Orchard, J Ryan, S Zoungas, S Fitzgerald, A Brodtmann, LJ Beilin, R Wolfe, AM Tonkin, MR Nelson, RL
+    Woods, N Stocks, CM Reid, ME Ernst
+    Drugs & aging, 2025, 42(12), 1159‐1167 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+       PubMed
+
+
+
+
+10
+
+    Short-Term, Weight-Adjusted Colchicine to Prevent Post-CABG Arrhythmias: a Randomized,
+    Double-Blind, Controlled Trial
+    AH Farzaneh, H Abbaspour, V Habibi, SJ Sadraei, M Darayi, S Moradi, AH Nataj
+    Pacing and clinical electrophysiology: PACE, 2026, 49(9), 1425‐1433 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+       PubMed
+
+
+
+
+11
+ Colchicine to prevent cardiovascular events in thoracic surgery patients with or without
+ coronary artery disease: a secondary analysis
+ G Razeghi, MK Wang, PJ Devereaux, E Popova, MT Chan, DI Sessler, G Landoni, M Warwas, WF McIntyre, S Ofori, K
+ Balasubramanian, V Tandon, CJ Finley, H Shanthanna, AG Tallada, JP Cata, EK Choi, SU Shah, SK Srinathan, C Reimer, SR
+ McLean, JC Trujillo, E Fleischmann, B Kabon, L Voltolini, P Cruz, DE Maziak, L Gutiérrez-Soriano, A Sigamani, M Amir, D Conen
+ Open heart, 2026, 13(2) | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+     PubMed
+
+
+
+
+12
+
+ Estimated Plasma Volume Status May Modify the Association between Estimated Glomerular
+ Filtration Rate and Atrial Fibrillation in Heart Failure with Preserved Ejection Fraction: a post
+ hoc Analysis of the TOPCAT Trial
+ J Zhang, Q Wang
+ Cardiorenal medicine, 2026, 16(1), 367‐373 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     PubMed
+
+
+
+
+13
+
+ The Liraglutide Effects in Atrial Fibrillation (LEAF) Study
+ JJ Goldberger, RD Mitrani, J Fishman, G Zaatari, M Lowery, C Baez-Garcia, V Aguilar, C Blandon, BE Hurwitz, AH Velasquez, LK
+ Lambrakos, D Dey, Y Zarnegarnia, G Iacobellis
+ JACC. Clinical electrophysiology, 2026, 12(9), 2195‐2209 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     PubMed
+
+
+
+
+14
+
+ Extended Ablation Versus Pulmonary Vein Isolation to Treat Persistent Atrial Fibrillation
+ NCT07424326
+ https://clinicaltrials.gov/study/NCT07424326, 2026 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     CT.gov
+
+
+
+
+15
+
+ Finerenone After Catheter Ablation to Reduce Atrial Fibrillation Recurrence
+ NCT07799519
+ https://clinicaltrials.gov/study/NCT07799519, 2026 | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+     CT.gov
+
+
+
+
+16
+
+ Comparing Two Heart Medicines for Fast, Irregular Heartbeat (Atrial Fibrillation)
+ NCT07706075
+ https://clinicaltrials.gov/study/NCT07706075, 2026 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+     CT.gov
+
+
+
+
+17
+ Tirzepatide on Atrial Fibrillation Recurrence After Catheter Ablation in Patients With Obesity and
+ HFpEF
+ NCT07630454
+ https://clinicaltrials.gov/study/NCT07630454, 2026 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     CT.gov
+
+
+
+
+18
+
+ Safety and Efficacy of Transcatheter Edge-to-Edge Repair for Atrial Functional Mitral
+ Regurgitation
+ NCT07414225
+ https://clinicaltrials.gov/study/NCT07414225, 2026 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     CT.gov
+
+
+
+
+19
+
+ Effect of Tirzepatide on Recurrence of Atrial Fibrillation After Catheter Ablation in Obese Patients
+ NCT07715929
+ https://clinicaltrials.gov/study/NCT07715929, 2026 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+     CT.gov
+
+
+
+
+20
+
+ A Comparison of Beta-blockers and Calcium Channel Blockers in Atrial Fibrillation
+ NCT07904507
+ https://clinicaltrials.gov/study/NCT07904507, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+     CT.gov
+
+
+
+
+21
+
+ Finerenone's Impact on Cardiac Electrical Stability in HFpEF
+ NCT07866287
+ https://clinicaltrials.gov/study/NCT07866287, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue 10
+     CT.gov
+
+
+
+
+22
+
+ Waiting on Atrial Fibrillation Intervention Therapy (WAIT) Study
+ NCT07275697
+ https://clinicaltrials.gov/study/NCT07275697, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+     CT.gov
+
+
+
+
+23
+
+ Tirzepatide to Reduce rEcurrence And Burden After Ablation of Atrial Fibrillation
+ NCT07382024
+ https://clinicaltrials.gov/study/NCT07382024, 2026 | added to CENTRAL: 28 February 2026 | 2026 Issue 2
+     CT.gov
+24
+
+ Effect of Clinical and Genetic Factors on the Development of Postoperative Atrial Fibrillation
+ After Coronary Artery Bypass Grafting (CABG) in Egyptian Patients Receiving Beta-Blockers
+ DMK El Gindy, MH Solayman, R Khorshid, MF Schaalan, LM El Wakeel
+ Cardiovascular Drugs and Therapy/Sponsored by the International Society of Cardiovascular Pharmacotherapy, 2024, 38(1), 99‐
+ 108 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     PubMed
+
+
+
+
+25
+
+ Effect of Omega-3 Fatty Acid Intake on Circulating Biomarkers of Atrial Fibrillation-Related
+ Pathways in the PREDIMED-Plus Study
+ J Lara Moreno, L Li, A Alonso, D Romaguera, AM Alonso-Gómez, C Razquin, L Tojal-Sierra, M Fiol, MA Martinez-Gonzalez, V
+ Subramanya, J Salas-Salvadó, M Fitó, E Toledo
+ Nutrients, 2026, 18(11) | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     PubMed
+
+
+
+
+26
+
+ The effectiveness of care coordination on medication adherence among high-need, high-cost
+ commercially insured beneficiaries: a randomized controlled trial
+ R Saju, JM Harwood, CH Tseng, T Moin, C Mangione, OK Duru, S Takada, S Onufrak
+ Journal of managed care & specialty pharmacy, 2026, 32(5), 540‐550 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     PubMed
+
+
+
+
+27
+
+ Low dose of landiolol does not prevent postoperative atrial fibrillation after cardiac surgery in
+ non-Asian patients: a multicentre randomised study
+ J Amour, C Naudin, A Besnard, M Merzoug, F Laverdure, B Frossard, T Morichau-Beauchant, G Geri, P Squara
+ British journal of anaesthesia, 2026, 136(1), 65‐73 | added to CENTRAL: 30 November 2025 | 2025 Issue 11
+     PubMed   Embase
+
+
+
+
+28
+
+ Quantification and impact of circulating cardiotonic steroids in the RATE-AF randomised trial of
+ patients with atrial fibrillation and heart failure
+ I Akoumianakis, LC Gilligan, KV Bunting, D Fobian, P Kirchhof, W Arlt, AE Taylor, D Pavlovic, D Kotecha
+ BMC medicine, 2025, 23(1), 694 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     PubMed
+
+
+
+
+29
+
+ Ivabradine in the Acute Management of Cardiogenic Shock
+ NCT07714746
+ https://clinicaltrials.gov/study/NCT07714746, 2026 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+     CT.gov
+30
+
+ Colchicine for the Prevention of Post-Operative Atrial Fibrillation After Coronary Artery Bypass
+ Grafting: a Single-Center, Strategy-Stratified, Randomized, Double-Blind, Placebo-Controlled
+ Trial
+ NCT07611019
+ https://clinicaltrials.gov/study/NCT07611019, 2026 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     CT.gov
+
+
+
+
+31
+
+ Differences in Characteristics and Clinical Outcomes According to Age in Patients Following
+ High-Risk Myocardial Infarction: insights from PARADISE-MI
+ KS Jering, BL Claggett, O Amir, M Cikes, MJ Claeys, C DePasquale, CB Granger, L Kober, U Landmesser, EF Lewis, AP Maggioni, B
+ Merkely, JJ McMurray, G Opolski, JL Rouleau, M Senni, SD Solomon, P van der Meer, MA Pfeffer
+ American journal of cardiology, 2025, 257, 43‐51 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+     PubMed   Embase
+
+
+
+
+32
+
+ Colchicine's Effect on Inflammatory Markers
+ NCT07287345
+ https://clinicaltrials.gov/study/NCT07287345, 2025 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     CT.gov
+
+
+
+
+33
+
+ Efficacy of finerenone in patients with heart failure and mildly reduced or preserved ejection
+ fraction: a prespecified analysis of heart rate and heart rhythm in the FINEARTS-HF trial
+ M Chimura, PS Jhund, AD Henderson, BL Claggett, AS Desai, J Lay-Flurrie, A Scalise, K Rohwedder, CSP Lam, M Senni, F Zannad,
+ B Pitt, M Vaduganathan, SD Solomon, JJV McMurray
+ European journal of heart failure, 2026, 28(1), 26‐38 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     PubMed
+
+
+
+
+34
+
+ Safety of low lipoprotein(a) levels: the FOURIER trial
+ B Gencer, RP Giugliano, X Ran, F Mach, ESG Stroes, I Gouni-Berthold, R Ceška, MV Ezhov, JW Jukema, HK Jensen, SL Tokgözoglu,
+ K Huber, K Im, MS Sabatine, ML O'Donoghue
+ European heart journal, 2026, 47(40), 6039‐6047 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     PubMed
+
+
+
+
+35
+
+ Effects of Finerenone on Sudden Death Across the Cardio-Kidney-Metabolic Landscape: a FINE-
+ HEART Analysis
+ A Foà, MA Pabon, G Filippatos, BL Claggett, ZM Miao, PS Jhund, A Henderson, M Brinker, A Lage, L Hofmeister, Y De Sanctis, CSP
+ Lam, M Senni, SJ Shah, AA Voors, F Zannad, P Rossing, LM Ruilope, SD Anker, B Pitt, R Agarwal, JJV McMurray, SD Solomon, M
+ Vaduganathan, AS Desai
+ Journal of the American College of Cardiology, 2026, 88(5), 628‐641 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     PubMed
+
+
+
+
+36
+
+ HFpEF-ABA Score and Finerenone in Patients With Heart Failure and Mildly Reduced or
+ Preserved Ejection Fraction: insights From the FINEARTS-HF Trial
+ R Ono, KF Docherty, AD Henderson, BL Claggett, AS Desai, CSP Lam, M Senni, SJ Shah, M Schou, AA Voors, F Amarante, J Lay-
+ Flurrie, A Glasauer, F Zannad, M Vaduganathan, PS Jhund, SD Solomon, JJV McMurray
+ JACC. Heart failure, 2026, 14(11), 103297 | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+     PubMed
+
+
+
+
+37
+
+ Semaglutide effects on incidence and reoccurrence of atrial fibrillation in the SELECT trial
+ J Plutzky, HM Colhoun, JE Deanfield, GK Hovingh, I Lingvay, M Maeng, S Rasmussen, DH Ryan, S Stensen, S Verma, PE Weeke,
+ AM Lincoff
+ European heart journal, 2025, 46 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+38
+
+ [Commentary on] Omega-3 fatty acids for the prevention of atrial fibrillation after coronary
+ artery bypass surgery: a randomized, controlled trial
+ A Hoang, T Canada
+ Nutrition in clinical practice, 2006, 21(2), 189‐190 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     CINAHL
+
+
+
+
+39
+
+ A Multicenter, Placebo-Controlled, Phase 3 Study of Etripamil in Patients with Atrial Fibrillation
+ and Rapid Ventricular Rate: reVeRA-301 Trial Design
+ JE Ip, AJ Camm, M Alings, P Dorian, M Hemels, P Kowey, S Pokorney, D Roy, B Steinberg, D Bharucha, J Piccini
+ Journal of cardiovascular electrophysiology, 2025, 36(5), 1158‐1159 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     Embase
+
+
+
+
+40
+
+ Impact of Ligament of Marshall Resection on Atrial Fibrillation Occurrence in Patients
+ Undergoing Coronary Artery Bypass Grafting: a Randomized Controlled Trial
+ NCT07492901
+ https://clinicaltrials.gov/study/NCT07492901, 2026 | added to CENTRAL: 30 April 2026 | 2026 Issue 4
+     CT.gov
+
+
+
+
+41
+
+ Metformin Protects Against Atrial Fibrillation in Racehorses
+ SL Haugaard, M Schneider, ST Kjeldsen, SM Sattler, JA Bastrup, H Carstensen, CH Iversen, A Altintas, TA Jepps, KM Herum, A
+ Saljic, T Jespersen, SD Nissen, R Buhl
+ European Pharmaceutical Journal, 2024, 71, 93 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     Embase
+
+
+
+
+42
+
+ Beta-blocker and Early Add-on Therapy with Ivabradine in Acute Heart Failure with Reduced
+ Ejection Fraction (BEAT-HFrEF)
+ KCT0012126
+ https://trialsearch.who.int/Trial2.aspx?TrialID=KCT0012126, 2026 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+     ICTRP
+
+
+
+
+43
+
+ Evaluation of the effect of oral resveratrol on prevention of atrial fibrillation after heart valve
+ replacement
+ IRCT20251215068339N1
+ https://trialsearch.who.int/Trial2.aspx?TrialID=IRCT20251215068339N1, 2025 | added to CENTRAL: 28 February 2026 | 2026
+ Issue 2
+     ICTRP
+
+
+
+
+44
+
+ Pretreatment with calcium for diltiazem in atrial fibrillation with rapid ventricular response
+ H Hussein, A McInerney, D Desai, K Fifer, C Roels, N Sheahan, BB Gorno, A Rehberger, M Cirone, C Corrente, S Khalsa, M
+ McDowell
+ Academic emergency medicine, 2024, 31, 188 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+     Embase
+
+
+
+
+45
+
+ Effect of colchicine on recurrence and residual inflammation risk in patients with atrial
+ fibrillation after radiofrequency ablation
+ J Liang, X Su, P You
+ Journal of Chinese Physician, 2026, 28(5), 687‐690 | added to CENTRAL: 31 July 2026 | 2026 Issue 7
+     Embase
+
+
+
+
+46
+
+ Efficacy of Bempedoic Acid in Preventing Atrial Fibrillation After Coronary Artery Bypass
+ Grafting
+ IRCT20251023067736N1
+ https://trialsearch.who.int/Trial2.aspx?TrialID=IRCT20251023067736N1, 2025 | added to CENTRAL: 28 February 2026 | 2026
+ Issue 2
+     ICTRP
+
+
+
+
+47
+
+ Efficacy of Finerenone on Recurrence After Catheter Ablation for Atrial Fibrillation: FINE-AF trial
+ ChiCTR2600131231
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2600131231, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue 10
+     ICTRP
+
+
+
+
+48
+
+ Comparative analysis of beta-blockers and calcium channel blockers in hypertension and atrial
+ fibrillation: a focus on biomarkers and treatment outcomes
+ H Dawood, QA Qasim
+ Tropical journal of pharmaceutical research, 2025, 24(11), 1423‐1428 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+49
+
+ Assessment of efficiency of Intravenous Verapamil and Diltiazem for Rate Control in Rapidly
+ Conducted Atrial Fibrillation. A comparative study
+ AK Jha, A Kumari
+ International journal of life sciences biotechnology and pharma research, 2023, 12(2), 2986‐2989 | added to CENTRAL: 31 March
+ 2026 | 2026 Issue 3
+     Embase
+
+
+
+
+50
+
+ Effect of diastolic function on exercise tolerance in atrial fibrillation in the community IMPRESS-
+ AF randomised control trial
+ E Shantsila, A Shantsila, G Lip
+ Journal of human hypertension, 2023, 37(5), 5‐6 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+     Embase
+
+
+
+
+51
+
+ DUTCH weight control in atrial fibrillation study (DUTCH-WAIST) : design and rationale of
+ a randomised controlled trial
+ L Voorhout, R Pisters, M Huisman, E Klok, F Rutten, GJ Geersing, R Tieleman, JH Cornel, A Schut, J Tijssen, A van Bon, M Hemels
+ Netherlands heart journal, 2026, 34(10), 363‐368 | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+     PubMed
+
+
+
+
+52
+
+ Exploration and application of left bundle branch pacemaker combined with If channel blocker
+ in patients with chronic heart failure and atrial fibrillation
+ ChiCTR2500108618
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2500108618, 2025 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+     ICTRP
+
+
+
+
+53
+
+ Pulmonary Vein Isolation Suppresses Atrial Remodeling and Enhances Quality of Life in HFpEF
+ Patients With Atrial Fibrillation: a Randomized Controlled Trial
+ Q Tang, Y Pan, L Liu, Y Wang
+ Journal of interventional cardiology, 2026, 2026(1) | added to CENTRAL: 30 April 2026 | 2026 Issue 4
+     Embase
+
+
+
+
+54
+
+ Effect of Perioperative Oral Ascorbic Acid in Combination with Beta Blockers in Comparison to
+ Beta Blockers Alone on Atrial Fibrillation in Elective Off Pump Coronary Artery Bypass Grafting
+ S Banerjee, S Majumder, A Dasghara, SD Gupta
+ International journal of current pharmaceutical review and research, 2026, 18(6), 738‐743 | added to CENTRAL: 30 September
+ 2026 | 2026 Issue 9
+     Embase
+
+
+
+
+55
+
+ Evaluating the Effect of Amiodarone Pretreatment on the Incidence of Atrial Fibrillation
+ Following CABG Surgery: a Triple Blind Placebo-Controlled Clinical Trial
+ IRCT20251228068478N1
+ https://trialsearch.who.int/Trial2.aspx?TrialID=IRCT20251228068478N1, 2026 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     ICTRP
+
+
+
+
+56
+
+ Investigating digoxin and bisoprolol as novel senolytic agents: secondary analysis of the RAte
+ control Therapy Evaluation in Atrial Fibrillation (RATE-AF) Randomised Clinical Trial
+ H Lee, D Wilson, T Jackson, D Kotecha, K Bunting
+ European geriatric medicine, 2023, 14(1), S74 | added to CENTRAL: 30 April 2026 | 2026 Issue 4
+     Embase
+
+
+
+
+57
+
+ A randomized controlled study on auricular acupressure bead therapy based on integrated
+ traditional Chinese and Western medicine for heart rate control and cardiac function
+ improvement in patients with heart failure combined with atrial fibrillation
+ ChiCTR2600122503
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2600122503, 2026 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     ICTRP
+
+
+
+
+58
+
+ Novel risk model for predicting incident atrial fibrillation in patients at high cardiovascular risk
+ receiving omega-3 fatty acid: sub-analysis from the STRENGTH randomized clinical trial
+ TKM Wang, S Nicholls, J St John, K Wolski, SE Nissen
+ European heart journal, 2025, 46 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+59
+ Comparative Effectiveness of Ivabradine, Carvedilol and its Combination on Post Operative
+ Hemodynamic Stability in Off Pump Coronary Artery Bypass Graft Patients with Low Ejection
+ Fraction
+ C Mondal, P Mazumder, S Kundu
+ International journal of current pharmaceutical review and research, 2025, 17(12), 2313‐2318 | added to CENTRAL: 30
+ September 2026 | 2026 Issue 9
+     Embase
+
+
+
+
+60
+
+ A randomized, ablation-based atrial fibrillation rhythm control versus rate control trial in
+ patients with heart failure and preserved ejection fraction (CABANA-RAFT HF): a Pilot Study
+ DRKS00038264
+ https://trialsearch.who.int/Trial2.aspx?TrialID=DRKS00038264, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+     ICTRP
+
+
+
+
+61
+
+ EVALUATION OF THE EFFECTIVENESS OF CARE COORDINATION ON MEDICATION ADHERENCE
+ AMONG HIGH-COST, HIGH NEED COMMERCIALLY INSURED BENEFICIARIES
+ R Saju, J Harwood, N Turk, C-H Tseng, T Moin, C Mangione, OK Duru
+ Journal of general internal medicine, 2024, 39, S732 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+62
+
+ A Study Comparing the Effectiveness of Different Medication Treatment Strategies for
+ Preventing Heart Failure Recurrence in Patients with Recovered Heart Function
+ KCT0012756
+ https://trialsearch.who.int/Trial2.aspx?TrialID=KCT0012756, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+     ICTRP
+
+
+
+
+63
+
+ Baseline characteristics of patients with heart failure and mild cognitive impairment in cog-HF
+ trial
+ S Fujiki, M Minamisawa, Y Nagata, S Takahashi, Y Saito, Y Sekiya, S Suzuki, H Miki, S Hiroi, T Hatta, K Kagami, Y Fukushima, H
+ Kasahara, H Hirasawa, Y Ohyama, Y Ikeda, Y Tsushima, H Ishii, QL Huynh, M Obokata
+ Journal of cardiology, 2026, 87(6), 513‐519 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     PubMed   Embase
+
+
+
+
+64
+
+ Guideline-directed medical therapy in Polish patients with chronic coronary syndrome and
+ advanced chronic kidney disease: insights from the ISCHEMIA-CKD trial
+ R Pracon, R Anthopolos, Y Lu, M Demkow, T Mazurek, J Drozdz, P Pruszczyk, M Roik, K Kryczka, J Henzel, E Kaczmarska-Dyrda, R
+ Malecki, A Teresinska, H Szwed, W Ruzyllo
+ Postepy w kardiologii interwencyjnej [Advances in interventional cardiology], 2026, 22(1), 1‐7 | added to CENTRAL: 30 April
+ 2026 | 2026 Issue 4
+     PubMed   Embase
+
+
+
+
+65
+
+ Biomarkers of atrial remodelling and risk of cardiovascular death in patients with hypertension:
+ the LOOP study
+ AF Langhoff, FJ Olsen, A Alhakak, A Brandes, D Krieger, K Haugan, L Koeber, SZ Diederichsen, S Hoejberg, JH Svendsen, T
+ Biering-Soerensen
+ European heart journal, 2025, 46 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+66
+
+ The Effectiveness of Care Coordination on Medication Adherence among High-Need, High-Cost
+ Commercially Insured Beneficiaries—A Randomized Controlled Trial
+ R Saju, C Tseng, T Moin, C Mangione, S Takada, OK Duru
+ Diabetes, 2025, 74 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     Embase
+
+
+
+
+67
+
+ The Use of Non-Invasive Tests to Characterise the Total Baseline Population in the Phase 3
+ Essence Trial
+ L Castera, K Engebretsen, GB Goh, E Bugianesi, AMG Cali, B Demirel, T Koller, N Krarup, MT Long, P Newsome, C Oliveira, V
+ Ratziu, ME Rinella, M Roden, G Sebastiani, AJ Sanyal
+ American journal of gastroenterology, 2025, 120(10), S602‐S602 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+68
+
+ Safety and efficacY of conductioN system paCing and atrioventricular junctional ablation
+ combined with ICD implantation in patients with end-stage heart failure and Atrial Fibrillation
+ eligible for Heart Transplantation (SYNC AF-HTx) : multicenter Prospective Randomized
+ Controlled Trial
+ KCT0011334
+ https://trialsearch.who.int/Trial2.aspx?TrialID=KCT0011334, 2025 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     ICTRP
+
+
+
+
+69
+
+ Reduction in ischaemic events with icosapent ethyl in patients with diabetes and prior CABG:
+ REDUCE-IT diabetes-prior CABG
+ S Verma, DL Bhatt, PG Steg, M Miller, EA Brinton, TA Jacobson, SB Ketchum, A Lira Pineda, D Mueller-Wieland, J-C Tardif, CM
+ Ballantyne
+ Diabetologia, 2024, 67, S69 | added to CENTRAL: 28 February 2026 | 2026 Issue 2
+     Embase
+
+
+
+
+70
+ Hemodynamic effect of angiotensin-neprilysin inhibition in diastolic dysfunction after acute
+ myocardial infarction
+ P Hartmund Frederiksen, M Omar, M Ali, KH Frederiksen, JS Dahl, MK Poulsen, F Gustafsson, M Andersen, JE Moeller
+ European heart journal, 2025, 46 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     Embase
+
+
+
+
+71
+
+ Survodutide for Weight Reduction in Obesity and T2D: baseline Data from SYNCHRONIZE™-2
+ Phase 3 Trial
+ S Wharton, CL Roux, B Bozkurt, E Platz, G Bleckert, S Hussain, M Brueckmann, E Startseva, I Kloer, L Kaplan
+ Obesity (Silver Spring, Md), 2025, 33, 158 | added to CENTRAL: 28 February 2026 | 2026 Issue 2
+     Embase
+
+
+
+
+72
+
+ Survodutide for Weight Reduction in Obesity and T2D: baseline Data From SYNCHRONI‑ ZE™‑2
+ Phase 3 Trial
+ CW le Roux, S Wharton, B Bozkurt, E Platz, G Bleckert, SA Hussain, M Brueckmann, E Startseva, IM Kloer, LM Kaplan, J Seufert
+ Diabetologie und stoffwechsel, 2026, 21, S34 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     Embase
+
+
+
+
+73
+
+ Finerenone and NYHA Functional Class in Heart Failure
+ JW Ostrominski, M Vaduganathan, BL Claggett, AS Desai, PS Jhund, CSP Lam, M Senni, SJ Shah, AA Voors, F Zannad, B Pitt, M
+ Borentian, K Rohwedder, J Lay-Flurrie, MA Lavagnino, JJV McMurray, SD Solomon
+ JACC: heart failure, 2026, 14(1) | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     PubMed   Embase
+
+
+
+
+74
+
+ Speckle tracking echocardiographic study of gliflozins effect on rheumatic mitral regurgitation
+ PACTR202511489850900
+ https://trialsearch.who.int/Trial2.aspx?TrialID=PACTR202511489850900, 2025 | added to CENTRAL: 30 November 2025 | 2025
+ Issue 11
+     ICTRP
+
+
+
+
+75
+
+ Pilot Randomized Controlled Trial of Colchicine for Graft Failure in CABG
+ ChiCTR2500114519
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2500114519, 2025 | added to CENTRAL: 31 January 2026 | 2026 Issue 1
+     ICTRP
+
+
+
+
+76
+
+ A Network Meta-analysis of Angiotensin Receptor-Neprilysin Inhibitors and Cancer Risk Based
+ on Parallel-Group Individual Randomized Controlled Trials
+ UMIN000060251
+ https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-UMIN000060251, 2026 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     ICTRP
+
+
+
+
+77
+
+ Can metformin reduce heart muscle thickening and improve exercise capacity in people with
+ heart failure with preserved ejection fraction who are overweight or have insulin resistance?
+ ISRCTN74144960
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ISRCTN74144960, 2026 | added to CENTRAL: 31 August 2026 | 2026 Issue 8
+     ICTRP
+
+
+
+
+78
+
+ Benefit of Icosapent Ethyl Across Types and Sizes of Myocardial Infarction in REDUCE-IT
+ C Gurevitz, DL Bhatt, RP Giugliano, PG Steg, M Miller, EA Brinton, TA Jacobson, SB Ketchum, A Lira Pineda, RT Doyle, G
+ Giugliano, RP Mason, JC Tardif, FMAC Martens, CM Ballantyne, MJ Budoff, CM Gibson
+ European journal of preventive cardiology, 2025 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+     PubMed
+
+
+
+
+79
+
+ Heart failure patients with reduced or mildly reduced ejection fraction: baseline characteristics
+ of the low-dose digoxin outcome DECISION trial
+ P van der Meer, GHD Voordes, MAT Vijver, A Mosterd, AM Alings, EL Maas-Soer, AH de Vos, A Schut, AD van Asselt, ML Bouvy, JGP
+ Tijssen, K Damman, J Schaap, EE van der Wall, AA Voors, HJ Crijns, DJ Lok, IC Westendorp, M Rienstra, DJ van Veldhuisen
+ European journal of heart failure, 2026 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     PubMed
+
+
+
+
+80
+
+ Towards an Effective Treatment for Heart Complications After Surgery (feasibility study)
+ ACTRN12626000464369
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ACTRN12626000464369, 2026 | added to CENTRAL: 31 May 2026 | 2026 Issue 5
+     ICTRP
+
+
+
+
+81
+
+ Study on the impact of two medical treatments and a surgical procedure on the prevention of a
+ heart rhythm disorder after cardiac surgery (PREV-AF)
+ CTIS2025-523209-14-00
+ https://trialsearch.who.int/Trial2.aspx?TrialID=CTIS2025-523209-14-00, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue
+ 10
+     ICTRP
+
+
+
+
+82
+ Sacubitril/Valsartan Versus Valsartan Alone on Left Atrial Volume Index in Hypertensive Patients
+ NCT07853625
+ https://clinicaltrials.gov/study/NCT07853625, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue 10
+     CT.gov
+
+
+
+
+83
+
+ Pulmonary Artery Denervation for Heart Failure With Preserved Left Ventricular Ejection
+ Fraction
+ NCT07331220
+ https://clinicaltrials.gov/study/NCT07331220, 2025 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     CT.gov
+
+
+
+
+84
+
+ Tirzepatide for Obstructive Sleep Apnea: trial Evidence, Cardiometabolic Effects, and
+ Implications for Cardiovascular Practice
+ FS Arslan, R Ahmad, WH Frishman, WS Aronow
+ Cardiology in review, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+     PubMed
+
+
+
+
+85
+
+ Primary care Adherence to Heart failure guidelines in post-discharge, evaluation & routine
+ management (PATHFINDER): a randomized controlled trial
+ A Maiorana, L Dai, T Dorje, J Gootjes, A Shah, L Dembo, GS Hillis, A Jacques, H Chih, J Rankin, JJ Atherton, S Robinson, CM Reid
+ ESC heart failure, 2026, 13(2) | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     PubMed
+
+
+
+
+86
+
+ An Exploratory Randomized Controlled Clinical Trial Evaluating the Efficacy and Safety of
+ Transcatheter Mitral Valve Edge-to-Edge Repair Combined with Left Atrial Appendage Closure
+ ChiCTR2600117521
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2600117521, 2026 | added to CENTRAL: 28 February 2026 | 2026 Issue 2
+     ICTRP
+
+
+
+
+87
+
+ Outcomes of implantable cardioverter-defibrillator use in patients with comorbidities: results
+ from a combined analysis of 4 randomized clinical trials
+ BA Steinberg, SM Al-Khatib, R Edwards, J Han, GH Bardy, JT Bigger, AE Buxton, AJ Moss, KL Lee, R Steinman, P Dorian, A
+ Hallstrom, R Cappato, AH Kadish, PJ Kudenchuk, DB Mark, LY Inoue, GD Sanders
+ JACC. Heart failure, 2014, 2(6), 623‐629 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+     PubMed
+
+
+
+
+88
+ Colchicine and Perioperative Acute Kidney Injury: a Substudy of the COP-AF Randomized Clinical
+ Trial
+ AX Garg, MS Cuerden, JM Sontrop, MK Wang, PJ Devereaux, JP Cata, MTV Chan, E Fleischmann, AM Grande, G Landoni, DE
+ Maziak, SR McLean, CR Parikh, E Popova, C Reimer, JC Trujillo Reyes, P Roshanov, DI Sessler, S Srinathan, AG Tallada, D Conen
+ American journal of kidney diseases, 2026 | added to CENTRAL: 30 November 2026 | 2026 Issue 11
+     PubMed
+
+
+
+
+89
+
+ Comparative Evaluation of the Safety and Efficacy of Transapical Beating-Heart Septal
+ Myectomy versus Mavacamten (CAMZYOS®) in the Treatment of Obstructive Hypertrophic
+ Cardiomyopathy: a Prospective, Multicenter, Randomized Controlled, Superiority Clinical Trial
+ ChiCTR2500114043
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2500114043, 2025 | added to CENTRAL: 31 December 2025 | 2025 Issue 12
+     ICTRP
+
+
+
+
+90
+
+ Dapagliflozin in Patients with Non-Obstructive Hypertrophic Cardiomyopathy
+ KCT0012776
+ https://trialsearch.who.int/Trial2.aspx?TrialID=KCT0012776, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue 10
+     ICTRP
+
+
+
+
+91
+
+ A Randomized, Double-Blind, Placebo-Controlled Trial to Evaluate the Efficacy and Safety of
+ Finerenone in Patients with Hypertrophic Cardiomyopathy
+ ChiCTR2600125553
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ChiCTR2600125553, 2026 | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     ICTRP
+
+
+
+
+92
+
+ Spironolactone in the Treatment of Heart Failure with Mildly Reduced or Preserved Ejection
+ Fraction: design and Baseline Characteristics of the SPIRIT-HF-DZHK08 Trial
+ D Zurkan, B Pieske, J Petutschnigg, N Verheyen, MS Khan, JP Ferreira, N Girerd, J Biegus, S Felix, G Hasenfuß, A Mosterd, B Pitt,
+ P Ponikowski, S Shah, T Trippel, F Zannad, M Placzek, T Friede, SD Anker, F Edelmann
+ European journal of heart failure, 2026 | added to CENTRAL: 31 August 2026 | 2026 Issue 8
+     PubMed
+
+
+
+
+93
+
+ Evaluating fitness-for-use of electronic health records in ascertaining baseline characteristics
+ and clinical outcomes in clinical trials: insights from the VESALIUS EHR demonstration project
+ P Gouda, AJ Nelson, SR Raman, LG Qualls, BG Hammill, J Garg, CP Benziger, R Divakaran, EK Nilles, K Marsolo, EC O'Brien
+ Trials, 2026, 27(1) | added to CENTRAL: 30 June 2026 | 2026 Issue 6
+     PubMed
+94
+
+ Estimating the risk of cardiovascular outcomes and all-cause mortality in individuals with type 2
+ diabetes: validation of the UKPDS outcomes model using TECOS and EXSCEL data
+ RL Coleman, AI Adler, PM Clarke, DK McGuire, RR Holman
+ Diabetes, obesity & metabolism, 2026, 28(2), 1068‐1075 | added to CENTRAL: 30 November 2025 | 2025 Issue 11
+     PubMed
+
+
+
+
+95
+
+ Impact of colchicine for improving clinical outcomes in Chronic Rheumatic Mitral Valve Disease -
+ A multicenter randomized double-blind placebo-controlled trial
+ CTRI/2026/09/118004
+ https://trialsearch.who.int/Trial2.aspx?TrialID=CTRI/2026/09/118004, 2026 | added to CENTRAL: 31 October 2026 | 2026 Issue 10
+     ICTRP
+
+
+
+
+96
+
+ Highlights of Cardiovascular Disease Prevention Studies Presented at the 2025 American Heart
+ Association Scientific Sessions
+ AB Abdul Jabbar, U Naeem, K Zulfiqar, S Ahmed, M Inam, C Hinkamp, AMK Minhas, L Slipczuk, C Krittanawong, A Sahebkar, DK
+ Kalra, SS Virani
+ Current atherosclerosis reports, 2026, 28(1), 7 | added to CENTRAL: 28 February 2026 | 2026 Issue 2
+     PubMed
+
+
+
+
+97
+
+ Discussion on the clinical efficacy and mechanism of action of Yang Qi Huo Xue Pill in the
+ treatment of acute decompensated heart failure of Qi deficiency and blood stasis type
+ ITMCTR2025001570
+ https://trialsearch.who.int/Trial2.aspx?TrialID=ITMCTR2025001570, 2025 | added to CENTRAL: 31 October 2025 | 2025 Issue 10
+     ICTRP
+
+
+
+
+98
+
+ EFficACy and safety wIth earLy treatment of fInerenone in hospiTalized pATiEnts with Heart
+ Failure
+ jRCTs031250369
+ https://trialsearch.who.int/Trial2.aspx?TrialID=JPRN-jRCTs031250369, 2025 | added to CENTRAL: 31 October 2025 | 2025 Issue
+ 10
+     ICTRP
+
+
+
+
+99
+
+ Development of Cardiovascular Risk Equations in People with Overweight or Obesity and
+ Established Cardiovascular Disease Without Diabetes Based on the SELECT Trial
+ M Bøg, AB Bojesen, S Emerson, M Ivkovic, NC Jenkins, C Lübker, M Mamdani, T Padgett, L Van Gaal, PE Weeke, AM Lincoff
+ PharmacoEconomics, 2026, 44(3), 329‐341 | added to CENTRAL: 31 March 2026 | 2026 Issue 3
+     PubMed
+100
+
+ The HFpEF-ABA Score, Incident Heart Failure, and Finerenone in Chronic Kidney Disease with
+ Type 2 Diabetes
+ RM Inciardi, JW Ostrominski, BL Claggett, M Brinker, G Filippatos, J Lay-Flurrie, A Glasauer, A Scalise, P Rossing, LM Ruilope, SD
+ Anker, B Pitt, R Agarwal, SD Solomon, M Vaduganathan
+ Journal of cardiac failure, 2026 | added to CENTRAL: 30 September 2026 | 2026 Issue 9
+      PubMed
+
+
+
+
+                                                                                                                         1 2 Next
+

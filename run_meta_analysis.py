@@ -51,29 +51,43 @@ def meta(y, se):
         o.update(HK_lo=math.exp(mu - tc * sh), HK_hi=math.exp(mu + tc * sh))
     RAW[id(o)] = (y, np.sqrt(v)); return o
 RAW = {}
-# v3.3 (16 Dec 2026, external audit item 2): every pooled analysis must combine a single effect type (HR, RR, OR), a single outcome
-# definition class and a single time window (trials), or a single exposure unit (MR); mixed inputs raise instead of being pooled.
+# Pooling guard. Trials: a pooled set must share one effect type (HR, RR, OR), one AF data type (af_data_type, the ascertainment/source class),
+# one time window and one analysis role. MR: one exposure unit and one measure. Endpoint definitions are not classified by the code;
+# they were checked manually (trial_level_inputs.csv, endpoint_definition). Mixed inputs raise instead of being pooled.
 class MixedInputs(Exception): pass
 def _unit_key(u): return re.sub(r"\s*\(.*$", "", str(u)).strip().lower()
-def guard(d, mixed_measure_ok=False):
+def guard(d):
     if "effect_type" in d.columns:
         for col in ("effect_type", "af_data_type", "time_window", "role"):
             if d[col].astype(str).nunique() > 1: raise MixedInputs(f"{col}: " + " | ".join(sorted(d[col].astype(str).unique())))
     if "unit" in d.columns:
         if d.unit.map(_unit_key).nunique() > 1: raise MixedInputs("unit: " + " | ".join(sorted(d.unit.map(_unit_key).unique())))
-        if not mixed_measure_ok and d.measure.astype(str).nunique() > 1: raise MixedInputs("measure: " + " | ".join(sorted(d.measure.astype(str).unique())))
-def pool(d, mixed_measure_ok=False):
-    # mixed_measure_ok: only for explicitly labelled sensitivity pools that treat a one-sample HR as approximating an OR
+        if d.measure.astype(str).nunique() > 1: raise MixedInputs("measure: " + " | ".join(sorted(d.measure.astype(str).unique())))
+def pool(d):
     if len(d) == 0: return None
-    guard(d, mixed_measure_ok)
+    guard(d)
     if len(d) == 1:
         r = d.iloc[0]; return dict(k=1, est=float(r.estimate), lo=float(r.ci_lo), hi=float(r.ci_hi), I2=0.0, HK_lo=np.nan, HK_hi=np.nan)
     return meta(d.log_estimate.values, d.se_log.values)
-def safe_pool(d, label="", mixed_measure_ok=False):
-    try: return pool(d, mixed_measure_ok)
+def safe_pool(d, label=""):
+    try: return pool(d)
     except MixedInputs as e:
         print(f"  not pooled ({label}): mixed inputs -> {e}"); NOT_POOLED[label] = str(e); return None
 NOT_POOLED = {}
+def _guard_selftest():
+    base = dict(effect_type="RR", af_data_type="publication AF outcome", time_window="t", role="r", log_estimate=0.0, se_log=0.1, estimate=1.0, ci_lo=0.8, ci_hi=1.2)
+    for col, other in (("effect_type", "HR"), ("af_data_type", "SAE table"), ("time_window", "u"), ("role", "s")):
+        d = pd.DataFrame([base, dict(base, **{col: other})])
+        try: guard(d); raise AssertionError("guard accepted mixed " + col)
+        except MixedInputs: pass
+    guard(pd.DataFrame([base, base]))
+    mb = dict(unit="per 1 SD", measure="OR", log_estimate=0.0, se_log=0.1, estimate=1.0, ci_lo=0.8, ci_hi=1.2)
+    for col, other in (("unit", "per 10 mmHg"), ("measure", "HR")):
+        d = pd.DataFrame([mb, dict(mb, **{col: other})])
+        try: guard(d); raise AssertionError("guard accepted mixed " + col)
+        except MixedInputs: pass
+    guard(pd.DataFrame([mb, dict(mb, unit="per 1 SD (verified)")]))   # annotation in brackets does not change the unit key
+_guard_selftest()
 def fmt(m):
     if m is None: return "no estimate"
     s = f"{m['est']:.2f} ({m['lo']:.2f}-{m['hi']:.2f}) k={m['k']} I2={m['I2']:.0f}%"
@@ -299,7 +313,7 @@ b10 = bp.copy(); f = 10.0 / b10.achieved_sbp_diff_mmhg; b10["log_estimate"] *= f
 res["RCT:BP_per10"] = meta(b10.log_estimate, b10.se_log); print(f"  BP per 10 mmHg (exploratory; Cardio-Sis dSBP 3.8 mmHg -> x{10/3.8:.1f} extrapolation): {fmt(res['RCT:BP_per10'])}")
 res["RCT:BP_per10_ECG_only"] = meta(b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].log_estimate, b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].se_log)
 print(f"  BP per 10 mmHg, ECG-only: {fmt(res['RCT:BP_per10_ECG_only'])}")
-pc = T[T.analysis == "PCSK9i_primary"]; res["RCT:PCSK9i"] = pool(pc)
+pc = T[T.analysis == "PCSK9i_ODYSSEY_HR"]; assert len(pc) == 1 and pc.role.iloc[0] == "supportive_standalone" and pd.isna(pc.N_participants.iloc[0]); res["RCT:PCSK9i"] = pool(pc)   # published HR, standalone supportive; denominator not confirmed
 # v3.3 (audit item 1): Tier 3 PCSK9 pool = 6 registry SAE count-derived RRs; the ODYSSEY OUTCOMES published HR is listed separately, never pooled with them
 t3p = T[T.role == "tier3_supportive_PCSK9_pool"]; assert len(t3p) == 6 and (t3p.effect_type == "RR").all() and "ODYSSEY OUTCOMES" not in set(t3p.trial_or_stratum)
 res["TIER3:PCSK9i_SAE_RR"] = pool(t3p); print(f"PCSK9i Tier 3 SAE RR pool (6 trials): {fmt(res['TIER3:PCSK9i_SAE_RR'])}")
@@ -384,13 +398,17 @@ def cell(m, hk=False):
 def excl(m, hk=False):
     if m is None: return "NA"
     lo, hi = (m["HK_lo"], m["HK_hi"]) if (hk and m["k"] > 1) else (m["lo"], m["hi"]); return "yes" if (hi < 1 or lo > 1) else "no"
+RAV = ("RCT:SGLT2i", "RCT:GLP1RA", "RCT:Statin", "RCT:RAS")   # Raveendra et al. indication strata: shown as published; the re-pooled value is an exploratory sensitivity
+def strata_cell(rk):
+    d = prim[prim.analysis == rk.split(":", 1)[1]]
+    return "; ".join(f"{s.split(' (')[0]} {e:.2f} ({lo:.2f}-{hi:.2f})" for s, e, lo, hi in zip(d.trial_or_stratum, d.estimate, d.ci_lo, d.ci_hi))
 RM = []
 for name, rk, mk, dk, cls in PAIRS:
     r, m = res.get(rk) if rk else None, res.get(mk) if mk else None
     s, ft = (res.get(f"MR_strict:{cls}"), res.get(f"MR_fulltext:{cls}")) if cls else (None, None)
     d = res.get(dk) if dk else None
     dirn = "NA" if (r is None or m is None) else ("concordant" if (r["est"] < 1) == (m["est"] < 1) else "discordant")
-    RM.append(dict(strategy=name, a_REML_RCT=cell(r), a_REML_MR=cell(m), a_RCT_CI_excludes_1=excl(r), a_MR_CI_excludes_1=excl(m),
+    RM.append(dict(strategy=name, RCT_indication_strata_as_published=(strata_cell(rk) if rk in RAV else "NA"), a_REML_RCT=(cell(r) + " [re-pooled strata, exploratory]" if rk in RAV else cell(r)), a_REML_MR=cell(m), a_RCT_CI_excludes_1=excl(r), a_MR_CI_excludes_1=excl(m),
                    b_modHK_RCT=cell(r, True), b_modHK_MR=cell(m, True), b_RCT_HK_excludes_1=excl(r, True), b_MR_HK_excludes_1=excl(m, True),
                    c_strict_cohort_independent_MR=(f"not pooled; three estimates {decisions[cls]['range']} (k={len(decisions[cls]['candidates'])})" if (cls in NO_SINGLE_REP and s is None) else cell(s)), c_strict_mode=decisions.get(cls, {}).get("mode", "NA") if cls else "NA", c_MR_excludes_1=excl(s),
                    d_adjudicated_or_studyECG_RCT=cell(d) if d else "none available", d_excludes_1=excl(d) if d else "NA",

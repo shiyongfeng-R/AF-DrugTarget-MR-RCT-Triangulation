@@ -1,0 +1,35 @@
+class_or_target,protein_gene,relation,present_in_Fan_AF,fan_exposure_id,method,n_snps,beta,se,p,cis_rule_1Mb,status
+IL-6 receptor,IL6R,target gene,yes,15602_IL6R,Inverse variance weighted,6,-0.000251,0.000287,0.3828,"6/6 instruments within 1 Mb of the gene (distances kb: 0, 693, 70, 122, 747, 974)","present and scale-incompatible: descriptive, not pooled"
+IL-1 pathway (IL-1 receptor antagonist),IL1RN,related protein (IL-1 receptor antagonist),yes,5353_IL1RN,Inverse variance weighted,3,-0.000779,0.0008,0.33,"3/3 instruments within 1 Mb of the gene (distances kb: 175, 62, 0)","present and scale-incompatible: descriptive, not pooled"
+IL-1 pathway (IL-1 receptor type 1),IL1R1,related protein (IL-1 receptor),yes,2991_IL1R1,Inverse variance weighted,2,0.001506,0.001483,0.3098,"2/2 instruments within 1 Mb of the gene (distances kb: 0, 0)","present and scale-incompatible: descriptive, not pooled"
+RAS inhibition (ACE),ACE,target gene,yes,10714_ACE,Inverse variance weighted,9,0.000281,0.000294,0.3387,"9/9 instruments within 1 Mb of the gene (distances kb: 733, 32, 222, 91, 26, 125, 613, 778, 9)","present and scale-incompatible: descriptive, not pooled"
+RAS inhibition (renin),REN,related protein (renin),yes,3396_REN,Inverse variance weighted,4,-0.000294,0.001227,0.8107,"4/4 instruments within 1 Mb of the gene (distances kb: 172, 696, 478, 200)","present and scale-incompatible: descriptive, not pooled"
+RAS inhibition (angiotensinogen),AGT,related protein (angiotensinogen),yes,3484_AGT,Inverse variance weighted,2,-1.8e-05,0.000944,0.9847,"2/2 instruments within 1 Mb of the gene (distances kb: 0, 8)","present and scale-incompatible: descriptive, not pooled"
+ANGPTL3 (lipid lowering),ANGPTL3,related lipid target,yes,10391_ANGPTL3,Inverse variance weighted,7,-0.001055,0.000639,0.0986,"7/7 instruments within 1 Mb of the gene (distances kb: 83, 672, 993, 728, 627, 296, 392)","present and scale-incompatible: descriptive, not pooled"
+ANGPTL4 (lipid lowering),ANGPTL4,related lipid target,yes,3796_ANGPTL4,Wald ratio,1,0.000461,0.002006,0.8182,1/1 instruments within 1 Mb of the gene (distances kb: 0),"present and scale-incompatible: descriptive, not pooled"
+APOC3 (lipid lowering),APOC3,related lipid target,yes,6461_APOC3,Wald ratio,1,0.001374,0.001196,0.2509,1/1 instruments within 1 Mb of the gene (distances kb: 49),"present and scale-incompatible: descriptive, not pooled"
+APOB (lipid lowering),APOB,related lipid target,yes,2797_APOB,Wald ratio,1,0.000915,0.002574,0.7222,1/1 instruments within 1 Mb of the gene (distances kb: 21),"present and scale-incompatible: descriptive, not pooled"
+Adiponectin (metabolic),ADIPOQ,related protein,yes,3554_ADIPOQ,Inverse variance weighted,4,0.000729,0.000732,0.3194,"4/4 instruments within 1 Mb of the gene (distances kb: 75, 9, 130, 576)","present and scale-incompatible: descriptive, not pooled"
+CRP (inflammation marker),CRP,related protein,yes,4337_CRP,Inverse variance weighted,2,-0.000441,0.001377,0.7486,"2/2 instruments within 1 Mb of the gene (distances kb: 206, 5)","present and scale-incompatible: descriptive, not pooled"
+Natriuretic peptides,NPPA,related protein,yes,5443_NPPA,Wald ratio,1,-0.002433,0.002958,0.4108,1/1 instruments within 1 Mb of the gene (distances kb: 78),"present and scale-incompatible: descriptive, not pooled"
+Natriuretic peptides,NPPB,related protein,yes,16751_NPPB,Wald ratio,1,0.000116,0.001959,0.9526,1/1 instruments within 1 Mb of the gene (distances kb: 0),"present and scale-incompatible: descriptive, not pooled"
+Coagulation factors,F2,related protein,yes,4157_F2,Inverse variance weighted,2,0.000416,0.003209,0.8968,"2/2 instruments within 1 Mb of the gene (distances kb: 622, 0)","present and scale-incompatible: descriptive, not pooled"
+Coagulation factors,F10,related protein,yes,3077_F10,Inverse variance weighted,2,0.000123,0.002203,0.9556,"2/2 instruments within 1 Mb of the gene (distances kb: 0, 124)","present and scale-incompatible: descriptive, not pooled"
+Coagulation factors,F10,related protein,yes,4878_F10,Wald ratio,1,-0.000826,0.001462,0.5719,1/1 instruments within 1 Mb of the gene (distances kb: 0),"present and scale-incompatible: descriptive, not pooled"
+Coagulation factors,F11,related protein,yes,2190_F11,Inverse variance weighted,3,0.000148,0.000565,0.7936,"3/3 instruments within 1 Mb of the gene (distances kb: 0, 65, 194)","present and scale-incompatible: descriptive, not pooled"
+Coagulation factors,KLKB1,related protein,yes,4152_KLKB1,Inverse variance weighted,4,0.000851,0.000793,0.2828,"4/4 instruments within 1 Mb of the gene (distances kb: 3, 119, 167, 420)","present and scale-incompatible: descriptive, not pooled"
+Insulin receptor (metabolic),INSR,related protein,yes,3448_INSR,Wald ratio,1,0.000303,0.002507,0.9037,1/1 instruments within 1 Mb of the gene (distances kb: 0),"present and scale-incompatible: descriptive, not pooled"
+PCSK9 inhibition,PCSK9,target gene,no,,,,,,,,not among the proteins tested
+Statins / HMGCR,HMGCR,target gene,no,,,,,,,,not among the proteins tested
+SGLT2 inhibition,SLC5A2,target gene,no,,,,,,,,not among the proteins tested
+NPC1L1 / ezetimibe,NPC1L1,target gene,no,,,,,,,,not among the proteins tested
+GLP-1 receptor agonism,GLP1R,target gene,no,,,,,,,,not among the proteins tested
+MRA (mineralocorticoid receptor),NR3C2,target gene,no,,,,,,,,not among the proteins tested
+LPL / triglyceride lowering,LPL,target gene,no,,,,,,,,not among the proteins tested
+Lipoprotein(a),LPA,target gene,no,,,,,,,,not among the proteins tested
+CETP inhibition,CETP,target gene,no,,,,,,,,not among the proteins tested
+ADRB1 (beta-1 blockade),ADRB1,target gene,no,,,,,,,,not among the proteins tested
+HCN4 / ivabradine,HCN4,target gene,no,,,,,,,,not among the proteins tested
+URAT1,SLC22A12,target gene,no,,,,,,,,not among the proteins tested
+PPARG,PPARG,target gene,no,,,,,,,,not among the proteins tested
+Thyroid / TSH,TSHR,target gene,no,,,,,,,,not among the proteins tested

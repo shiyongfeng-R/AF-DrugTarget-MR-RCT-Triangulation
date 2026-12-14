@@ -793,15 +793,6 @@
    "HK_lo": NaN,
    "HK_hi": NaN
   },
-  "RCT:PCSK9i_primary": {
-   "k": 1,
-   "est": 0.91,
-   "lo": 0.77,
-   "hi": 1.09,
-   "I2": 0.0,
-   "HK_lo": NaN,
-   "HK_hi": NaN
-  },
   "RCT_LOSO:SGLT2i:without_HFrEF": {
    "k": 3,
    "est": 0.8557836203779196,
@@ -1464,7 +1455,7 @@
   "MR_fulltext:TSH-lower": "estimates differ in effect type (HR, OR) and share AF GWAS cohorts (MR-154, MR-138, MR-155: AFGen/UKB); each study is reported singly, Larsson 2019 (MR-154) is the primary estimate",
   "SEC:POAF:Colchicine": "HR and RR not combined; COP-AF pilot (lung resection) (adjusted HR) listed separately",
   "SEC:Recurrent:SGLT2i": "HR and RR not combined; DARE-AF (12 mo) (HR) listed separately",
-  "SEC_sens_withLiang:Recurrent:Colchicine": "af_data_type: publication AF outcome | publication outcome: composite AF/AT/AFL recurrence"
+  "SEC_sens_withLiang:Recurrent:Colchicine": "af_data_type: publication outcome: composite AF/AFL/AT recurrence (>= 30 s) | publication outcome: composite AF/AT/AFL recurrence"
  },
  "abstract_only_in_dataset": [
   "MR-034",

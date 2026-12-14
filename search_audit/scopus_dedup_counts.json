@@ -1,0 +1,92 @@
+{
+ "raw": {
+  "raw_total": 8684,
+  "raw_A": 210,
+  "raw_B": 1071,
+  "raw_C": 7403,
+  "within_scopus_unique": 7945,
+  "cross_query_clusters": 711,
+  "cluster_sizes>1": 725,
+  "title_key_DOI_conflicts_not_merged": 23
+ },
+ "dedup_steps(before,after)": {
+  "1_EID": [
+   8684,
+   7960
+  ],
+  "2_DOI": [
+   7960,
+   7959
+  ],
+  "3_PMID": [
+   7959,
+   7956
+  ],
+  "4_normalised_title(+/-1y,no DOI conflict)": [
+   7956,
+   7945
+  ]
+ },
+ "unique_by_stream": {
+  "A": 210,
+  "B": 1055,
+  "C": 6680
+ },
+ "captured_by_stream": {
+  "A": 132,
+  "B": 242,
+  "C": 1771
+ },
+ "truly_unique_by_stream": {
+  "A": 78,
+  "B": 813,
+  "C": 4909
+ },
+ "captured_any_source": {
+  "PubMed": 1577,
+  "WoS": 1608,
+  "INCLUDED-LIST": 113,
+  "ClinicalTrials.gov": 104,
+  "CENTRAL": 28,
+  "EuropePMC": 8
+ },
+ "captured_only_WoS": 500,
+ "captured_in_PubMed_EPMC_CENTRAL_CTgov": 1645,
+ "captured_in_included_list": 113,
+ "decisions_truly_unique": {
+  "EXCLUDE": 5775,
+  "BORDERLINE": 18,
+  "INCLUDE-CANDIDATE": 7
+ },
+ "decisions_by_stream": {
+  "A": {
+   "EXCLUDE": 66,
+   "BORDERLINE": 9,
+   "INCLUDE-CANDIDATE": 3
+  },
+  "B": {
+   "EXCLUDE": 812,
+   "BORDERLINE": 1
+  },
+  "C": {
+   "EXCLUDE": 4897,
+   "BORDERLINE": 8,
+   "INCLUDE-CANDIDATE": 4
+  }
+ },
+ "reason_codes": {
+  "R2": 2719,
+  "R3": 1280,
+  "R6": 534,
+  "R4": 522,
+  "R7": 259,
+  "R5": 212,
+  "R8": 108,
+  "A-MR": 78,
+  "R1": 66,
+  "C-RCT": 17,
+  "B:": 2,
+  "B-RCT": 2,
+  "C:": 1
+ }
+}
