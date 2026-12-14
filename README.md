@@ -30,16 +30,16 @@ All file paths are resolved relative to the folder containing the script, so the
 |---|---|
 | `run_meta_analysis.py` | Analysis script |
 | `trial_level_inputs.csv` | Trial and stratum-level inputs (77 rows) |
-| `expected_manuscript_values_v30.csv` | Pinned v3.0 pooled values (110 keys), asserted by run_meta_analysis.py |
+| `expected_manuscript_values_v31.csv` | Pinned v3.0 pooled values (110 keys), asserted by run_meta_analysis.py |
 | `mr_study_level_inputs.csv` | MR study-level estimates (69 rows) |
 | `af_gwas_case_counts.json` | AF-GWAS case counts and cohort mapping (required input) |
 | `abstract_only_status.json` | Full-text / abstract-only status of MR studies (required input) |
-| `secondary_strata_pools_v30.csv` | Output: postoperative and recurrent AF pools (regenerated on each run) |
-| `pcsk9_unit_sensitivity_v30.csv` | Output: PCSK9 exposure-unit sensitivity analysis (regenerated on each run) |
+| `secondary_strata_pools_v31.csv` | Output: postoperative and recurrent AF pools (regenerated on each run) |
+| `pcsk9_unit_sensitivity_v31.csv` | Output: PCSK9 exposure-unit sensitivity analysis (regenerated on each run) |
 | `af_gwas_cohort_overlap_matrix.csv` | Output: AF-GWAS underlying-cohort overlap matrix (regenerated on each run) |
-| `robustness_matrix_v30.csv` | Output: robustness matrix across inference choices (regenerated on each run) |
-| `v30_results.json` | Output: all computed estimates and strict-selection decisions (regenerated on each run) |
-| `verification_output_v30.txt` | Captured console output of a verified standalone run |
+| `robustness_matrix_v31.csv` | Output: robustness matrix across inference choices (regenerated on each run) |
+| `v31_results.json` | Output: all computed estimates and strict-selection decisions (regenerated on each run) |
+| `verification_output_v31.txt` | Captured console output of a verified standalone run |
 | `prisma_counts_v30.json` | PRISMA flow counts, including the Scopus audit (reference) |
 | `mr_quality_assessment_matrix.csv` | MR quality assessment matrix (reference) |
 | `requirements.txt` | Exact package versions used |
@@ -69,7 +69,7 @@ python3 run_meta_analysis.py
 - Exit code 0.
 - `Regression checks vs v2.9 values: 9/9 PASS`
 - `All v3.0 assertions passed.`
-- The console output matches `verification_output_v30.txt`, and the regenerated output files listed above are rewritten in this folder.
+- The console output matches `verification_output_v31.txt`, and the regenerated output files listed above are rewritten in this folder.
 
 Verified on 14 December 2026 from a fresh copy of this folder.
 
@@ -80,3 +80,8 @@ This package documents computational reproducibility from the packaged input fil
 ## Licence
 
 Code is released under the MIT License (see `LICENSE`). The input data were extracted from published articles and ClinicalTrials.gov records, which remain the property of their respective sources; please cite the original sources when reusing them.
+## v3.1 (14 Dec 2026, Samoa UTC+13)
+- MR-S00134 (Chen 2024) uses urinary sodium (GCST90013989), not HbA1c: removed from the SGLT2 HbA1c pool (now k=3: 0.65, 0.37-1.14; was k=4: 0.67, 0.42-1.07) and listed separately.
+- Liang 2026 moved out of the recurrent-AF colchicine pool (design not confirmable as RCT): pool = Deftereos 0.63 (0.44-0.89); sensitivity incl. Liang 0.51 (0.28-0.91).
+- New section 7: DL / PM / REML, each +/- modified HK, for all 40 pooled analyses (estimator_sensitivity_v31.csv, pinned in expected_estimator_values_v31.csv).
+- Output files renamed *_v31. Run: python3 run_meta_analysis.py (exit 0: 9/9 regression, 111/111 pinned, 40x6 estimator values).

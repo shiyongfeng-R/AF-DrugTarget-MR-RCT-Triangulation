@@ -32,7 +32,8 @@ def meta(y, se):
     if k > 1:
         q = float(np.sum(w * (y - mu) ** 2) / (k - 1)); tc = stats.t.ppf(0.975, k - 1); sh = s * math.sqrt(max(q, 1.0))
         o.update(HK_lo=math.exp(mu - tc * sh), HK_hi=math.exp(mu + tc * sh))
-    return o
+    RAW[id(o)] = (y, np.sqrt(v)); return o
+RAW = {}
 def pool(d):
     if len(d) == 0: return None
     if len(d) == 1:
@@ -109,6 +110,11 @@ for c, g in CAND.groupby("mr_class", sort=False):
 assert decisions["SBP-genome-wide"]["mode"].startswith("single representative")
 assert decisions["SGLT2"]["mode"].startswith("no single representative") and decisions["SGLT2"]["range"] == "0.47-1.11"
 assert res["MR_strict:SGLT2"] is None, "SGLT2 must not be headlined by a single extreme representative"
+# v3.1: Chen 2024 (MR-S00134) instrument is urinary sodium (GCST90013989), not HbA1c -> never in the SGLT2 HbA1c pool
+assert "MR-S00134" not in decisions["SGLT2"]["candidates"] and len(decisions["SGLT2"]["candidates"]) == 3
+_s = res["MR_v29pool:SGLT2"]; assert _s["k"] == 3 and [round(_s[x], 2) for x in ("est", "lo", "hi")] == [0.65, 0.37, 1.14], _s
+print("  SGLT2 HbA1c MR overlap-tolerant pool (exploratory; all 3 share UKB): " + fmt(_s) + " [v3.0 with Chen 2024: 0.67 (0.42-1.07) k=4]")
+_c = MR[MR.study_id == "MR-S00134"].iloc[0]; print(f"  Chen 2024 (MR-S00134; urinary-sodium SLC5A2 instrument; listed separately, not pooled): {_c.estimate:.2f} ({_c.ci_lo:.2f}-{_c.ci_hi:.2f})")
 for gcls in ("PPARG-gene", "RXRB-gene", "ACE-gene", "AGTR1-gene"):
     assert decisions[gcls]["mode"] == "single study (only candidate)", gcls
 assert "PPARG" not in decisions and "RAS-inhibition" not in decisions, "distinct genes conflated"
@@ -139,7 +145,7 @@ for key, ids, label in UNIT_SENS:
     print(f"  {label:78s} {fmt(m)}  [{m['est']:.3f} ({m['lo']:.3f}-{m['hi']:.3f})]")
     UROWS.append(dict(analysis=key, label=label, studies="+".join(ids), unit_status="; ".join(UNIT_STATUS[i] for i in ids), k=m["k"], estimate=round(m["est"], 3), ci_lo=round(m["lo"], 3), ci_hi=round(m["hi"], 3),
                       I2_pct=round(m["I2"], 0), HK_lo=None if m["k"] == 1 else round(m["HK_lo"], 2), HK_hi=None if m["k"] == 1 else round(m["HK_hi"], 2)))
-pd.DataFrame(UROWS).to_csv(os.path.join(HERE, "pcsk9_unit_sensitivity_v30.csv"), index=False)
+pd.DataFrame(UROWS).to_csv(os.path.join(HERE, "pcsk9_unit_sensitivity_v31.csv"), index=False)
 def _r(k, e, lo, hi, hk=None):
     m = res["MR_unit_sens:PCSK9:" + k]; got = [round(m["est"], 2), round(m["lo"], 2), round(m["hi"], 2)] + ([round(m["HK_lo"], 2), round(m["HK_hi"], 2)] if hk else []); assert got == [e, lo, hi] + (list(hk) if hk else []), (k, got)
 _r("drop_inferred_MR104_MR105_alone", 0.68, 0.57, 0.81); _r("explicit_unit_MR105_MR043", 0.80, 0.60, 1.08, (0.12, 5.43)); _r("per_mmol_MR101FG_MR101NL", 0.85, 0.70, 1.03, (0.25, 2.93))
@@ -166,7 +172,7 @@ res["RCT:BP_per10"] = meta(b10.log_estimate, b10.se_log); print(f"  BP per 10 mm
 res["RCT:BP_per10_ECG_only"] = meta(b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].log_estimate, b10[b10.trial_or_stratum.isin(['SPRINT','ACCORD-BP'])].se_log)
 print(f"  BP per 10 mmHg, ECG-only: {fmt(res['RCT:BP_per10_ECG_only'])}")
 pc = T[T.analysis == "PCSK9i_primary"]; res["RCT:PCSK9i"] = pool(pc)
-rec = T[T.role == "secondary_Recurrent"]; assert {"SMAC-AF", "META-AF", "CAPRAF (candesartan after cardioversion)"} <= set(rec.trial_or_stratum) and len(rec) == 10
+rec = T[T.role == "secondary_Recurrent"]; assert {"SMAC-AF", "META-AF", "CAPRAF (candesartan after cardioversion)"} <= set(rec.trial_or_stratum) and len(rec) == 9
 print("\nRecurrent-AF stratum (not triangulated; per trial):")
 for _, r in rec.iterrows(): print(f"  {r.trial_or_stratum:40s} {r.estimate:.2f} ({r.ci_lo:.2f}-{r.ci_hi:.2f})")
 # ---------------- 3b. secondary strata pools (Scopus final fold-in, 13 Dec 2026) ----------------
@@ -194,12 +200,12 @@ res["SEC_sens_noKhuri:POAF:Beta-blocker"] = pool(old5)
 print("  POAF beta-blocker excluding Khuri 1987 (arm counts derived from percentages):", fmt(res["SEC_sens_noKhuri:POAF:Beta-blocker"]))
 print("  Khuri 1987 fold-in: POAF beta-blocker 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97 -> 0.52 (0.36-0.77) k=6 I2=60% HK 0.32-0.87")
 # Liang 2026 sensitivity (RoB 2 high: randomised vs retrospective inconsistency)
-rc = T[T.analysis == "Recurrent:Colchicine"]; assert len(rc) == 2
-res["SEC_sens_noLiang:Recurrent:Colchicine"] = pool(rc[~rc.trial_or_stratum.str.startswith("Liang")])
-print("  Recurrent colchicine excluding Liang 2026 (RoB 2 high):", fmt(res["SEC_sens_noLiang:Recurrent:Colchicine"]))
-SECR.append(dict(stratum="sensitivity", analysis="Recurrent:Colchicine excluding Liang 2026", k=1, trials="Colchicine after PVI (Deftereos)", N=206, est=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["est"], 3), lo=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["lo"], 3), hi=round(res["SEC_sens_noLiang:Recurrent:Colchicine"]["hi"], 3), I2=0, HK_lo=None, HK_hi=None))
+rc = T[T.analysis.isin(["Recurrent:Colchicine", "Recurrent:Colchicine_designunconfirmed"])]; assert len(rc) == 2  # v3.1: Liang 2026 sensitivity-only
+res["SEC_sens_noLiang:Recurrent:Colchicine"] = pool(rc[~rc.trial_or_stratum.str.startswith("Liang")]); res["SEC_sens_withLiang:Recurrent:Colchicine"] = pool(rc)
+print("  Recurrent colchicine (primary; Liang 2026 excluded, design unconfirmed):", fmt(res["SEC_sens_noLiang:Recurrent:Colchicine"])); print("  Recurrent colchicine sensitivity INCLUDING Liang 2026:", fmt(res["SEC_sens_withLiang:Recurrent:Colchicine"]))
+_wl = res["SEC_sens_withLiang:Recurrent:Colchicine"]; SECR.append(dict(stratum="sensitivity", analysis="Recurrent:Colchicine including Liang 2026 (design unconfirmed)", k=2, trials="; ".join(rc.trial_or_stratum), N=360, est=round(_wl["est"], 3), lo=round(_wl["lo"], 3), hi=round(_wl["hi"], 3), I2=round(_wl["I2"]), HK_lo=round(_wl["HK_lo"], 2), HK_hi=round(_wl["HK_hi"], 2)))
 SECR.append(dict(stratum="sensitivity", analysis="POAF:Beta-blocker excluding Khuri 1987", k=5, trials="; ".join(old5.trial_or_stratum), N=894, est=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["est"], 3), lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["lo"], 3), hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["hi"], 3), I2=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["I2"]), HK_lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_lo"], 2), HK_hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_hi"], 2)))
-pd.DataFrame(SECR).to_csv(os.path.join(HERE, "secondary_strata_pools_v30.csv"), index=False)
+pd.DataFrame(SECR).to_csv(os.path.join(HERE, "secondary_strata_pools_v31.csv"), index=False)
 sa = T[T.role == "standalone_incident_AF"]; assert set(sa.trial_or_stratum) >= {"VA-HIT", "Malidze 2025 (colchicine, chronic CAD; Georgia)"}
 # ---------------- 4. regression checks vs v2.9 ----------------
 def chk(key, est, lo, hi, hk=None):
@@ -240,12 +246,12 @@ for name, rk, mk, dk, cls in PAIRS:
                    minimal_rule_met_REML=("yes" if dirn == "concordant" and "yes" in (excl(r), excl(m)) else "no"),
                    minimal_rule_met_HK=("yes" if dirn == "concordant" and "yes" in (excl(r, True), excl(m, True)) else "no"),
                    both_sources_exclude_1_REML=("yes" if excl(r) == excl(m) == "yes" else "no")))
-pd.DataFrame(RM).to_csv(os.path.join(HERE, "robustness_matrix_v30.csv"), index=False)
+pd.DataFrame(RM).to_csv(os.path.join(HERE, "robustness_matrix_v31.csv"), index=False)
 print("\nROBUSTNESS MATRIX"); print(pd.DataFrame(RM)[["strategy", "a_REML_RCT", "a_REML_MR", "b_modHK_RCT", "c_strict_cohort_independent_MR", "d_adjudicated_or_studyECG_RCT", "e_fulltext_verified_MR", "minimal_rule_met_REML", "minimal_rule_met_HK"]].to_string())
 json.dump(dict(results={k: v for k, v in res.items() if v is not None}, strict_decisions=decisions, abstract_only_in_dataset=sorted(ABSTRACT_ONLY & set(MR.study_id))),
-          open(os.path.join(HERE, "v30_results.json"), "w"), indent=1, default=float)
+          open(os.path.join(HERE, "v31_results.json"), "w"), indent=1, default=float)
 # ---------------- 6. pinned v3.0 expected values (replaces the v2.9 legacy expected_manuscript_values.csv; 14 Dec 2026) ----------------
-EXP = pd.read_csv(os.path.join(HERE, "expected_manuscript_values_v30.csv"), dtype=str, keep_default_na=False)
+EXP = pd.read_csv(os.path.join(HERE, "expected_manuscript_values_v31.csv"), dtype=str, keep_default_na=False)
 def _f(x): return "" if (x is None or (isinstance(x, float) and math.isnan(x))) else "%.2f" % x
 _bad = []
 for _, e in EXP.iterrows():
@@ -253,8 +259,64 @@ for _, e in EXP.iterrows():
     want = [str(e.k), str(e.estimate), str(e.ci_lo), str(e.ci_hi), str(e.I2_pct), str(e.HK_lo), str(e.HK_hi)]
     if got != want: _bad.append((e.key, got, want))
 assert not _bad, _bad
-assert all(k in set(EXP.key) for k in res if res[k] is not None), "result keys missing from expected_manuscript_values_v30.csv"
+assert all(k in set(EXP.key) for k in res if res[k] is not None), "result keys missing from expected_manuscript_values_v31.csv"
 for _k, _want in {"SEC:POAF:Colchicine": (9, "0.68", "0.56", "0.83"), "SEC:POAF:Beta-blocker": (6, "0.52", "0.36", "0.77"), "SEC:POAF:SGLT2i": (3, "0.91", "0.64", "1.29"), "RCT:BP": (4, "0.76", "0.62", "0.94")}.items():
     _m = res[_k]; assert (_m["k"], _f(_m["est"]), _f(_m["lo"]), _f(_m["hi"])) == _want, (_k, _m)
-print(f"\nPinned expected values (expected_manuscript_values_v30.csv): {len(EXP)}/{len(EXP)} PASS")
+print(f"\nPinned expected values (expected_manuscript_values_v31.csv): {len(EXP)}/{len(EXP)} PASS")
 print("\nAll v3.0 assertions passed.")
+
+# ---------------- 7. v3.1 estimator sensitivity (DerSimonian-Laird, Paule-Mandel, REML; each with and without modified Hartung-Knapp) ----------------
+def tau2_dl(y, v):
+    w = 1 / v; k = len(y); mu = np.sum(w * y) / np.sum(w); Q = np.sum(w * (y - mu) ** 2); C = np.sum(w) - np.sum(w ** 2) / np.sum(w)
+    return max(0.0, (Q - (k - 1)) / C)
+def tau2_pm(y, v):
+    k = len(y)
+    def f(t2):
+        w = 1 / (v + t2); mu = np.sum(w * y) / np.sum(w); return np.sum(w * (y - mu) ** 2) - (k - 1)
+    if f(0) <= 0: return 0.0
+    hi = 1.0
+    while f(hi) > 0: hi *= 2
+    return optimize.brentq(f, 0, hi)
+def meta_est(y, se, method, hk):
+    v = se ** 2; k = len(y); t2 = {"DL": tau2_dl, "PM": tau2_pm, "REML": tau2_reml}[method](y, v)
+    w = 1 / (v + t2); mu = float(np.sum(w * y) / np.sum(w)); s = math.sqrt(1 / np.sum(w)); c = Z
+    if hk:
+        q = float(np.sum(w * (y - mu) ** 2) / (k - 1)); s = s * math.sqrt(max(q, 1.0)); c = stats.t.ppf(0.975, k - 1)
+    return math.exp(mu), math.exp(mu - c * s), math.exp(mu + c * s), t2
+def _ex1(txt):
+    lo, hi = txt.split("(")[1].rstrip(")").split("-"); return "yes" if (float(lo) > 1 or float(hi) < 1) else "no"
+ER = []; SKIP = []
+for key in sorted(res):
+    m = res[key]
+    if m is None or m["k"] < 2: continue
+    if id(m) not in RAW: SKIP.append(key); continue
+    y, se = RAW[id(m)]
+    row = dict(analysis=key, k=m["k"], I2_pct=round(m["I2"]))
+    for meth in ("REML", "DL", "PM"):
+        for hk in (False, True):
+            e, lo, hi, t2 = meta_est(y, se, meth, hk); lab = meth + ("+HK" if hk else "")
+            row[lab] = f"{e:.2f} ({lo:.2f}-{hi:.2f})"
+            if not hk: row["tau2_" + meth] = round(t2, 4)
+    assert row["REML"] == f"{m['est']:.2f} ({m['lo']:.2f}-{m['hi']:.2f})", (key, row["REML"])
+    assert row["REML+HK"] == f"{m['est']:.2f} ({m['HK_lo']:.2f}-{m['HK_hi']:.2f})", (key, row["REML+HK"])
+    row["CI_excl_1_REML/DL/PM"] = "/".join(_ex1(row[c]) for c in ("REML", "DL", "PM"))
+    row["CI_excl_1_HK_REML/DL/PM"] = "/".join(_ex1(row[c]) for c in ("REML+HK", "DL+HK", "PM+HK"))
+    ER.append(row)
+ERD = pd.DataFrame(ER); ERD.to_csv(os.path.join(HERE, "estimator_sensitivity_v31.csv"), index=False)
+_pin = {"SEC:POAF:Colchicine": {"DL": "0.69 (0.57-0.83)", "DL+HK": "0.69 (0.55-0.86)", "PM": "0.69 (0.58-0.83)", "PM+HK": "0.69 (0.56-0.86)"}}
+_EF = os.path.join(HERE, "expected_estimator_values_v31.csv")
+EPIN = pd.read_csv(_EF, dtype=str, keep_default_na=False) if os.path.exists(_EF) else None
+_eb = []
+for k_, d_ in _pin.items():
+    r_ = ERD[ERD.analysis == k_].iloc[0]
+    for c_, w_ in d_.items():
+        if r_[c_] != w_: _eb.append((k_, c_, r_[c_], w_))
+if EPIN is not None:
+    _m = ERD.astype(str).set_index("analysis")
+    assert len(EPIN) == len(ERD), "estimator table row count changed"
+    for _, e in EPIN.iterrows():
+        for c_ in ("REML", "REML+HK", "DL", "DL+HK", "PM", "PM+HK"):
+            if _m.loc[e.analysis, c_] != e[c_]: _eb.append((e.analysis, c_, _m.loc[e.analysis, c_], e[c_]))
+assert not _eb, _eb
+print(("skipped (no raw arrays): " + ", ".join(SKIP)) if SKIP else "all pooled k>=2 analyses covered"); print(f"\nESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): {len(ERD)} pooled analyses (k>=2) -> estimator_sensitivity_v31.csv; pinned " + (f"{len(EPIN)}x6" if EPIN is not None else "0") + " values PASS")
+print("All v3.1 assertions passed.")

@@ -17,9 +17,9 @@ MR-043,NPC1L1,NPC1L1,EUR,NR,NR,NR,,AF GWAS NR: Supplementary Table 1 not on file
 MR-101-FG,NPC1L1,NPC1L1,EUR,FinnGen,FinnGen,FinnGen,,NR,GLGC (year not stated in main text),True,False,MR-043:,False
 MR-101-NL,NPC1L1,NPC1L1,EUR,Nielsen2018,Nielsen2018,AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,GLGC (year not stated in main text),True,False,MR-043:,False
 MR-085,LPL,LPL,EUR,Nielsen2018+UKB+HUNT+AFGen,Nielsen2018+UKB+HUNT+AFGen,AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,60620.0,"MR-085 full text: Nielsen 2018 60,620 / 970,216 (HUNT, ...)",NR,True,True,none,True
-MR-109,SGLT2,SLC5A2,EUR,UKB+AFGen,AFGen 2017 (Christophersen 2017),AFGen|UKB,15979.0,"MR-109 full text: AFGen 15,979 cases / 102,776 controls, EUR",NR,True,True,MR-099:AFGen+UKB; MR-077:UKB; MR-S00134:AFGen+UKB,False
-MR-099,SGLT2,SLC5A2,EUR,FinnGen+UKB+AFGen,"Nielsen 2018 (AFGen; 60,620 cases/970,216 controls)",AFGen|DiscovEHR|FinnGen|HUNT|MGI|UKB|deCODE,60620.0,MR-099 full text: 'AFGen Consortium (60 620 cases and 97...' = Nielsen 2018 meta,NR,True,True,MR-109:AFGen+UKB; MR-077:FinnGen+UKB; MR-S00134:AFGen+DiscovEHR+HUNT+MGI+UKB+deCODE,False
-MR-077,SGLT2,SLC5A2,EUR,FinnGen+UKB,FinnGen+UKB,FinnGen|UKB,,NR in extracted text (FinnGen+UKB),NR,True,True,MR-109:UKB; MR-099:FinnGen+UKB; MR-S00134:UKB,False
+MR-109,SGLT2,SLC5A2,EUR,UKB+AFGen,AFGen 2017 (Christophersen 2017),AFGen|UKB,15979.0,"MR-109 full text: AFGen 15,979 cases / 102,776 controls, EUR",NR,True,True,MR-099:AFGen+UKB; MR-077:UKB,False
+MR-099,SGLT2,SLC5A2,EUR,FinnGen+UKB+AFGen,"Nielsen 2018 (AFGen; 60,620 cases/970,216 controls)",AFGen|DiscovEHR|FinnGen|HUNT|MGI|UKB|deCODE,60620.0,MR-099 full text: 'AFGen Consortium (60 620 cases and 97...' = Nielsen 2018 meta,NR,True,True,MR-109:AFGen+UKB; MR-077:FinnGen+UKB,False
+MR-077,SGLT2,SLC5A2,EUR,FinnGen+UKB,FinnGen+UKB,FinnGen|UKB,,NR in extracted text (FinnGen+UKB),NR,True,True,MR-109:UKB; MR-099:FinnGen+UKB,False
 MR-077,PPARG-gene,PPARG,EUR,FinnGen+UKB,FinnGen+UKB,FinnGen|UKB,,NR in extracted text (FinnGen+UKB),NR,True,True,none,True
 MR-045,RXRB-gene,RXRB,EUR,FinnGen+UKB,FinnGen+UKB,FinnGen|UKB,63532.0,"MR-045 full text: AF 63 532 cases, 252 810 controls",NR,True,True,none,True
 MR-103,Metformin,metformin SNPs,EUR,Nielsen2018+UKB,Nielsen2018+UKB,AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,60620.0,"MR-103 full text: Nielsen 2018 60,620 / 970,216",NR,True,True,MR-077:UKB; MR-S00022:AFGen+DiscovEHR+HUNT+MGI+UKB+deCODE,True
@@ -52,7 +52,7 @@ MR-155,TSH-lower,TSH,EUR,Roselli2018+AFGen,"AFGen 2018 European GWAS (Roselli 20
 MR-138,TSH-lower,TSH,EUR,Roselli2018+AFGen,AFGen 2017 (Christophersen 2017),AFGen|UKB,,NR,NR,True,True,MR-154:AFGen+UKB; MR-155:AFGen+UKB,False
 MR-182,TSH-lower,TSH,EUR,CGPS,"Copenhagen General Population Study (individual-level, 105,224)",CCHS_CGPS,,NR,NR,False,True,none,True
 MR-146,HCN4,HCN4,EUR,Nielsen2018+Roselli2018+UKB,Nielsen2018+Roselli2018+UKB,AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,NR,True,True,none,True
-MR-S00134,SGLT2,SLC5A2,EUR,Nielsen2018,"Exposure UKB HbA1c GCST90013989 (PMID 34594039); AF Nielsen 2018 GCST006414 (includes UKB) -> UKB sample overlap, not quantified",AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,NR,True,True,MR-109:AFGen+UKB; MR-099:AFGen+DiscovEHR+HUNT+MGI+UKB+deCODE; MR-077:UKB,False
+MR-S00134,SGLT2-urinary-sodium,SLC5A2,EUR,Nielsen2018,"Exposure UKB HbA1c GCST90013989 (PMID 34594039); AF Nielsen 2018 GCST006414 (includes UKB) -> UKB sample overlap, not quantified",AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,NR,True,False,none,False
 MR-S00022,Metformin,metformin targets,EUR,Nielsen2018,AF Nielsen 2018 ebi-a-GCST006414,AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,NR,True,True,MR-103:AFGen+DiscovEHR+HUNT+MGI+UKB+deCODE; MR-077:UKB,False
 MR-S00154,GIPR,GIPR,EUR,FinnGen,AF FinnGen (atrial fibrillation and flutter),FinnGen,,NR,NR,True,True,none,True
 MR-S00196,IL1RN,IL1RN,EUR,Nielsen2018,"AF Nielsen 2018 (60,620 cases / 970,216 controls)",AFGen|DiscovEHR|HUNT|MGI|UKB|deCODE,,NR,NR,True,True,none,True

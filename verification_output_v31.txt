@@ -10,9 +10,9 @@ HMGCR            v2.9-candidates 1.11 (1.01-1.22) k=2 I2=0% HK 0.61-2.03
 LPL              v2.9-candidates 0.85 (0.82-0.89) k=1 I2=0%
                  STRICT [single study (only candidate): MR-085] 0.85 (0.82-0.89) k=1 I2=0%
                  full-text-only 0.85 (0.82-0.89) k=1 I2=0%
-SGLT2            v2.9-candidates 0.67 (0.42-1.07) k=4 I2=80% HK 0.31-1.44
+SGLT2            v2.9-candidates 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24
                  STRICT [no single representative: heterogeneous estimates across UKB-overlapping studies (range reported): ] no estimate
-                 full-text-only 0.67 (0.42-1.07) k=4 I2=80% HK 0.31-1.44
+                 full-text-only 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24
 PPARG-gene       v2.9-candidates 1.61 (1.38-1.87) k=1 I2=0%
                  STRICT [single study (only candidate): MR-077] 1.61 (1.38-1.87) k=1 I2=0%
                  full-text-only 1.61 (1.38-1.87) k=1 I2=0%
@@ -70,6 +70,8 @@ GIPR             v2.9-candidates 2.16 (0.96-4.87) k=1 I2=0%
 IL1RN            v2.9-candidates 0.99 (0.96-1.03) k=1 I2=0%
                  STRICT [single study (only candidate): MR-S00196] 0.99 (0.96-1.03) k=1 I2=0%
                  full-text-only 0.99 (0.96-1.03) k=1 I2=0%
+  SGLT2 HbA1c MR overlap-tolerant pool (exploratory; all 3 share UKB): 0.65 (0.37-1.14) k=3 I2=87% HK 0.19-2.24 [v3.0 with Chen 2024: 0.67 (0.42-1.07) k=4]
+  Chen 2024 (MR-S00134; urinary-sodium SLC5A2 instrument; listed separately, not pooled): 0.81 (0.30-2.19)
 TSH strict (presumed CGPS-disjoint): 1.17 (1.08-1.27) k=2 I2=31% HK 0.69-1.98 | full-text-verified only: 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
   overlap-tolerant sensitivity PCSK9 + ['MR-043']: 0.85 (0.71-1.01) k=3 I2=81% HK 0.56-1.28
   overlap-tolerant sensitivity HMGCR + ['MR-043']: 1.13 (1.05-1.21) k=3 I2=0% HK 0.97-1.32
@@ -111,7 +113,6 @@ Recurrent-AF stratum (not triangulated; per trial):
   SMAC-AF                                  0.94 (0.65-1.38)
   META-AF                                  0.50 (0.20-0.90)
   CAPRAF (candesartan after cardioversion) 1.08 (0.86-1.36)
-  Liang 2026 (colchicine after RFA; J Chin Physician) 0.33 (0.15-0.74)
   Lian 2025 (dapagliflozin, paroxysmal AF + HFpEF) 0.44 (0.21-0.94)
   PRUF (verapamil arm after PVI)           0.98 (0.60-1.60)
 
@@ -123,7 +124,7 @@ Secondary strata pools (REML; modified HK; not triangulated):
   POAF:CCB                 N=   330 0.61 (0.39-0.96) k=1 I2=0%
   Recurrent:SGLT2i         N=   307 0.68 (0.32-1.46) k=2 I2=62% HK 0.00-94.83
   Recurrent:ARNI           N=   240 0.59 (0.36-0.98) k=1 I2=0%
-  Recurrent:Colchicine     N=   360 0.51 (0.28-0.91) k=2 I2=51% HK 0.01-22.48
+  Recurrent:Colchicine     N=   206 0.63 (0.44-0.89) k=1 I2=0%
   Recurrent:Beta-blocker   N=   394 0.81 (0.68-0.98) k=1 I2=0%
   Recurrent:BP             N=   184 0.94 (0.65-1.38) k=1 I2=0%
   Recurrent:Metformin      N=    99 0.50 (0.20-0.90) k=1 I2=0%
@@ -131,7 +132,8 @@ Secondary strata pools (REML; modified HK; not triangulated):
   Recurrent:CCB            N=   121 0.98 (0.60-1.60) k=1 I2=0%
   POAF beta-blocker excluding Khuri 1987 (arm counts derived from percentages): 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97
   Khuri 1987 fold-in: POAF beta-blocker 0.51 (0.32-0.80) k=5 I2=68% HK 0.27-0.97 -> 0.52 (0.36-0.77) k=6 I2=60% HK 0.32-0.87
-  Recurrent colchicine excluding Liang 2026 (RoB 2 high): 0.63 (0.44-0.89) k=1 I2=0%
+  Recurrent colchicine (primary; Liang 2026 excluded, design unconfirmed): 0.63 (0.44-0.89) k=1 I2=0%
+  Recurrent colchicine sensitivity INCLUDING Liang 2026: 0.51 (0.28-0.91) k=2 I2=51% HK 0.01-22.48
 
 Regression checks vs v2.9 values: 9/9 PASS
 
@@ -141,7 +143,7 @@ ROBUSTNESS MATRIX
 1   Genome-wide SBP (directional contrast)                    NA  0.85 (0.82-0.88) k=2                       NA                                      0.85 (0.82-0.90) k=1                none available   0.85 (0.82-0.88) k=2                    no                  no
 2                         MRA / finerenone  0.83 (0.71-0.97) k=1  0.91 (0.38-2.15) k=1  k=1 (HK not applicable)                                      0.91 (0.38-2.15) k=1          0.83 (0.71-0.97) k=1   0.91 (0.38-2.15) k=1                   yes                 yes
 3           MRA HFrEF summary (supportive)  0.62 (0.43-0.90) k=1                    NA  k=1 (HK not applicable)                                                        NA                none available                     NA                    no                  no
-4                                   SGLT2i  0.80 (0.57-1.12) k=4  0.67 (0.42-1.07) k=4         0.80 (0.45-1.39)  no single estimate; range 0.47-1.11 (k=4, all share UKB)                none available   0.67 (0.42-1.07) k=4                    no                  no
+4                                   SGLT2i  0.80 (0.57-1.12) k=4  0.65 (0.37-1.14) k=3         0.80 (0.45-1.39)  no single estimate; range 0.47-1.11 (k=3, all share UKB)                none available   0.65 (0.37-1.14) k=3                    no                  no
 5                                  GLP-1RA  0.89 (0.74-1.07) k=2  0.78 (0.71-0.85) k=1         0.89 (0.27-2.94)                                      0.78 (0.71-0.85) k=1                none available   0.78 (0.71-0.85) k=1                   yes                 yes
 6                                   PCSK9i  0.91 (0.77-1.09) k=1  0.80 (0.59-1.07) k=2  k=1 (HK not applicable)                                      0.80 (0.59-1.07) k=2                none available   0.80 (0.59-1.07) k=2                    no                  no
 7                           Statin / HMGCR  0.93 (0.80-1.08) k=4  1.11 (1.01-1.22) k=2         0.93 (0.73-1.18)                                      1.11 (1.01-1.22) k=2                none available   1.11 (1.01-1.22) k=2                    no                  no
@@ -152,6 +154,9 @@ ROBUSTNESS MATRIX
 12   RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA                                      0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
 13    HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA                                      1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
 
-Pinned expected values (expected_manuscript_values_v30.csv): 110/110 PASS
+Pinned expected values (expected_manuscript_values_v31.csv): 111/111 PASS
 
 All v3.0 assertions passed.
+
+ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 40 pooled analyses (k>=2) -> estimator_sensitivity_v31.csv; pinned 0 values PASS
+All v3.1 assertions passed.
