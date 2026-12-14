@@ -103,6 +103,23 @@ RAS            0.88 (0.68-1.15) k=3 I2=87% HK 0.50-1.57
 Omega3         1.68 (1.27-2.24) k=1 I2=0%
 Thyroid        0.69 (0.32-1.52) k=1 I2=0%
 PCSK9i_primary 0.91 (0.77-1.09) k=1 I2=0%
+
+Raveendra strata: leave-one-stratum-out and most-informative-stratum sensitivity
+  SGLT2i without HFrEF          0.86 (0.57-1.29) k=3 I2=81% HK 0.33-2.21
+  SGLT2i without CKD            0.88 (0.62-1.24) k=3 I2=80% HK 0.41-1.91
+  SGLT2i without HFpEF          0.70 (0.51-0.96) k=3 I2=69% HK 0.35-1.39
+  SGLT2i without Diabetes       0.75 (0.46-1.23) k=3 I2=87% HK 0.25-2.23
+  SGLT2i most informative stratum (Diabetes): 0.88 (0.76-1.04) k=1 I2=0%
+  GLP1RA most informative stratum (Diabetes): 0.96 (0.86-1.06) k=1 I2=0%
+  Statin without HFrEF          0.89 (0.74-1.08) k=3 I2=0% HK 0.59-1.36
+  Statin without CKD            0.96 (0.82-1.12) k=3 I2=0% HK 0.67-1.36
+  Statin without Hypertension   0.91 (0.77-1.07) k=3 I2=0% HK 0.63-1.31
+  Statin without Diabetes       0.96 (0.81-1.13) k=3 I2=0% HK 0.67-1.37
+  Statin most informative stratum (HFrEF): 0.99 (0.79-1.25) k=1 I2=0%
+  RAS without HFrEF ACEi/ARB 1.00 (0.88-1.12) k=2 I2=0% HK 0.46-2.14
+  RAS without HFpEF ARB      0.82 (0.58-1.16) k=2 I2=92% HK 0.09-7.65
+  RAS without Diabetes ACEi/ARB 0.84 (0.55-1.28) k=2 I2=87% HK 0.06-12.80
+  RAS most informative stratum (Diabetes ACEi/ARB): 0.98 (0.86-1.12) k=1 I2=0%
 MRA FINE-HEART (finerenone, adjudicated incident AF/AFL; HR): 0.83 (0.71-0.97) k=1 I2=0%  [primary clinical evidence]
 MRA HFrEF summary (Raveendra, AE-dominant; RR):            0.62 (0.43-0.90) k=1 I2=0%  [population-specific supportive; NOT pooled]
   BP without SPRINT      0.79 (0.58-1.08) k=3 I2=23% HK 0.36-1.73
@@ -167,10 +184,10 @@ ROBUSTNESS MATRIX
 12                                                      RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA                         0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
 13                                                       HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA                         1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
 
-Pinned expected values (expected_manuscript_values_v33.csv): 123/123 PASS
+Pinned expected values (expected_manuscript_values_v33.csv): 138/138 PASS
 
 All v3.0-v3.3 assertions passed.
 all pooled k>=2 analyses covered
 
-ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 43 pooled analyses (k>=2) -> estimator_sensitivity_v33.csv; pinned 43x6 values PASS
+ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 54 pooled analyses (k>=2) -> estimator_sensitivity_v33.csv; pinned 54x6 values PASS
 All v3.3 assertions passed.

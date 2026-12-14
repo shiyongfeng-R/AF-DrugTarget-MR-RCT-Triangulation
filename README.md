@@ -29,8 +29,8 @@ All file paths are resolved relative to the folder containing the script, so the
 |---|---|
 | `run_meta_analysis.py` | Analysis script |
 | `trial_level_inputs.csv` | Trial and stratum-level inputs (77 rows) |
-| `expected_manuscript_values_v33.csv` | Pinned pooled values (123 keys), asserted by run_meta_analysis.py |
-| `expected_estimator_values_v33.csv` | Pinned DL/PM/REML +/- HK values (43 analyses) |
+| `expected_manuscript_values_v33.csv` | Pinned pooled values (138 keys, including the leave-one-stratum-out and most-precise-stratum sensitivity estimates for the Raveendra strata), asserted by run_meta_analysis.py |
+| `expected_estimator_values_v33.csv` | Pinned DL/PM/REML +/- HK values (54 analyses) |
 | `expected_manuscript_values_v33_li2024_published.csv`, `expected_estimator_values_v33_li2024_published.csv` | Pinned values for `--li2024-se=published` |
 | `li2024_snp_level_recomputation.csv` | Li 2024 (MR-104) instrument-level data: Li 2024 Table 2 vs GLGC 2013 exposure, Nielsen 2018 AF outcome (21 SNPs; input) |
 | `mr_study_level_inputs.csv` | MR study-level estimates (69 rows) |

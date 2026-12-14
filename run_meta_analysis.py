@@ -271,6 +271,15 @@ print("\n" + "=" * 90); print("A. RCT pools (REML; modified HK)"); print("=" * 9
 for a, d in prim.groupby("analysis", sort=False):
     if a == "MRA": continue
     res["RCT:" + a] = pool(d); print(f"{a:14s} {fmt(res['RCT:' + a])}")
+# v3.3 (item 11): indication strata inherited from Raveendra et al. are re-pooled assuming no trial contributes to more than one stratum (not verifiable from the
+# published summaries). Sensitivity analyses: leave-one-stratum-out (classes with >= 3 strata) and the single most informative stratum (smallest SE).
+print("\nRaveendra strata: leave-one-stratum-out and most-informative-stratum sensitivity")
+for a in ("SGLT2i", "GLP1RA", "Statin", "RAS"):
+    d = prim[prim.analysis == a].reset_index(drop=True)
+    if len(d) >= 3:
+        for i in range(len(d)):
+            lab = d.trial_or_stratum[i].split(" (")[0]; res[f"RCT_LOSO:{a}:without_{lab}"] = pool(d.drop(i)); print(f"  {a} without {lab:14s} {fmt(res[f'RCT_LOSO:{a}:without_{lab}'])}")
+    j = int(d.se_log.values.argmin()); lab = d.trial_or_stratum[j].split(" (")[0]; res[f"RCT_MIS:{a}"] = pool(d.iloc[[j]]); print(f"  {a} most informative stratum ({lab}): {fmt(res[f'RCT_MIS:{a}'])}")
 mra = prim[prim.analysis == "MRA"]; assert len(mra) == 2
 fh = mra[mra.trial_or_stratum.str.startswith("FINE-HEART")]; hf = mra[mra.trial_or_stratum.str.startswith("HFrEF")]
 res["RCT:MRA_FINE-HEART"] = pool(fh); res["RCT:MRA_HFrEF"] = pool(hf)
