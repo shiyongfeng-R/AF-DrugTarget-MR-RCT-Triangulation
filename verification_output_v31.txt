@@ -157,6 +157,7 @@ ROBUSTNESS MATRIX
 Pinned expected values (expected_manuscript_values_v31.csv): 111/111 PASS
 
 All v3.0 assertions passed.
+all pooled k>=2 analyses covered
 
-ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 40 pooled analyses (k>=2) -> estimator_sensitivity_v31.csv; pinned 0 values PASS
+ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 40 pooled analyses (k>=2) -> estimator_sensitivity_v31.csv; pinned 40x6 values PASS
 All v3.1 assertions passed.
