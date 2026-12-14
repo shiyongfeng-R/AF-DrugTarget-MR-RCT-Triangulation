@@ -11,20 +11,20 @@
  },
  "MR-109": {
   "cases": 15979,
-  "source": "MR-109 full text: AFGen 15,979 cases / 102,776 controls, EUR"
+  "source": "MR-109 full text: AFGen 15,979 cases / 102,776 controls, EUR (Christophersen 2017 discovery; UK Biobank used only for replication in Christophersen 2017)"
  },
  "MR-099": {
   "cases": 60620,
-  "source": "MR-099 full text: 'AFGen Consortium (60 620 cases and 97...' = Nielsen 2018 meta",
-  "override": "Nielsen2018+FinnGen"
+  "source": "MR-099 full text: 'AFGen Consortium (60 620 cases and 970 216 controls)' = Nielsen 2018 meta (includes UK Biobank); FinnGen used only for the T2D positive control",
+  "override": "Nielsen2018"
  },
  "MR-077": {
   "cases": null,
-  "source": "NR in extracted text (FinnGen+UKB)"
+  "source": "Huang 2025 full text: AF outcome from FinnGen R11 (453,733 individuals; data availability cites R12); AF case count not reported; UK Biobank used only for the HbA1c exposure"
  },
  "MR-045": {
   "cases": 63532,
-  "source": "MR-045 full text: AF 63 532 cases, 252 810 controls"
+  "source": "Song 2025 full text (PMC12678633): AF outcome from FinnGen R12, 63,532 cases / 252,810 controls; UK Biobank HbA1c GWAS used for the exposure only"
  },
  "MR-075": {
   "cases": 50743,

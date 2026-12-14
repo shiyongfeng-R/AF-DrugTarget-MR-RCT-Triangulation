@@ -2,7 +2,7 @@
 """v3.0 Step 1 re-analysis (EHJ AF drug-target MR vs RCT). Requires numpy, scipy, pandas.
 New in v3.0 (13 Dec 2026, Samoa UTC+13):
   1. AF-GWAS COHORT-SET INTERSECTION GUARD: every MR row is mapped to the set of underlying AF cohorts
-     (Nielsen 2018 = HUNT+deCODE+MGI+DiscovEHR+UKB+AFGen; Roselli 2018 EUR = AFGen+UKB; Christophersen 2017 = AFGen(+UKB interim) etc.).
+     (Nielsen 2018 = HUNT+deCODE+MGI+DiscovEHR+UKB+AFGen; Roselli 2018 EUR = AFGen+UKB; Christophersen 2017 discovery = AFGen only, UKB was replication only; etc.).
      In the STRICT primary MR pool no two studies may share ANY cohort and no study may have NR cohort composition.
   2. Pre-specified selection rule per target: (i) if >=2 strictly cohort-disjoint estimates exist, pool the largest disjoint set
      (ties: full-text verified > larger AF case count); (ii) otherwise one representative study = full-text verified > largest AF case
@@ -16,6 +16,23 @@ import math, os, sys, json, itertools
 import numpy as np, pandas as pd
 from scipy import optimize, stats
 HERE = os.path.dirname(os.path.abspath(__file__)); Z = stats.norm.ppf(0.975)
+# Options (defaults = v3.2 primary analysis):
+#   --unit-rule=keep|exclude        keep (default): Li 2024 (MR-104) stays eligible for the strict pool (unit verified against source data);
+#                                   exclude: MR-104 is dropped from the strict pool (v3.2 draft rule of 14 Dec 2026)
+#   --li2024-se=recomputed|published recomputed (default): MR-104 log-OR and SE from the SNP-level IVW recomputation (li2024_snp_level_recomputation.csv)
+#                                   are primary and the published-CI-derived SEs are the sensitivity analysis; published: the reverse (v3.0-v3.1 inputs as primary).
+#                                   Both settings are pinned (expected_*_v32.csv and expected_*_v32_li2024_published.csv) and write the standard output files.
+# --unit-rule=exclude skips the pinned-value checks and writes its outputs with a suffix, so the standard output files are never overwritten.
+ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+UNIT_RULE = ARGS.get("unit-rule", "keep"); LI2024_SE = ARGS.get("li2024-se", "recomputed")
+assert UNIT_RULE in ("keep", "exclude") and LI2024_SE in ("recomputed", "published"), ARGS
+DEFAULT = UNIT_RULE == "keep"   # pinned settings
+PSFX = "" if LI2024_SE == "recomputed" else "_li2024_published"   # suffix of the pinned expected-value files for this setting
+def OUT(name):
+    if DEFAULT: return os.path.join(HERE, name)
+    b, e = os.path.splitext(name); return os.path.join(HERE, f"{b}__{UNIT_RULE}_{LI2024_SE}{e}")
+def PIN(cond, msg=None):
+    if DEFAULT: assert cond, msg
 def tau2_reml(y, v):
     if len(y) < 2: return 0.0
     def nll(t2):
@@ -45,10 +62,53 @@ def fmt(m):
     return s + (f" HK {m['HK_lo']:.2f}-{m['HK_hi']:.2f}" if m['k'] > 1 else "")
 T = pd.read_csv(os.path.join(HERE, "trial_level_inputs.csv")); MR = pd.read_csv(os.path.join(HERE, "mr_study_level_inputs.csv"))
 MR["pooled_primary"] = MR.pooled_primary.astype(str).str.lower().eq("true")
+MR_PUB = MR.copy()   # published-CI version of every row (used for the published-SE sensitivity of MR-104)
+# v3.2 (15 Dec 2026, decided by Prof. Shi): Li 2024 (MR-104) LDL-C exposure verified as per 1-SD against the GLGC 2013 source summary statistics
+# (Willer 2013, jointGwasMc_LDL): all 21 PCSK9/HMGCR instruments in its Table 2 match by rsID, allele, beta and SE. Its published 95% CIs are symmetric on
+# the OR scale (approximate), so the IVW log-OR and SE are recomputed from the instrument-level data (GLGC 2013 exposure x Nielsen 2018 AF, GCST006414).
+# IVW with multiplicative random effects (SE scaled by sqrt(Q/df) only when Q/df > 1; here Q/df < 1 for both targets, so SE = fixed-effect SE).
+# Evidence that the published intervals are OR +/- 1.96 x SE(OR): Li 2024 Supplementary Table S1 prints an MR-Egger OR of 0.42 (-0.36-1.20) (HMGCR, CHD),
+# a negative lower bound impossible on the ratio scale. The recomputed PCSK9 SE reproduces the published IVW P value (0.0144 vs 0.014445).
+LI = pd.read_csv(os.path.join(HERE, "li2024_snp_level_recomputation.csv"))
+assert len(LI) == 21 and (LI.glgc_match == "exact").all()
+LI2024 = {}
+for tgt, d in LI.groupby("target"):
+    bx, by, sy = d.beta_ldl_sd_li2024.values, d.beta_af_aligned.values, d.se_af.values
+    b = float(np.sum(bx * by / sy ** 2) / np.sum(bx ** 2 / sy ** 2)); se_f = math.sqrt(1 / np.sum(bx ** 2 / sy ** 2))
+    Q = float(np.sum(((by - b * bx) / sy) ** 2)); se = se_f * math.sqrt(max(1.0, Q / (len(d) - 1)))
+    LI2024[tgt] = dict(n_snps=len(d), log_or_per_sd_lower=-b, se=se, Q=Q, df=len(d) - 1, OR=math.exp(-b), lo=math.exp(-b - Z * se), hi=math.exp(-b + Z * se))
+assert LI2024["PCSK9"]["n_snps"] == 13 and LI2024["HMGCR"]["n_snps"] == 8
+print("Li 2024 (MR-104) SNP-level IVW recomputation (per 1-SD lower LDL-C): " + "; ".join(f"{t} {v['OR']:.4f} ({v['lo']:.4f}-{v['hi']:.4f}) log-OR {v['log_or_per_sd_lower']:.6f} SE {v['se']:.6f} Q={v['Q']:.2f} df={v['df']}" for t, v in LI2024.items()))
+MR_REC = MR.copy()
+for tgt, v in LI2024.items():
+    ix = (MR_REC.study_id == "MR-104") & (MR_REC.mr_class == tgt); assert ix.sum() == 1, tgt
+    MR_REC.loc[ix, ["log_estimate", "se_log", "estimate", "ci_lo", "ci_hi"]] = [v["log_or_per_sd_lower"], v["se"], v["OR"], v["lo"], v["hi"]]
+for tgt, v in LI2024.items():
+    _pz = 2 * stats.norm.sf(abs(v["log_or_per_sd_lower"]) / v["se"]); v["p"] = _pz
+    _pub = MR_PUB[(MR_PUB.study_id == "MR-104") & (MR_PUB.mr_class == tgt)].iloc[0]
+    print(f"  {tgt}: published OR {_pub.estimate:.2f} ({_pub.ci_lo:.2f}-{_pub.ci_hi:.2f}), back-derived log-OR {_pub.log_estimate:.4f} SE {_pub.se_log:.4f} | recomputed log-OR {v['log_or_per_sd_lower']:.4f} SE {v['se']:.4f}, P = {_pz:.4f}")
+assert abs(LI2024["PCSK9"]["p"] - 0.014445) < 5e-4   # published IVW P value (Li 2024 Supplementary Table S1)
+_LIC = []
+for tgt, v in LI2024.items():
+    _pub = MR_PUB[(MR_PUB.study_id == "MR-104") & (MR_PUB.mr_class == tgt)].iloc[0]
+    _LIC.append(dict(target=tgt, n_snps=v["n_snps"], published_OR=_pub.estimate, published_ci_lo=_pub.ci_lo, published_ci_hi=_pub.ci_hi,
+                     published_derived_log_or=round(_pub.log_estimate, 4), published_derived_se=round(_pub.se_log, 4),
+                     recomputed_OR=round(v["OR"], 3), recomputed_ci_lo=round(v["lo"], 3), recomputed_ci_hi=round(v["hi"], 3),
+                     recomputed_log_or=round(v["log_or_per_sd_lower"], 4), recomputed_se=round(v["se"], 4), recomputed_P=round(v["p"], 4),
+                     cochran_Q=round(v["Q"], 2), df=v["df"], primary_in_this_run=LI2024_SE))
+pd.DataFrame(_LIC).to_csv(OUT("li2024_published_vs_recomputed_v32.csv"), index=False)
+if LI2024_SE == "recomputed":
+    for tgt, v in LI2024.items():
+        ix = (MR.study_id == "MR-104") & (MR.mr_class == tgt); assert ix.sum() == 1, tgt
+        MR.loc[ix, ["log_estimate", "se_log", "estimate", "ci_lo", "ci_hi"]] = [v["log_or_per_sd_lower"], v["se"], v["OR"], v["lo"], v["hi"]]
 # v3.0 Step 2 (approved by Prof. Shi): distinct genes are NEVER conflated -> PPARG and RAS split per gene
 GENE_SPLIT = {("PPARG", "PPARG"): "PPARG-gene", ("PPARG", "RXRB"): "RXRB-gene", ("RAS-inhibition", "ACE"): "ACE-gene", ("RAS-inhibition", "AGTR1"): "AGTR1-gene"}
 MR["mr_class"] = [GENE_SPLIT.get((c, g), c) for c, g in zip(MR.mr_class, MR.gene)]
-NO_SINGLE_REP = {"SGLT2"}   # heterogeneous UKB-overlapping estimates: report range, never headline one extreme study
+NO_SINGLE_REP = {"SGLT2"}   # if only one SGLT2 study were selectable, report the range rather than one extreme study (v3.2: a disjoint pair exists, so not triggered)
+# v3.2: estimates whose exposure unit is inferred rather than stated by the authors are excluded from the STRICT primary pool and kept in the candidate (sensitivity) pool
+# Li 2024 (MR-104) does not state its LDL-C scale, but the scale was verified against the source GWAS on 15 Dec 2026 (see above) -> no study is excluded
+# under the default rule; --unit-rule=exclude reproduces the 14 Dec 2026 draft in which MR-104 left the strict pool.
+UNIT_INFERRED = set() if UNIT_RULE == "keep" else {"MR-104"}
 # ---------------- 1. AF GWAS cohort-set mapping ----------------
 EXPAND = {"Nielsen2018": {"HUNT", "deCODE", "MGI", "DiscovEHR", "UKB", "AFGen"}, "Roselli2018": {"AFGen", "UKB"}, "AFGen": {"AFGen"},
           "UKB": {"UKB"}, "FinnGen": {"FinnGen"}, "HUNT": {"HUNT"}, "BBJ": {"BBJ"}, "CGPS": {"CCHS_CGPS"}, "NR": {"NR"}}
@@ -79,7 +139,7 @@ CAND = MR[MR.pooled_primary].copy()      # v2.9 unit-harmonised EUR candidates (
 def disjoint(sub): return all(not (a & b) for a, b in itertools.combinations(sub.af_cohorts, 2)) and not any("NR" in c for c in sub.af_cohorts)
 strict_rows, decisions = [], {}
 for c, g in CAND.groupby("mr_class", sort=False):
-    g = g[~g.af_cohorts.map(lambda s: "NR" in s)]
+    g = g[~g.af_cohorts.map(lambda s: "NR" in s) & ~g.study_id.isin(UNIT_INFERRED)]
     best = None
     for k in range(len(g), 0, -1):
         sets = [g.loc[list(ix)] for ix in itertools.combinations(g.index, k) if disjoint(g.loc[list(ix)])]
@@ -98,7 +158,7 @@ for c, g in STRICT.groupby("mr_class"):
     assert disjoint(g), f"cohort overlap inside strict primary pool {c}"
     assert not any("NR" in s for s in g.af_cohorts)
 OVM["v30_strict_primary"] = OVM.apply(lambda r: any((STRICT.study_id == r.study_id) & (STRICT.mr_class == r.mr_class)), axis=1)
-OVM.to_csv(os.path.join(HERE, "af_gwas_cohort_overlap_matrix.csv"), index=False)
+OVM.to_csv(OUT("af_gwas_cohort_overlap_matrix.csv"), index=False)
 res = {}
 print("=" * 90); print("D. MR: v2.9 candidate pool (REML) vs v3.0 STRICT cohort-independent primary"); print("=" * 90)
 for c, g in CAND.groupby("mr_class", sort=False):
@@ -108,12 +168,18 @@ for c, g in CAND.groupby("mr_class", sort=False):
     print(f"{c:16s} v2.9-candidates {fmt(res[f'MR_v29pool:{c}'])}\n{'':16s} STRICT [{d.get('mode')}: {', '.join(d.get('selected', []))}] {fmt(res[f'MR_strict:{c}'])}"
           f"\n{'':16s} full-text-only {fmt(res[f'MR_fulltext:{c}'])}")
 assert decisions["SBP-genome-wide"]["mode"].startswith("single representative")
-assert decisions["SGLT2"]["mode"].startswith("no single representative") and decisions["SGLT2"]["range"] == "0.47-1.11"
-assert res["MR_strict:SGLT2"] is None, "SGLT2 must not be headlined by a single extreme representative"
+# v3.2: AF outcome sources corrected from the primary papers: MR-077 Huang 2025 = FinnGen R11 (UKB only for HbA1c exposure); MR-109 Li 2023 = AFGen 2017
+# discovery (Christophersen 2017; UKB used only for replication); MR-099 Li 2024 = Nielsen 2018 (includes UKB and AFGen; no FinnGen).
+# Largest disjoint sets have k = 2 ({MR-099, MR-077} and {MR-109, MR-077}); the pre-specified tie-break (larger AF case count) selects MR-099 + MR-077.
+assert decisions["SGLT2"]["mode"] == "pooled strictly cohort-disjoint estimates" and set(decisions["SGLT2"]["selected"]) == {"MR-099", "MR-077"}, decisions["SGLT2"]
+_ss = res["MR_strict:SGLT2"]; assert [round(_ss[x], 2) for x in ("est", "lo", "hi")] + [round(_ss["I2"])] == [0.71, 0.31, 1.66, 93], _ss
+_alt = pool(MR[(MR.mr_class == "SGLT2") & MR.study_id.isin(["MR-109", "MR-077"])]); res["MR_alt_disjoint:SGLT2:MR109_MR077"] = _alt
+print("  SGLT2 alternative disjoint pair MR-109 + MR-077: " + fmt(_alt) + "; range of the three HbA1c-scaled studies 0.47-1.11")
+_sbp = res["MR_strict:SBP-genome-wide"]; assert decisions["SBP-genome-wide"]["selected"] == ["MR-143"] and [round(_sbp[x], 2) for x in ("est", "lo", "hi")] == [0.85, 0.82, 0.90], _sbp
 # v3.1: Chen 2024 (MR-S00134) instrument is urinary sodium (GCST90013989), not HbA1c -> never in the SGLT2 HbA1c pool
 assert "MR-S00134" not in decisions["SGLT2"]["candidates"] and len(decisions["SGLT2"]["candidates"]) == 3
 _s = res["MR_v29pool:SGLT2"]; assert _s["k"] == 3 and [round(_s[x], 2) for x in ("est", "lo", "hi")] == [0.65, 0.37, 1.14], _s
-print("  SGLT2 HbA1c MR overlap-tolerant pool (exploratory; all 3 share UKB): " + fmt(_s) + " [v3.0 with Chen 2024: 0.67 (0.42-1.07) k=4]")
+print("  SGLT2 HbA1c MR overlap-tolerant pool (sensitivity; MR-099 and MR-109 share AFGen): " + fmt(_s) + " [v3.0 with Chen 2024: 0.67 (0.42-1.07) k=4]")
 _c = MR[MR.study_id == "MR-S00134"].iloc[0]; print(f"  Chen 2024 (MR-S00134; urinary-sodium SLC5A2 instrument; listed separately, not pooled): {_c.estimate:.2f} ({_c.ci_lo:.2f}-{_c.ci_hi:.2f})")
 for gcls in ("PPARG-gene", "RXRB-gene", "ACE-gene", "AGTR1-gene"):
     assert decisions[gcls]["mode"] == "single study (only candidate)", gcls
@@ -122,20 +188,34 @@ assert "PPARG" not in decisions and "RAS-inhibition" not in decisions, "distinct
 # Roselli 2018 supplementary cohort list was not accessible on the box -> strict estimate carries an explicit 'presumed disjoint' caveat
 assert set(decisions["TSH-lower"]["selected"]) == {"MR-154", "MR-182"}
 print("TSH strict (presumed CGPS-disjoint):", fmt(res["MR_strict:TSH-lower"]), "| full-text-verified only:", fmt(res["MR_fulltext:TSH-lower"]))
-assert set(decisions["PCSK9"]["selected"]) == {"MR-105", "MR-104"} and set(decisions["HMGCR"]["selected"]) == {"MR-105", "MR-104"}
+# v3.2 (default): PCSK9 and HMGCR strict = MR-105 (FinnGen) + MR-104 (Nielsen 2018; cohort-disjoint), MR-104 with the recomputed SE
+if UNIT_RULE == "keep":
+    assert set(decisions["PCSK9"]["selected"]) == {"MR-105", "MR-104"} and set(decisions["HMGCR"]["selected"]) == {"MR-105", "MR-104"}, (decisions["PCSK9"], decisions["HMGCR"])
+else:
+    assert decisions["PCSK9"]["selected"] == ["MR-105"] and decisions["HMGCR"]["selected"] == ["MR-105"]
+_SP = {"recomputed": {"PCSK9": [0.80, 0.60, 1.07, 0.12, 5.31], "HMGCR": [1.11, 1.01, 1.23, 0.58, 2.11]},
+       "published": {"PCSK9": [0.80, 0.59, 1.07, 0.12, 5.43], "HMGCR": [1.11, 1.01, 1.22, 0.61, 2.03]}}[LI2024_SE]
+for _t in ("PCSK9", "HMGCR"):
+    PIN([round(res[f"MR_strict:{_t}"][x], 2) for x in ("est", "lo", "hi", "HK_lo", "HK_hi")] == _SP[_t], res[f"MR_strict:{_t}"])
+# both MR-104 SE versions are always reported (whichever is primary): recomputed SNP-level IVW SE vs SE back-derived from the published CI
+for _t in ("PCSK9", "HMGCR"):
+    res[f"MR_li2024_recomputed:{_t}"] = pool(MR_REC[(MR_REC.mr_class == _t) & MR_REC.study_id.isin(["MR-105", "MR-104"])])
+    res[f"MR_li2024_publishedCI:{_t}"] = pool(MR_PUB[(MR_PUB.mr_class == _t) & MR_PUB.study_id.isin(["MR-105", "MR-104"])])
+    print(f"  {_t} MR-105 + MR-104, recomputed MR-104 SE: {fmt(res[f'MR_li2024_recomputed:{_t}'])} | published-CI-derived SE: {fmt(res[f'MR_li2024_publishedCI:{_t}'])}")
+    res[f"MR_MR105_alone:{_t}"] = pool(MR[(MR.mr_class == _t) & (MR.study_id == "MR-105")])
 # sensitivity with all overlapping studies (incl. NR rows used in v2.9 sensitivities)
 for c, add in (("PCSK9", ["MR-043"]), ("HMGCR", ["MR-043"]), ("TSH-lower", ["MR-155"])):
     d = MR[(MR.mr_class == c) & (MR.pooled_primary | MR.study_id.isin(add))]; res[f"MR_overlap_sens:{c}"] = pool(d)
     print(f"  overlap-tolerant sensitivity {c} + {add}: {fmt(res[f'MR_overlap_sens:{c}'])}")
 # ---------------- 2b. PCSK9 LDL-C unit sensitivity (explicit vs inferred scale; added 13 Dec 2026 after primary-source audit) ----------------
-# MR-104 (Li 2024) never states the LDL-C scale; per-1-SD is INFERRED from its exposure GWAS (GLGC 2013, ieu-a-300). All other rows below state their unit.
+# MR-104 (Li 2024) does not state the LDL-C scale; per-1-SD was VERIFIED against its exposure GWAS source data (GLGC 2013; 21/21 instruments matched, 15 Dec 2026).
 # MR-043 (Hu 2026) states per SD (38.7 mg/dL) but its AF GWAS is NR (Supplementary Table 1 not on file) -> never in the strict primary pool.
-UNIT_STATUS = {"MR-105": "explicit (per 1-SD lower LDL-C)", "MR-104": "INFERRED (per 1-SD; not stated in paper)", "MR-043": "explicit (per SD = 38.7 mg/dL); AF GWAS NR",
+UNIT_STATUS = {"MR-105": "explicit (per 1-SD lower LDL-C)", "MR-104": "verified against source GWAS (per 1-SD; GLGC 2013 summary statistics, 21/21 instruments matched; not stated in paper)", "MR-043": "explicit (per SD = 38.7 mg/dL); AF GWAS NR",
                "MR-101-FG": "explicit (per 1 mmol/L)", "MR-101-NL": "explicit (per 1 mmol/L)"}
 P9 = MR[MR.mr_class == "PCSK9"].set_index("study_id", drop=False)
-UNIT_SENS = [("primary_MR105_MR104", ["MR-105", "MR-104"], "Primary: MR-105 + MR-104 (MR-104 unit inferred)"),
-             ("drop_inferred_MR104_MR105_alone", ["MR-105"], "Dropping inferred-unit MR-104: MR-105 alone (published CI)"),
-             ("inferred_only_MR104", ["MR-104"], "Inferred-unit study alone: MR-104 (published CI)"),
+UNIT_SENS = [("primary_MR105_MR104", ["MR-105", "MR-104"], f"Strict primary (v3.2): MR-105 + MR-104 (MR-104 unit verified; {'recomputed' if LI2024_SE == 'recomputed' else 'published-CI-derived'} SE)"),
+             ("MR105_alone", ["MR-105"], "MR-105 alone (FinnGen; unit stated by authors)"),
+             ("MR104_alone", ["MR-104"], "MR-104 alone (" + ("recomputed SNP-level IVW" if LI2024_SE == "recomputed" else "published CI") + ")"),
              ("explicit_unit_MR105_MR043", ["MR-105", "MR-043"], "Explicit-unit studies only: MR-105 + MR-043 (MR-043 AF GWAS NR)"),
              ("per_mmol_MR101FG_MR101NL", ["MR-101-FG", "MR-101-NL"], "Per 1 mmol/L (Tao 2024): MR-101-FG + MR-101-NL (reciprocal-harmonised)")]
 UROWS = []
@@ -145,10 +225,10 @@ for key, ids, label in UNIT_SENS:
     print(f"  {label:78s} {fmt(m)}  [{m['est']:.3f} ({m['lo']:.3f}-{m['hi']:.3f})]")
     UROWS.append(dict(analysis=key, label=label, studies="+".join(ids), unit_status="; ".join(UNIT_STATUS[i] for i in ids), k=m["k"], estimate=round(m["est"], 3), ci_lo=round(m["lo"], 3), ci_hi=round(m["hi"], 3),
                       I2_pct=round(m["I2"], 0), HK_lo=None if m["k"] == 1 else round(m["HK_lo"], 2), HK_hi=None if m["k"] == 1 else round(m["HK_hi"], 2)))
-pd.DataFrame(UROWS).to_csv(os.path.join(HERE, "pcsk9_unit_sensitivity_v31.csv"), index=False)
+pd.DataFrame(UROWS).to_csv(OUT("pcsk9_unit_sensitivity_v32.csv"), index=False)
 def _r(k, e, lo, hi, hk=None):
     m = res["MR_unit_sens:PCSK9:" + k]; got = [round(m["est"], 2), round(m["lo"], 2), round(m["hi"], 2)] + ([round(m["HK_lo"], 2), round(m["HK_hi"], 2)] if hk else []); assert got == [e, lo, hi] + (list(hk) if hk else []), (k, got)
-_r("drop_inferred_MR104_MR105_alone", 0.68, 0.57, 0.81); _r("explicit_unit_MR105_MR043", 0.80, 0.60, 1.08, (0.12, 5.43)); _r("per_mmol_MR101FG_MR101NL", 0.85, 0.70, 1.03, (0.25, 2.93))
+if DEFAULT: _r("MR105_alone", 0.68, 0.57, 0.81); _r("MR104_alone", *((0.92, 0.86, 0.98) if LI2024_SE == "recomputed" else (0.92, 0.85, 0.99))); _r("explicit_unit_MR105_MR043", 0.80, 0.60, 1.08, (0.12, 5.43)); _r("per_mmol_MR101FG_MR101NL", 0.85, 0.70, 1.03, (0.25, 2.93))
 assert round(res["MR_unit_sens:PCSK9:explicit_unit_MR105_MR043"]["I2"]) == 90 and round(res["MR_unit_sens:PCSK9:per_mmol_MR101FG_MR101NL"]["I2"]) == 90
 assert round(res["MR_unit_sens:PCSK9:explicit_unit_MR105_MR043"]["est"], 3) == 0.801 and round(res["MR_unit_sens:PCSK9:per_mmol_MR101FG_MR101NL"]["est"], 3) == 0.849
 # ---------------- 3. RCT ----------------
@@ -205,7 +285,7 @@ res["SEC_sens_noLiang:Recurrent:Colchicine"] = pool(rc[~rc.trial_or_stratum.str.
 print("  Recurrent colchicine (primary; Liang 2026 excluded, design unconfirmed):", fmt(res["SEC_sens_noLiang:Recurrent:Colchicine"])); print("  Recurrent colchicine sensitivity INCLUDING Liang 2026:", fmt(res["SEC_sens_withLiang:Recurrent:Colchicine"]))
 _wl = res["SEC_sens_withLiang:Recurrent:Colchicine"]; SECR.append(dict(stratum="sensitivity", analysis="Recurrent:Colchicine including Liang 2026 (design unconfirmed)", k=2, trials="; ".join(rc.trial_or_stratum), N=360, est=round(_wl["est"], 3), lo=round(_wl["lo"], 3), hi=round(_wl["hi"], 3), I2=round(_wl["I2"]), HK_lo=round(_wl["HK_lo"], 2), HK_hi=round(_wl["HK_hi"], 2)))
 SECR.append(dict(stratum="sensitivity", analysis="POAF:Beta-blocker excluding Khuri 1987", k=5, trials="; ".join(old5.trial_or_stratum), N=894, est=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["est"], 3), lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["lo"], 3), hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["hi"], 3), I2=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["I2"]), HK_lo=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_lo"], 2), HK_hi=round(res["SEC_sens_noKhuri:POAF:Beta-blocker"]["HK_hi"], 2)))
-pd.DataFrame(SECR).to_csv(os.path.join(HERE, "secondary_strata_pools_v31.csv"), index=False)
+pd.DataFrame(SECR).to_csv(OUT("secondary_strata_pools_v32.csv"), index=False)
 sa = T[T.role == "standalone_incident_AF"]; assert set(sa.trial_or_stratum) >= {"VA-HIT", "Malidze 2025 (colchicine, chronic CAD; Georgia)"}
 # ---------------- 4. regression checks vs v2.9 ----------------
 def chk(key, est, lo, hi, hk=None):
@@ -214,11 +294,11 @@ def chk(key, est, lo, hi, hk=None):
     want = [est, lo, hi] + (list(hk) if hk else []); assert got == want, f"{key}: {got} != {want}"; return True
 checks = [chk("RCT:BP", 0.76, 0.62, 0.94, (0.54, 1.07)), chk("RCT:BP_per10", 0.83, 0.71, 0.97, (0.62, 1.11)), chk("RCT:BP_noSPRINT", 0.79, 0.58, 1.08),
           chk("RCT:BP_noCardio-Sis", 0.80, 0.64, 0.99), chk("RCT:MRA_FINE-HEART", 0.83, 0.71, 0.97), chk("RCT:MRA_HFrEF", 0.62, 0.43, 0.90),
-          chk("MR_v29pool:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_v29pool:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)), chk("MR_v29pool:TSH-lower", 1.15, 1.11, 1.18, (1.08, 1.22))]
+          chk("MR_li2024_publishedCI:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_li2024_publishedCI:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)), chk("MR_v29pool:TSH-lower", 1.15, 1.11, 1.18, (1.08, 1.22))]
 print(f"\nRegression checks vs v2.9 values: {sum(checks)}/{len(checks)} PASS")
 # ---------------- 5. robustness matrix ----------------
 PAIRS = [("Intensive BP lowering", "RCT:BP", "MR_v29pool:SBP-drug-target", "RCT:BP_ECG_only", "SBP-drug-target"),
-         ("Genome-wide SBP (directional contrast)", None, "MR_v29pool:SBP-genome-wide", None, "SBP-genome-wide"),
+         ("Genome-wide SBP (directional contrast; MR-140 and MR-143 share UKB and AFGen, not pooled)", None, "MR_strict:SBP-genome-wide", None, "SBP-genome-wide"),
          ("MRA / finerenone", "RCT:MRA_FINE-HEART", "MR_v29pool:MRA", "RCT:MRA_FINE-HEART", "MRA"),
          ("MRA HFrEF summary (supportive)", "RCT:MRA_HFrEF", None, None, None),
          ("SGLT2i", "RCT:SGLT2i", "MR_v29pool:SGLT2", None, "SGLT2"), ("GLP-1RA", "RCT:GLP1RA", "MR_v29pool:GLP1R", None, "GLP1R"),
@@ -240,18 +320,19 @@ for name, rk, mk, dk, cls in PAIRS:
     dirn = "NA" if (r is None or m is None) else ("concordant" if (r["est"] < 1) == (m["est"] < 1) else "discordant")
     RM.append(dict(strategy=name, a_REML_RCT=cell(r), a_REML_MR=cell(m), a_RCT_CI_excludes_1=excl(r), a_MR_CI_excludes_1=excl(m),
                    b_modHK_RCT=cell(r, True), b_modHK_MR=cell(m, True), b_RCT_HK_excludes_1=excl(r, True), b_MR_HK_excludes_1=excl(m, True),
-                   c_strict_cohort_independent_MR=(f"no single estimate; range {decisions[cls]['range']} (k={len(decisions[cls]['candidates'])}, all share UKB)" if cls in NO_SINGLE_REP else cell(s)), c_strict_mode=decisions.get(cls, {}).get("mode", "NA") if cls else "NA", c_MR_excludes_1=excl(s),
+                   c_strict_cohort_independent_MR=(f"no single estimate; range {decisions[cls]['range']} (k={len(decisions[cls]['candidates'])})" if (cls in NO_SINGLE_REP and s is None) else cell(s)), c_strict_mode=decisions.get(cls, {}).get("mode", "NA") if cls else "NA", c_MR_excludes_1=excl(s),
                    d_adjudicated_or_studyECG_RCT=cell(d) if d else "none available", d_excludes_1=excl(d) if d else "NA",
                    e_fulltext_verified_MR=cell(ft), e_excludes_1=excl(ft), direction_REML=dirn,
                    minimal_rule_met_REML=("yes" if dirn == "concordant" and "yes" in (excl(r), excl(m)) else "no"),
                    minimal_rule_met_HK=("yes" if dirn == "concordant" and "yes" in (excl(r, True), excl(m, True)) else "no"),
                    both_sources_exclude_1_REML=("yes" if excl(r) == excl(m) == "yes" else "no")))
-pd.DataFrame(RM).to_csv(os.path.join(HERE, "robustness_matrix_v31.csv"), index=False)
+pd.DataFrame(RM).to_csv(OUT("robustness_matrix_v32.csv"), index=False)
 print("\nROBUSTNESS MATRIX"); print(pd.DataFrame(RM)[["strategy", "a_REML_RCT", "a_REML_MR", "b_modHK_RCT", "c_strict_cohort_independent_MR", "d_adjudicated_or_studyECG_RCT", "e_fulltext_verified_MR", "minimal_rule_met_REML", "minimal_rule_met_HK"]].to_string())
-json.dump(dict(results={k: v for k, v in res.items() if v is not None}, strict_decisions=decisions, abstract_only_in_dataset=sorted(ABSTRACT_ONLY & set(MR.study_id))),
-          open(os.path.join(HERE, "v31_results.json"), "w"), indent=1, default=float)
+json.dump(dict(settings=dict(unit_rule=UNIT_RULE, li2024_se=LI2024_SE), li2024=LI2024, results={k: v for k, v in res.items() if v is not None}, strict_decisions=decisions, abstract_only_in_dataset=sorted(ABSTRACT_ONLY & set(MR.study_id))),
+          open(OUT("v32_results.json"), "w"), indent=1, default=float)
+EXP_EMPTY = pd.DataFrame(columns=["key", "k", "estimate", "ci_lo", "ci_hi", "I2_pct", "HK_lo", "HK_hi"])
 # ---------------- 6. pinned v3.0 expected values (replaces the v2.9 legacy expected_manuscript_values.csv; 14 Dec 2026) ----------------
-EXP = pd.read_csv(os.path.join(HERE, "expected_manuscript_values_v31.csv"), dtype=str, keep_default_na=False)
+EXP = pd.read_csv(os.path.join(HERE, f"expected_manuscript_values_v32{PSFX}.csv"), dtype=str, keep_default_na=False) if DEFAULT else EXP_EMPTY
 def _f(x): return "" if (x is None or (isinstance(x, float) and math.isnan(x))) else "%.2f" % x
 _bad = []
 for _, e in EXP.iterrows():
@@ -259,10 +340,10 @@ for _, e in EXP.iterrows():
     want = [str(e.k), str(e.estimate), str(e.ci_lo), str(e.ci_hi), str(e.I2_pct), str(e.HK_lo), str(e.HK_hi)]
     if got != want: _bad.append((e.key, got, want))
 assert not _bad, _bad
-assert all(k in set(EXP.key) for k in res if res[k] is not None), "result keys missing from expected_manuscript_values_v31.csv"
+PIN(all(k in set(EXP.key) for k in res if res[k] is not None), "result keys missing from expected_manuscript_values_v32.csv")
 for _k, _want in {"SEC:POAF:Colchicine": (9, "0.68", "0.56", "0.83"), "SEC:POAF:Beta-blocker": (6, "0.52", "0.36", "0.77"), "SEC:POAF:SGLT2i": (3, "0.91", "0.64", "1.29"), "RCT:BP": (4, "0.76", "0.62", "0.94")}.items():
     _m = res[_k]; assert (_m["k"], _f(_m["est"]), _f(_m["lo"]), _f(_m["hi"])) == _want, (_k, _m)
-print(f"\nPinned expected values (expected_manuscript_values_v31.csv): {len(EXP)}/{len(EXP)} PASS")
+print(f"\nPinned expected values (expected_manuscript_values_v32{PSFX}.csv): {len(EXP)}/{len(EXP)} PASS")
 print("\nAll v3.0 assertions passed.")
 
 # ---------------- 7. v3.1 estimator sensitivity (DerSimonian-Laird, Paule-Mandel, REML; each with and without modified Hartung-Knapp) ----------------
@@ -302,10 +383,10 @@ for key in sorted(res):
     row["CI_excl_1_REML/DL/PM"] = "/".join(_ex1(row[c]) for c in ("REML", "DL", "PM"))
     row["CI_excl_1_HK_REML/DL/PM"] = "/".join(_ex1(row[c]) for c in ("REML+HK", "DL+HK", "PM+HK"))
     ER.append(row)
-ERD = pd.DataFrame(ER); ERD.to_csv(os.path.join(HERE, "estimator_sensitivity_v31.csv"), index=False)
+ERD = pd.DataFrame(ER); ERD.to_csv(OUT("estimator_sensitivity_v32.csv"), index=False)
 _pin = {"SEC:POAF:Colchicine": {"DL": "0.69 (0.57-0.83)", "DL+HK": "0.69 (0.55-0.86)", "PM": "0.69 (0.58-0.83)", "PM+HK": "0.69 (0.56-0.86)"}}
-_EF = os.path.join(HERE, "expected_estimator_values_v31.csv")
-EPIN = pd.read_csv(_EF, dtype=str, keep_default_na=False) if os.path.exists(_EF) else None
+_EF = os.path.join(HERE, f"expected_estimator_values_v32{PSFX}.csv")
+EPIN = pd.read_csv(_EF, dtype=str, keep_default_na=False) if (DEFAULT and os.path.exists(_EF)) else None
 _eb = []
 for k_, d_ in _pin.items():
     r_ = ERD[ERD.analysis == k_].iloc[0]
@@ -318,5 +399,5 @@ if EPIN is not None:
         for c_ in ("REML", "REML+HK", "DL", "DL+HK", "PM", "PM+HK"):
             if _m.loc[e.analysis, c_] != e[c_]: _eb.append((e.analysis, c_, _m.loc[e.analysis, c_], e[c_]))
 assert not _eb, _eb
-print(("skipped (no raw arrays): " + ", ".join(SKIP)) if SKIP else "all pooled k>=2 analyses covered"); print(f"\nESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): {len(ERD)} pooled analyses (k>=2) -> estimator_sensitivity_v31.csv; pinned " + (f"{len(EPIN)}x6" if EPIN is not None else "0") + " values PASS")
-print("All v3.1 assertions passed.")
+print(("skipped (no raw arrays): " + ", ".join(SKIP)) if SKIP else "all pooled k>=2 analyses covered"); print(f"\nESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): {len(ERD)} pooled analyses (k>=2) -> estimator_sensitivity_v32.csv; pinned " + (f"{len(EPIN)}x6" if EPIN is not None else "0") + " values PASS")
+print("All v3.2 assertions passed.")

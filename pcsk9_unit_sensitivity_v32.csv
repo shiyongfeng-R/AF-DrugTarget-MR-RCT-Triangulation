@@ -1,0 +1,6 @@
+analysis,label,studies,unit_status,k,estimate,ci_lo,ci_hi,I2_pct,HK_lo,HK_hi
+primary_MR105_MR104,Strict primary (v3.2): MR-105 + MR-104 (MR-104 unit verified; recomputed SE),MR-105+MR-104,"explicit (per 1-SD lower LDL-C); verified against source GWAS (per 1-SD; GLGC 2013 summary statistics, 21/21 instruments matched; not stated in paper)",2,0.799,0.596,1.07,90.0,0.12,5.31
+MR105_alone,MR-105 alone (FinnGen; unit stated by authors),MR-105,explicit (per 1-SD lower LDL-C),1,0.68,0.57,0.81,0.0,,
+MR104_alone,MR-104 alone (recomputed SNP-level IVW),MR-104,"verified against source GWAS (per 1-SD; GLGC 2013 summary statistics, 21/21 instruments matched; not stated in paper)",1,0.917,0.856,0.983,0.0,,
+explicit_unit_MR105_MR043,Explicit-unit studies only: MR-105 + MR-043 (MR-043 AF GWAS NR),MR-105+MR-043,explicit (per 1-SD lower LDL-C); explicit (per SD = 38.7 mg/dL); AF GWAS NR,2,0.801,0.596,1.076,90.0,0.12,5.43
+per_mmol_MR101FG_MR101NL,Per 1 mmol/L (Tao 2024): MR-101-FG + MR-101-NL (reciprocal-harmonised),MR-101-FG+MR-101-NL,explicit (per 1 mmol/L); explicit (per 1 mmol/L),2,0.849,0.702,1.028,90.0,0.25,2.93
