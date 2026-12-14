@@ -297,13 +297,14 @@ checks = [chk("RCT:BP", 0.76, 0.62, 0.94, (0.54, 1.07)), chk("RCT:BP_per10", 0.8
           chk("MR_li2024_publishedCI:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_li2024_publishedCI:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)), chk("MR_v29pool:TSH-lower", 1.15, 1.11, 1.18, (1.08, 1.22))]
 print(f"\nRegression checks vs v2.9 values: {sum(checks)}/{len(checks)} PASS")
 # ---------------- 5. robustness matrix ----------------
+# v3.2 (15 Dec 2026): for TSH the REML MR column (a) shows the strict cohort-independent pool (MR-154 + MR-182), as the primary estimate; the three-study v2.9 candidate pool (MR_v29pool:TSH-lower, 1.15) stays in the results and in the S5 sensitivity table
 PAIRS = [("Intensive BP lowering", "RCT:BP", "MR_v29pool:SBP-drug-target", "RCT:BP_ECG_only", "SBP-drug-target"),
          ("Genome-wide SBP (directional contrast; MR-140 and MR-143 share UKB and AFGen, not pooled)", None, "MR_strict:SBP-genome-wide", None, "SBP-genome-wide"),
          ("MRA / finerenone", "RCT:MRA_FINE-HEART", "MR_v29pool:MRA", "RCT:MRA_FINE-HEART", "MRA"),
          ("MRA HFrEF summary (supportive)", "RCT:MRA_HFrEF", None, None, None),
          ("SGLT2i", "RCT:SGLT2i", "MR_v29pool:SGLT2", None, "SGLT2"), ("GLP-1RA", "RCT:GLP1RA", "MR_v29pool:GLP1R", None, "GLP1R"),
          ("PCSK9i", "RCT:PCSK9i", "MR_v29pool:PCSK9", None, "PCSK9"), ("Statin / HMGCR", "RCT:Statin", "MR_v29pool:HMGCR", None, "HMGCR"),
-         ("RAS inhibition: ACE gene", "RCT:RAS", "MR_v29pool:ACE-gene", None, "ACE-gene"), ("RAS inhibition: AGTR1 gene", "RCT:RAS", "MR_v29pool:AGTR1-gene", None, "AGTR1-gene"), ("Thyroid / TSH-lowering", "RCT:Thyroid", "MR_v29pool:TSH-lower", None, "TSH-lower"),
+         ("RAS inhibition: ACE gene", "RCT:RAS", "MR_v29pool:ACE-gene", None, "ACE-gene"), ("RAS inhibition: AGTR1 gene", "RCT:RAS", "MR_v29pool:AGTR1-gene", None, "AGTR1-gene"), ("Thyroid / TSH-lowering", "RCT:Thyroid", "MR_strict:TSH-lower", None, "TSH-lower"),
          ("PPARG gene (TZD target)", None, "MR_v29pool:PPARG-gene", None, "PPARG-gene"), ("RXRB gene (PPARG heterodimer partner)", None, "MR_v29pool:RXRB-gene", None, "RXRB-gene"), ("HCN4 / ivabradine (positive control)", None, "MR_v29pool:HCN4", None, "HCN4")]
 def cell(m, hk=False):
     if m is None: return "NA"
