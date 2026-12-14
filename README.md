@@ -7,6 +7,7 @@ Reproducibility package for:
 - **Registration:** PROSPERO CRD420261613099 (registered retrospectively; record published 12 December 2026)
 - **Package version:** v3.0 (14 December 2026)
 - **Repository:** https://github.com/shiyongfeng-R/AF-DrugTarget-MR-RCT-Triangulation
+- **Update (14 December 2026, third commit):** records found by the supplementary full-text search without a mandatory AF term are not part of any input file. SUPPORT (olmesartan in hypertensive heart failure; new-onset AF 21/578 vs 31/568) is cited narratively in the Supplement because no analysis stratum matches its population, and Amar 2015 (perioperative atorvastatin before lung resection) was excluded after full-text review (subgroup-only data, trial stopped early, possible overlap with Amar 2000). All computed values are unchanged; the script output equals verification_output_v31.txt.
 - **Update (14 December 2026, second commit):** pinned expected values added (110/110 asserted); Supplementary Table S5 colchicine POAF rows updated to k = 9 after reproducing the k = 8 values with the same code.
 - **Update (14 December 2026):** Khuri 1987 (oral nadolol vs placebo after CABG) added to the postoperative-AF beta-blocker stratum (AF/flutter 8/67 vs 16/74, derived from reported percentages); beta-blocker POAF pool 0.51 (0.32-0.80), k = 5 -> 0.52 (0.36-0.77), k = 6. The script asserts both values.
 - **Corresponding author:** Yongfeng Shi, Department of Cardiology, The Second Hospital of Jilin University
