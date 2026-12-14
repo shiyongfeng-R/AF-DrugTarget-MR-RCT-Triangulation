@@ -51,9 +51,7 @@ MR_fulltext:URAT1,1,0.91,0.85,0.97,0,,
 MR_v29pool:XOi,1,0.78,0.56,1.06,0,,
 MR_strict:XOi,1,0.78,0.56,1.06,0,,
 MR_fulltext:XOi,1,0.78,0.56,1.06,0,,
-MR_v29pool:TSH-lower,2,1.14,1.11,1.18,0,0.95,1.38
 MR_strict:TSH-lower,1,1.15,1.11,1.19,0,,
-MR_fulltext:TSH-lower,2,1.14,1.11,1.18,0,0.95,1.38
 MR_v29pool:HCN4,1,1.08,1.04,1.13,0,,
 MR_strict:HCN4,1,1.08,1.04,1.13,0,,
 MR_fulltext:HCN4,1,1.08,1.04,1.13,0,,
@@ -74,7 +72,6 @@ MR_li2024_publishedCI:HMGCR,2,1.11,1.01,1.22,0,0.61,2.03
 MR_MR105_alone:HMGCR,1,1.10,0.84,1.44,0,,
 MR_overlap_sens:PCSK9,3,0.85,0.71,1.01,81,0.56,1.27
 MR_overlap_sens:HMGCR,3,1.13,1.05,1.22,0,0.96,1.33
-MR_overlap_sens:TSH-lower,3,1.14,1.11,1.17,0,1.08,1.20
 MR_unit_sens:PCSK9:primary_MR105_MR104,2,0.80,0.60,1.07,90,0.12,5.31
 MR_unit_sens:PCSK9:MR105_alone,1,0.68,0.57,0.81,0,,
 MR_unit_sens:PCSK9:MR104_alone,1,0.92,0.86,0.98,0,,

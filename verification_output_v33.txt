@@ -63,9 +63,9 @@ URAT1            v2.9-candidates 0.91 (0.85-0.97) k=1 I2=0%
 XOi              v2.9-candidates 0.78 (0.56-1.06) k=1 I2=0%
                  STRICT [single study (only candidate): MR-044-XO] 0.78 (0.56-1.06) k=1 I2=0%
                  full-text-only 0.78 (0.56-1.06) k=1 I2=0%
-TSH-lower        v2.9-candidates 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
+TSH-lower        v2.9-candidates no estimate
                  STRICT [single representative (all candidates share cohorts): MR-154] 1.15 (1.11-1.19) k=1 I2=0%
-                 full-text-only 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
+                 full-text-only no estimate
 HCN4             v2.9-candidates 1.08 (1.04-1.13) k=1 I2=0%
                  STRICT [single study (only candidate): MR-146] 1.08 (1.04-1.13) k=1 I2=0%
                  full-text-only 1.08 (1.04-1.13) k=1 I2=0%
@@ -77,12 +77,11 @@ IL1RN            v2.9-candidates 0.99 (0.96-1.03) k=1 I2=0%
                  full-text-only 0.99 (0.96-1.03) k=1 I2=0%
   SGLT2: three HbA1c-scaled studies reported singly (range 0.47-1.11); no pooled value is computed (unit unresolved)
   Chen 2024 (MR-S00134; urinary-sodium SLC5A2 instrument; listed separately, not pooled): 0.81 (0.30-2.19)
-TSH strict (Larsson 2019 alone): 1.15 (1.11-1.19) k=1 I2=0% | full-text-verified only: 1.14 (1.11-1.18) k=2 I2=0% HK 0.95-1.38
+TSH strict (Larsson 2019 alone): 1.15 (1.11-1.19) k=1 I2=0% | full-text-verified only: no estimate
   PCSK9 MR-105 + MR-104, recomputed MR-104 SE: 0.80 (0.60-1.07) k=2 I2=90% HK 0.12-5.31 | published-CI-derived SE: 0.80 (0.59-1.07) k=2 I2=90% HK 0.12-5.43
   HMGCR MR-105 + MR-104, recomputed MR-104 SE: 1.11 (1.01-1.23) k=2 I2=0% HK 0.58-2.11 | published-CI-derived SE: 1.11 (1.01-1.22) k=2 I2=0% HK 0.61-2.03
   overlap-tolerant sensitivity PCSK9 + ['MR-043']: 0.85 (0.71-1.01) k=3 I2=81% HK 0.56-1.27
   overlap-tolerant sensitivity HMGCR + ['MR-043']: 1.13 (1.05-1.22) k=3 I2=0% HK 0.96-1.33
-  overlap-tolerant sensitivity TSH-lower + ['MR-155']: 1.14 (1.11-1.17) k=3 I2=0% HK 1.08-1.20
 
 PCSK9 LDL-C unit sensitivity (REML; modified HK)
   Strict primary (v3.2): MR-105 + MR-104 (MR-104 unit verified; recomputed SE)   0.80 (0.60-1.07) k=2 I2=90% HK 0.12-5.31  [0.799 (0.596-1.070)]
@@ -165,7 +164,7 @@ Secondary strata pools (REML; modified HK; not triangulated):
   Recurrent colchicine (primary; Liang 2026 excluded, design unconfirmed): 0.63 (0.44-0.89) k=1 I2=0%
   Recurrent colchicine sensitivity INCLUDING Liang 2026: no estimate
 
-Regression checks vs v2.9 values: 10/10 PASS
+Regression checks vs v2.9 values: 9/9 PASS
 
 ROBUSTNESS MATRIX
                                                                                      strategy            a_REML_RCT             a_REML_MR              b_modHK_RCT               c_strict_cohort_independent_MR d_adjudicated_or_studyECG_RCT e_fulltext_verified_MR minimal_rule_met_REML minimal_rule_met_HK
@@ -179,15 +178,15 @@ ROBUSTNESS MATRIX
 7                                                                              Statin / HMGCR  0.93 (0.80-1.08) k=4  1.11 (1.01-1.23) k=2         0.93 (0.73-1.18)                         1.11 (1.01-1.23) k=2                none available   1.11 (1.01-1.23) k=2                    no                  no
 8                                                                    RAS inhibition: ACE gene  0.88 (0.68-1.15) k=3  1.23 (0.28-5.42) k=1         0.88 (0.50-1.57)                         1.23 (0.28-5.42) k=1                none available   1.23 (0.28-5.42) k=1                    no                  no
 9                                                                  RAS inhibition: AGTR1 gene  0.88 (0.68-1.15) k=3  1.15 (0.32-4.09) k=1         0.88 (0.50-1.57)                         1.15 (0.32-4.09) k=1                none available   1.15 (0.32-4.09) k=1                    no                  no
-10                                                                     Thyroid / TSH-lowering  0.69 (0.32-1.52) k=1  1.15 (1.11-1.19) k=1  k=1 (HK not applicable)                         1.15 (1.11-1.19) k=1                none available   1.14 (1.11-1.18) k=2                    no                  no
+10                                                                     Thyroid / TSH-lowering  0.69 (0.32-1.52) k=1  1.15 (1.11-1.19) k=1  k=1 (HK not applicable)                         1.15 (1.11-1.19) k=1                none available                     NA                    no                  no
 11                                                                    PPARG gene (TZD target)                    NA  1.61 (1.38-1.87) k=1                       NA                         1.61 (1.38-1.87) k=1                none available   1.61 (1.38-1.87) k=1                    no                  no
 12                                                      RXRB gene (PPARG heterodimer partner)                    NA  0.88 (0.82-0.94) k=1                       NA                         0.88 (0.82-0.94) k=1                none available   0.88 (0.82-0.94) k=1                    no                  no
 13                                                       HCN4 / ivabradine (positive control)                    NA  1.08 (1.04-1.13) k=1                       NA                         1.08 (1.04-1.13) k=1                none available   1.08 (1.04-1.13) k=1                    no                  no
 
-Pinned expected values (expected_manuscript_values_v33.csv): 134/134 PASS
+Pinned expected values (expected_manuscript_values_v33.csv): 131/131 PASS
 
 All v3.0-v3.3 assertions passed.
 all pooled k>=2 analyses covered
 
-ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 50 pooled analyses (k>=2) -> estimator_sensitivity_v33.csv; pinned 50x6 values PASS
+ESTIMATOR SENSITIVITY (DL/PM/REML +/- modified HK): 47 pooled analyses (k>=2) -> estimator_sensitivity_v33.csv; pinned 47x6 values PASS
 All assertions passed.

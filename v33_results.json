@@ -496,15 +496,6 @@
    "HK_lo": NaN,
    "HK_hi": NaN
   },
-  "MR_v29pool:TSH-lower": {
-   "k": 2,
-   "est": 1.1426084678323734,
-   "lo": 1.1104360656328032,
-   "hi": 1.1757129934520352,
-   "I2": 0.0,
-   "HK_lo": 0.9494773677221947,
-   "HK_hi": 1.3750239396377404
-  },
   "MR_strict:TSH-lower": {
    "k": 1,
    "est": 1.15,
@@ -513,15 +504,6 @@
    "I2": 0.0,
    "HK_lo": NaN,
    "HK_hi": NaN
-  },
-  "MR_fulltext:TSH-lower": {
-   "k": 2,
-   "est": 1.1426084678323734,
-   "lo": 1.1104360656328032,
-   "hi": 1.1757129934520352,
-   "I2": 0.0,
-   "HK_lo": 0.9494773677221947,
-   "HK_hi": 1.3750239396377404
   },
   "MR_v29pool:HCN4": {
    "k": 1,
@@ -702,15 +684,6 @@
    "I2": 0.0,
    "HK_lo": 0.9649570170669898,
    "HK_hi": 1.3289528460961473
-  },
-  "MR_overlap_sens:TSH-lower": {
-   "k": 3,
-   "est": 1.1408390918019478,
-   "lo": 1.1135755355233885,
-   "hi": 1.1687701389486542,
-   "I2": 0.0,
-   "HK_lo": 1.0818416540224707,
-   "HK_hi": 1.203053911396593
   },
   "MR_unit_sens:PCSK9:primary_MR105_MR104": {
    "k": 2,
@@ -1487,8 +1460,8 @@
   "MR_v29pool:SGLT2": "exposure unit: HbA1c SD definitions not verifiably equivalent (Li 2024/Huang 2025: '6.75 mmol/mol or 1.09%'; Li 2023: not stated); three estimates reported separately",
   "MR_v29pool:Metformin": "unit: per metformin-proxied effect | per metformin-proxied hba1c lowering",
   "MR_fulltext:Metformin": "unit: per metformin-proxied effect | per metformin-proxied hba1c lowering",
-  "MR_v29pool:TSH-lower": "measure: MR-182 (HR) listed separately",
-  "MR_fulltext:TSH-lower": "measure: MR-182 (HR) listed separately",
+  "MR_v29pool:TSH-lower": "estimates differ in effect type (HR, OR) and share AF GWAS cohorts (MR-154, MR-138, MR-155: AFGen/UKB); each study is reported singly, Larsson 2019 (MR-154) is the primary estimate",
+  "MR_fulltext:TSH-lower": "estimates differ in effect type (HR, OR) and share AF GWAS cohorts (MR-154, MR-138, MR-155: AFGen/UKB); each study is reported singly, Larsson 2019 (MR-154) is the primary estimate",
   "SEC:POAF:Colchicine": "HR and RR not combined; COP-AF pilot (lung resection) (adjusted HR) listed separately",
   "SEC:Recurrent:SGLT2i": "HR and RR not combined; DARE-AF (12 mo) (HR) listed separately",
   "SEC_sens_withLiang:Recurrent:Colchicine": "af_data_type: publication AF outcome | publication outcome: composite AF/AT/AFL recurrence"

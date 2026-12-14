@@ -126,6 +126,7 @@ NO_SINGLE_REP = {"SGLT2"}
 # v3.3 (audit item 6): the SD of HbA1c is not verifiably the same across the SGLT2 studies (Li 2024 and Huang 2025 both define 1 SD as "6.75 mmol/mol or 1.09%",
 # two values that are not equivalent (1.09 percentage points = 11.9 mmol/mol); Li 2023 does not state the SD). The three estimates are reported separately;
 # pooled values are sensitivity analyses only.
+SINGLE_ONLY = {"TSH-lower": "estimates differ in effect type (HR, OR) and share AF GWAS cohorts (MR-154, MR-138, MR-155: AFGen/UKB); each study is reported singly, Larsson 2019 (MR-154) is the primary estimate"}   # v3.4: no pooled TSH value of any kind
 UNIT_UNRESOLVED = {"SGLT2": "HbA1c SD definitions not verifiably equivalent (Li 2024/Huang 2025: '6.75 mmol/mol or 1.09%'; Li 2023: not stated); three estimates reported separately"}   # if only one SGLT2 study were selectable, report the range rather than one extreme study (v3.2: a disjoint pair exists, so not triggered)
 # v3.2: estimates whose exposure unit is inferred rather than stated by the authors are excluded from the STRICT primary pool and kept in the candidate (sensitivity) pool
 # Li 2024 (MR-104) does not state its LDL-C scale, but the scale was verified against the source GWAS on 15 Dec 2026 (see above) -> no study is excluded
@@ -190,13 +191,15 @@ for c, g in CAND.groupby("mr_class", sort=False):
     # v3.4 (audit item 1): no pooled MR value is reported where the exposure unit is unresolved (SGLT2) or the effect types differ (HR with OR: TSH); such studies are listed singly
     gp = g
     if c in UNIT_UNRESOLVED: gp = g.iloc[0:0]; NOT_POOLED[f"MR_v29pool:{c}"] = "exposure unit: " + UNIT_UNRESOLVED[c]
+    elif c in SINGLE_ONLY: gp = g.iloc[0:0]; NOT_POOLED[f"MR_v29pool:{c}"] = SINGLE_ONLY[c]
     elif g.measure.nunique() > 1:
         _m = g.measure.value_counts().index[0]; NOT_POOLED[f"MR_v29pool:{c}"] = "measure: " + ", ".join(g[g.measure != _m].study_id) + " (" + "/".join(g[g.measure != _m].measure.unique()) + ") listed separately"; gp = g[g.measure == _m]
     res[f"MR_v29pool:{c}"] = safe_pool(gp, f"MR_v29pool:{c}") if len(gp) else None; s = STRICT[STRICT.mr_class == c]; res[f"MR_strict:{c}"] = pool(s) if len(s) else None
     ft = g[g.fulltext_verified & ~g.af_cohorts.map(lambda x: "NR" in x)]
     if ft.measure.nunique() > 1:
         _m = ft.measure.value_counts().index[0]; NOT_POOLED[f"MR_fulltext:{c}"] = "measure: " + ", ".join(ft[ft.measure != _m].study_id) + " (" + "/".join(ft[ft.measure != _m].measure.unique()) + ") listed separately"; ft = ft[ft.measure == _m]
-    res[f"MR_fulltext:{c}"] = safe_pool(ft, f"MR_fulltext:{c}") if (len(ft) and c not in UNIT_UNRESOLVED) else None   # full-text-only; cohort overlap allowed (sensitivity)
+    res[f"MR_fulltext:{c}"] = safe_pool(ft, f"MR_fulltext:{c}") if (len(ft) and c not in UNIT_UNRESOLVED and c not in SINGLE_ONLY) else None   # full-text-only; cohort overlap allowed (sensitivity)
+    if c in SINGLE_ONLY: NOT_POOLED[f"MR_fulltext:{c}"] = SINGLE_ONLY[c]
     d = decisions.get(c, {})
     print(f"{c:16s} v2.9-candidates {fmt(res[f'MR_v29pool:{c}'])}\n{'':16s} STRICT [{d.get('mode')}: {', '.join(d.get('selected', []))}] {fmt(res[f'MR_strict:{c}'])}"
           f"\n{'':16s} full-text-only {fmt(res[f'MR_fulltext:{c}'])}")
@@ -219,9 +222,10 @@ assert "PPARG" not in decisions and "RAS-inhibition" not in decisions, "distinct
 # TSH: CGPS (MR-182, Dalila 2023, individual-level Copenhagen data) vs AFGen 2018/UKB (MR-154): no shared cohort in our mapping;
 # Roselli 2018 supplementary cohort list was not accessible on the box -> strict estimate carries an explicit 'presumed disjoint' caveat
 # v3.3 (audit item 7): MR-182 (Dalila 2023) is abstract-only; its effect type and cohort composition cannot be confirmed -> strict TSH = Larsson 2019 (MR-154) alone;
-# v3.4: the MR-154 + MR-182 pool (v3.2 'strict', 1.17) is no longer computed, because MR-182 is a hazard ratio and MR-154 an odds ratio.
+# v3.4: no TSH pool of any kind is computed (candidate, full-text and overlap-tolerant pools removed); the MR-154 + MR-182 pool (v3.2 'strict', 1.17) is no longer computed, because MR-182 is a hazard ratio and MR-154 an odds ratio.
 assert decisions["TSH-lower"]["selected"] == ["MR-154"], decisions["TSH-lower"]
 assert "MR_sens_v33pair:TSH-lower:MR154_MR182" not in res
+assert res["MR_v29pool:TSH-lower"] is None and res["MR_fulltext:TSH-lower"] is None and "MR_overlap_sens:TSH-lower" not in res
 print("TSH strict (Larsson 2019 alone):", fmt(res["MR_strict:TSH-lower"]), "| full-text-verified only:", fmt(res["MR_fulltext:TSH-lower"]))
 # v3.2 (default): PCSK9 and HMGCR strict = MR-105 (FinnGen) + MR-104 (Nielsen 2018; cohort-disjoint), MR-104 with the recomputed SE
 if UNIT_RULE == "keep":
@@ -239,7 +243,7 @@ for _t in ("PCSK9", "HMGCR"):
     print(f"  {_t} MR-105 + MR-104, recomputed MR-104 SE: {fmt(res[f'MR_li2024_recomputed:{_t}'])} | published-CI-derived SE: {fmt(res[f'MR_li2024_publishedCI:{_t}'])}")
     res[f"MR_MR105_alone:{_t}"] = pool(MR[(MR.mr_class == _t) & (MR.study_id == "MR-105")])
 # sensitivity with all overlapping studies (incl. NR rows used in v2.9 sensitivities)
-for c, add in (("PCSK9", ["MR-043"]), ("HMGCR", ["MR-043"]), ("TSH-lower", ["MR-155"])):
+for c, add in (("PCSK9", ["MR-043"]), ("HMGCR", ["MR-043"])):
     d = MR[(MR.mr_class == c) & (MR.pooled_primary | MR.study_id.isin(add))]; d = d[d.measure == d.measure.value_counts().index[0]]; res[f"MR_overlap_sens:{c}"] = pool(d)   # v3.4: odds ratios only
     print(f"  overlap-tolerant sensitivity {c} + {add}: {fmt(res[f'MR_overlap_sens:{c}'])}")
 # ---------------- 2b. PCSK9 LDL-C unit sensitivity (explicit vs inferred scale; added 13 Dec 2026 after primary-source audit) ----------------
@@ -353,14 +357,13 @@ SECR.append(dict(stratum="sensitivity", analysis="POAF:Beta-blocker excluding Kh
 pd.DataFrame(SECR).to_csv(OUT("secondary_strata_pools_v33.csv"), index=False)
 sa = T[T.role == "standalone_incident_AF"]; assert set(sa.trial_or_stratum) >= {"VA-HIT", "Malidze 2025 (colchicine, chronic CAD; Georgia)"}
 # ---------------- 4. regression checks vs v2.9 ----------------
-TSHV = (1.14, 1.11, 1.18, 0.95, 1.38)   # v3.4: odds-ratio-only candidate pool (MR-154 + MR-138); updated after the first run below
 def chk(key, est, lo, hi, hk=None):
     m = res[key]; got = [round(m["est"], 2), round(m["lo"], 2), round(m["hi"], 2)]
     if hk: got += [round(m["HK_lo"], 2), round(m["HK_hi"], 2)]
     want = [est, lo, hi] + (list(hk) if hk else []); assert got == want, f"{key}: {got} != {want}"; return True
 checks = [chk("RCT:BP", 0.76, 0.62, 0.94, (0.54, 1.07)), chk("RCT:BP_per10", 0.83, 0.71, 0.97, (0.62, 1.11)), chk("RCT:BP_noSPRINT", 0.79, 0.58, 1.08),
           chk("RCT:BP_noCardio-Sis", 0.80, 0.64, 0.99), chk("RCT:MRA_FINE-HEART", 0.83, 0.71, 0.97), chk("RCT:MRA_HFrEF", 0.62, 0.43, 0.90),
-          chk("MR_li2024_publishedCI:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_li2024_publishedCI:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)), chk("MR_v29pool:TSH-lower", TSHV[0], TSHV[1], TSHV[2], (TSHV[3], TSHV[4])),
+          chk("MR_li2024_publishedCI:PCSK9", 0.80, 0.59, 1.07, (0.12, 5.43)), chk("MR_li2024_publishedCI:HMGCR", 1.11, 1.01, 1.22, (0.61, 2.03)),
           chk("MR_strict:TSH-lower", 1.15, 1.11, 1.19)]
 print(f"\nRegression checks vs v2.9 values: {sum(checks)}/{len(checks)} PASS")
 # ---------------- 5. robustness matrix ----------------
